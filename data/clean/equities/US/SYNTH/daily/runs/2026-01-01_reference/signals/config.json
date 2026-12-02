@@ -2,7 +2,7 @@
   "run_id": "2026-01-01_reference",
   "signal_tag": "reference",
   "run_date": "2026-01-01",
-  "run_timestamp": "2026-11-26T20:14:25.495604",
+  "run_timestamp": "2026-11-30T09:51:07.601155",
   "signal_specs": [
     [
       "mom5",
@@ -165,8 +165,8 @@
     "applied": false
   },
   "freq": "daily",
-  "git_commit": "6cc8901b79ff2971da5fbe42d0b616a33246ee02",
-  "git_diff": "4 files changed, 12 insertions(+), 7 deletions(-)",
+  "git_commit": "31fd109078b92095e628230ca10e54fd830a6b46",
+  "git_diff": "14 files changed, 524 insertions(+), 1078 deletions(-)",
   "features_file": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/clean/equities/US/SYNTH/daily/features/features.parquet",
   "features_hash": "sha256:4dac98ee89aa9265",
   "params_hash": "sha256:0815537cb04397cf",
@@ -179,8 +179,8 @@
       "min": -0.9999999561375439,
       "max": 0.9999999999970182,
       "avg_names_per_date": 299.4047619047619,
-      "avg_cs_mean": -0.0048306932326058535,
-      "avg_cs_std": 0.599624567639259
+      "avg_cs_mean": -0.004830693232605852,
+      "avg_cs_std": 0.5996245676392592
     },
     "mom10_zscore_tanh": {
       "null_pct": 0.3968253968253968,
@@ -189,8 +189,8 @@
       "min": -0.999998282567866,
       "max": 0.9999999998593961,
       "avg_names_per_date": 298.8095238095238,
-      "avg_cs_mean": -0.006463846272153793,
-      "avg_cs_std": 0.6027945881816936
+      "avg_cs_mean": -0.006463846272153796,
+      "avg_cs_std": 0.6027945881816934
     },
     "mom20_zscore_tanh": {
       "null_pct": 0.7936507936507936,
@@ -210,7 +210,7 @@
       "max": 0.9999999925998402,
       "avg_names_per_date": 292.85714285714283,
       "avg_cs_mean": -0.015672359631900983,
-      "avg_cs_std": 0.6052692044932568
+      "avg_cs_std": 0.6052692044932566
     },
     "mom120_zscore_tanh": {
       "null_pct": 4.761904761904762,
@@ -219,8 +219,8 @@
       "min": -0.9992568898122537,
       "max": 0.999999954603,
       "avg_names_per_date": 285.7142857142857,
-      "avg_cs_mean": -0.022234312866144443,
-      "avg_cs_std": 0.6056914483789833
+      "avg_cs_mean": -0.022234312866144437,
+      "avg_cs_std": 0.6056914483789841
     },
     "mom252_zscore_tanh": {
       "null_pct": 10.0,
@@ -229,8 +229,8 @@
       "min": -0.9970948567781971,
       "max": 0.9999999929735826,
       "avg_names_per_date": 270.0,
-      "avg_cs_mean": -0.034618928226033456,
-      "avg_cs_std": 0.60118399829688
+      "avg_cs_mean": -0.03461892822603345,
+      "avg_cs_std": 0.6011839982968801
     },
     "vol5_zscore_clip": {
       "null_pct": 0.1984126984126984,
@@ -239,8 +239,8 @@
       "min": -2.5777187955900094,
       "max": 3.0,
       "avg_names_per_date": 299.4047619047619,
-      "avg_cs_mean": -0.014134474360258518,
-      "avg_cs_std": 0.93628795686814
+      "avg_cs_mean": -0.014134474360258515,
+      "avg_cs_std": 0.9362879568681409
     },
     "vol10_zscore_clip": {
       "null_pct": 0.3968253968253968,
@@ -250,7 +250,7 @@
       "max": 3.0,
       "avg_names_per_date": 298.8095238095238,
       "avg_cs_mean": -0.013721034922027293,
-      "avg_cs_std": 0.9380604805579998
+      "avg_cs_std": 0.9380604805579996
     },
     "vol20_zscore_clip": {
       "null_pct": 0.7936507936507936,
@@ -260,7 +260,7 @@
       "max": 3.0,
       "avg_names_per_date": 297.6190476190476,
       "avg_cs_mean": -0.01320807200592011,
-      "avg_cs_std": 0.9409617531384034
+      "avg_cs_std": 0.9409617531384027
     },
     "vol60_zscore_clip": {
       "null_pct": 2.380952380952381,
@@ -269,8 +269,8 @@
       "min": -2.300778492484294,
       "max": 3.0,
       "avg_names_per_date": 292.85714285714283,
-      "avg_cs_mean": -0.011778424432647846,
-      "avg_cs_std": 0.9477917715171931
+      "avg_cs_mean": -0.011778424432647847,
+      "avg_cs_std": 0.9477917715171927
     },
     "vol120_zscore_clip": {
       "null_pct": 4.761904761904762,
@@ -279,8 +279,8 @@
       "min": -2.255736020350482,
       "max": 3.0,
       "avg_names_per_date": 285.7142857142857,
-      "avg_cs_mean": -0.011294190653683957,
-      "avg_cs_std": 0.9504562624038702
+      "avg_cs_mean": -0.011294190653683952,
+      "avg_cs_std": 0.9504562624038698
     },
     "vol252_zscore_clip": {
       "null_pct": 10.0,
@@ -299,8 +299,8 @@
       "min": -0.9973025502043735,
       "max": 0.9999999994298714,
       "avg_names_per_date": 298.92857142857144,
-      "avg_cs_mean": -0.01697555545247659,
-      "avg_cs_std": 0.6186504134287596
+      "avg_cs_mean": -0.016975555452476584,
+      "avg_cs_std": 0.6186504134287597
     },
     "log_adv20_zscore_tanh": {
       "null_pct": 0.753968253968254,
@@ -309,7 +309,7 @@
       "min": -0.9967666526959752,
       "max": 0.9999999989053898,
       "avg_names_per_date": 297.73809523809524,
-      "avg_cs_mean": -0.01737629220807388,
+      "avg_cs_mean": -0.017376292208073876,
       "avg_cs_std": 0.6182153039348819
     },
     "log_adv60_zscore_tanh": {
@@ -319,7 +319,7 @@
       "min": -0.9952695582448382,
       "max": 0.9999999963505765,
       "avg_names_per_date": 292.9761904761905,
-      "avg_cs_mean": -0.018122714254906434,
+      "avg_cs_mean": -0.018122714254906438,
       "avg_cs_std": 0.6175336612652366
     }
   },

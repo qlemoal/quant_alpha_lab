@@ -22,7 +22,15 @@ HOW ONE HOLDING PERIOD IS COMPUTED  (no loop over days, no loop over stocks)
 
     At the end of the period the weights have drifted:
         w_drift_i = w_i * ratio_i / NAV_end
-    The next trade moves the book from w_drift to the new target. The cost depends on that difference.
+    The next trade moves the book from w_drift toward the new target. The cost depends on that difference.
+
+PARTIAL TRADING (cfg['trade_rate'], default 1 = full rebalance)
+    w_new = w_drift + trade_rate x (target - w_drift)
+    Each rebalance moves only part of the way. A target that flips back and forth is averaged out instead of
+    being traded each time. trade_rate = 0.25 with a weekly rebalance gives the book a memory of about 4 weeks,
+    the 20-day horizon of the signal.
+    Side effect: the held book is a blend of past targets. Opposite positions cancel, so its volatility is below the
+    target volatility of stage 08 (about 6% instead of 10% on the synthetic market). The Sharpe ratio does not change.
 
 COSTS (src/portfolio/costs.py), charged on the entry date, as a fraction of AUM:
     half-spread  +  square-root market impact  +  commission
@@ -236,6 +244,9 @@ def simulate(weights_df: pl.DataFrame, panel: PricePanel, cfg: dict) -> "tuple[p
     cost = np.zeros(T)
     trades = []
     w_prev = np.zeros(N)                           # weights just before the trade (drifted)
+    rate = float(cfg.get('trade_rate', 1.0))
+    if not 0.0 < rate <= 1.0:
+        raise ValueError(f'trade_rate must be in (0, 1], got {rate}')
 
     for k, (sig_date, e) in enumerate(entries):
         g = book[sig_date]
@@ -245,10 +256,15 @@ def simulate(weights_df: pl.DataFrame, panel: PricePanel, cfg: dict) -> "tuple[p
         tradable = known.copy()
         tradable[known] = panel.tradable[e, cols[known]]                 # needs a REAL price on the entry date
         n_untradable = int((~tradable).sum())
-        idx, w = cols[tradable], w_all[tradable]
+        target = np.zeros(N)
+        target[cols[tradable]] = w_all[tradable]
 
-        w_new = np.zeros(N)
-        w_new[idx] = w
+        # partial trade: move only `trade_rate` of the way to the target (1 = full rebalance).
+        # A stock with no real price today cannot be held: it is closed (at its exit mark if it died).
+        w_new = w_prev + rate * (target - w_prev)
+        w_new[~panel.tradable[e]] = 0.0
+        idx = np.flatnonzero(w_new)
+        w = w_new[idx]
 
         # cost of the trade at the open of e. ADV and vol are those of the signal date (row e - 1).
         c = rebalance_cost(w_prev, w_new, panel.adv[e - 1], panel.vol[e - 1], cfg)

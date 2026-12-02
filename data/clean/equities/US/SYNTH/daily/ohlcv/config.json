@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-11-26T20:14:23.200075",
+  "run_timestamp": "2026-11-30T09:51:05.221928",
   "source": "synthetic",
   "raw_dir": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/raw/synthetic/equities/US/SYNTH/daily/ohlcv",
   "output_file": "ohlcv.parquet",
   "output_hash": "sha256:4987a3a605e8d066",
-  "git_commit": "6cc8901b79ff2971da5fbe42d0b616a33246ee02",
+  "git_commit": "31fd109078b92095e628230ca10e54fd830a6b46",
   "n_raw_rows": 756000,
   "removed": {
     "unreadable": 0,

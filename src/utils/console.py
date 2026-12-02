@@ -14,14 +14,19 @@ One printing style for every stage of the pipeline, written for a human who read
 Every step says WHAT it does, WHY, and the RESULT. Results that are a judgement carry a tag:
     [PASS]  the check is fine            [FAIL]  the check failed (the stage may stop)
     [WARN]  look at this before you trust the numbers        [NOTE]  context, nothing to do
+
+BRIEF MODE (QAL_BRIEF=1, or run_experiment.py --brief): only the numbers and the verdicts.
+    The stage question, the "why" of each step and the [NOTE] lines are not printed.
 '''
 
+import os
 import textwrap
 from pathlib import Path
 
 WIDTH = 100
 INDENT = '      '
 ROOT = Path(__file__).resolve().parents[2]
+BRIEF = os.environ.get('QAL_BRIEF') == '1'
 
 
 def _wrap(text: str, first: str, rest: str) -> str:
@@ -32,14 +37,15 @@ def stage(code: str, title: str, question: str) -> None:
     '''Header of a stage: its number, its name, and the question it answers.'''
     print('=' * WIDTH)
     print(f'STAGE {code} | {title.upper()}')
-    print(question)
+    if not BRIEF:
+        print(question)
     print('=' * WIDTH)
 
 
 def step(i: int, n: int, title: str, why: "str | None" = None) -> None:
     '''Start of a step: what it does, and (optional) why.'''
     print('\n' + _wrap(title, f'[{i}/{n}] ', ' ' * (len(str(i)) + len(str(n)) + 4)))
-    if why:
+    if why and not BRIEF:
         print(_wrap(why, f'{INDENT}why   ', INDENT + '      '))
 
 
@@ -65,7 +71,8 @@ def warn(text: str) -> None:
 
 
 def note(text: str) -> None:
-    _tag('NOTE', text)
+    if not BRIEF:
+        _tag('NOTE', text)
 
 
 def verdict(passed: bool, text: str) -> None:

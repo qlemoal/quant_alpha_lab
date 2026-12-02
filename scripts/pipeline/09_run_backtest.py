@@ -90,6 +90,9 @@ BACKTEST_CONFIG = {
     'spread_kwargs': {'spread_bps': 3.0}, # HALF-spread paid on each trade, in basis points
     'impact_kappa': 0.5,                  # square-root impact coefficient (costs.py default is 1.0)
     'commission_bps': 1.0,                # per dollar traded, in basis points
+    # ---- TRADING RULE ----
+    'trade_rate': 0.25,                   # share of the way to the target traded at each rebalance (1 = all).
+                                          # Prior: rebalance interval / signal horizon = 5 / 20 days. Not tuned.
 }
 
 
@@ -136,6 +139,8 @@ def main(run_date: str, tag: str):
     c = BACKTEST_CONFIG
     out.stage('09', 'Backtest with trading costs', 'Would this book have made money after paying for its trades?')
     out.info('run', run_id)
+    out.info('trading rule', f'each rebalance trades {c["trade_rate"]:.0%} of the way to the new target' +
+             (' (full rebalance)' if c['trade_rate'] >= 1 else ': a target that flips back and forth is mostly averaged out'))
     out.info('cost assumptions', f'${c["aum"] / 1e6:,.0f}M book. Each trade pays half the bid-ask spread '
              f'({c["spread_kwargs"].get("spread_bps")} bps), a commission ({c["commission_bps"]} bp) and a market '
              f'impact that grows with the square root of (trade size / daily volume), k = {c["impact_kappa"]}')
@@ -188,7 +193,7 @@ def main(run_date: str, tag: str):
     yearly = yearly_table(dates_all, returns_df['gross_ret'].to_numpy(), returns_df['cost'].to_numpy(), mkt_all,
                           trades_df['entry_date'].to_numpy(), trades_df['turnover'].to_numpy())
     print_yearly(yearly, holdout_start)
-    judge_holdout(metrics.get('holdout'))
+    judge_holdout(metrics.get('holdout'), c['trade_rate'])
 
     # [4/4] -----------------------------------------------------------------------------------------------------------
     out.step(4, 4, 'Save')
@@ -287,7 +292,7 @@ def print_yearly(yearly: list, holdout_start) -> None:
           + (f' ({n_short} partial year of less than 120 days not shown)' if n_short else ''))
 
 
-def judge_holdout(m: "dict | None") -> None:
+def judge_holdout(m: "dict | None", trade_rate: float = 1.0) -> None:
     '''The verdict, in plain words, on the holdout only. Each line says what was checked and what it means.'''
     print()
     print(out.INDENT + 'VERDICT (holdout only)')
@@ -310,9 +315,13 @@ def judge_holdout(m: "dict | None") -> None:
     if beta is not None:
         out.verdict(abs(beta) < 0.1, f'market neutral: beta {beta:+.2f} (should be between -0.1 and +0.1).')
     ratio = m.get('realised_over_ex_ante_vol')
-    if ratio is not None:
+    if ratio is not None and trade_rate >= 1.0:
         out.verdict(0.7 <= ratio <= 1.3, f'risk model: realised volatility = {ratio:.2f} x the planned one '
                     '(should be between 0.7 and 1.3).')
+    elif ratio is not None:
+        out.note(f'realised volatility = {ratio:.2f} x the stage 08 target: with partial trading (rate {trade_rate}) '
+                 'the held book blends past targets, so it is calmer than each target. Not a risk-model check. '
+                 'Raise vol_target in 08 for more risk; the Sharpe ratio does not change.')
 
 
 if __name__ == '__main__':

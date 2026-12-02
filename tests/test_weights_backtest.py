@@ -97,3 +97,16 @@ def test_market_return_ignores_stale_prices():
     mkt = dict(zip(rets['date'].to_list(), rets['market_ret'].to_list()))
     assert mkt[d[20]] == pytest.approx((-0.5 + 0.0) / 2)   # the exit day: both stocks count
     assert mkt[d[25]] == pytest.approx(0.0)               # later: only ALIVE counts (DEAD is stale)
+
+
+def test_partial_trade_moves_part_of_the_way():
+    '''trade_rate 0.5: from an empty book, the first trade takes half of the target, and half the turnover.'''
+    prices, feats, d = _prices(dead_last=39)                # DEAD never dies here: both stocks alive
+    panel = build_price_panel(prices, feats)
+    w = _weights(d[10], {'DEAD': 0.5, 'ALIVE': -0.5})
+    _, full = simulate(w, panel, COSTLESS)
+    _, half = simulate(w, panel, {**COSTLESS, 'trade_rate': 0.5})
+    assert half['gross_exposure'][0] == pytest.approx(0.5 * full['gross_exposure'][0])
+    assert half['turnover'][0] == pytest.approx(0.5 * full['turnover'][0])
+    with pytest.raises(ValueError):
+        simulate(w, panel, {**COSTLESS, 'trade_rate': 0.0})

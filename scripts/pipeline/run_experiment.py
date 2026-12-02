@@ -186,6 +186,8 @@ def main():
                         help='Add the cheating benchmark signals in 04 (the tag must contain "cheat")')
     parser.add_argument('--placebo', action='store_true',
                         help='Add placebo signals (pure noise) in 04 (the tag must contain "placebo")')
+    parser.add_argument('--brief', action='store_true',
+                        help='Compact output: numbers and verdicts only, no "why" and no notes')
     parser.add_argument('--check', action='store_true', help='Check the inputs of the phases and run nothing')
     args = parser.parse_args()
 
@@ -198,6 +200,9 @@ def main():
     if args.only_phase and args.from_phase != '04':
         parser.error('use --only or --from, not both')
 
+    if args.brief:
+        os.environ['QAL_BRIEF'] = '1'               # read by src/utils/console.py in every stage
+        out.BRIEF = True
     run_id = run_id_from_args(args.date, args.tag)
     cfg = get_paths(run_id=run_id)
     phases = [args.only_phase] if args.only_phase else PHASE_IDS[PHASE_IDS.index(args.from_phase):]
@@ -227,8 +232,9 @@ def main():
             sys.exit(1)
 
     print('\n')
-    out.stage('04-09', 'Result of the experiment', f'{run_id}, done in {_duration((time.time() - start) / 60)} '
-              f'({", ".join(f"{k} {_duration(v)}" for k, v in TIMES.items())})')
+    out.stage('04-09', 'Result of the experiment', 'The few numbers that decide. The holdout is the honest test.')
+    out.info('run', f'{run_id}, done in {_duration((time.time() - start) / 60)} '
+             f'({", ".join(f"{k} {_duration(v)}" for k, v in TIMES.items())})')
     print_headline(cfg)
 
 

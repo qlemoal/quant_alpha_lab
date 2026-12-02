@@ -450,7 +450,7 @@ These are written down on purpose.
 - [ ] Run 02 → 09 on the real data and fill in a results section
 - [ ] Point-in-time constituents (a free approximation, then CRSP if available)
 - [ ] Index as market proxy for beta
-- [ ] Cost-aware construction (trade buffer or turnover penalty): the synthetic reference shows costs eating most of the gross Sharpe
+- [x] Cost-aware construction: partial trading toward the target (`trade_rate` in 09). On the synthetic holdout, turnover 73× to 14× a year, net Sharpe +0.4 to +3.3
 - [ ] Borrow and financing costs in the backtest
 - [ ] Factor attribution (style, sector)
 - [ ] Wire PBO and walk-forward into the pipeline
