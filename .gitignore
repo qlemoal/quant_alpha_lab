@@ -28,4 +28,6 @@ quant_alpha_lab.egg-info/
 
 README_*
 
-methodology_*.DS_Store
+docs/methodology_*
+
+.DS_Store

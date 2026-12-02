@@ -13,13 +13,13 @@ Read the diagrams first. The text is only there to explain them.
  01 download  ──>  02 clean prices  ──>  03 features  ──>  04 signals  ──>  05 SELECT  ──>  06 COMBINE
                    02b universe                              + labels        "real or luck?"   "one score"
                                                                                                   │
-            09 BACKTEST  <──  08 WEIGHTS  <──  07 RISK MODEL  <─────────────────────────────────────┘
-            "money after       "how much        "how stocks
-             costs, on the      of each          move together"
-             holdout?"          stock?"
-                │
-                v
-         KEEP  or  DROP
+          09 BACKTEST  <──  08 WEIGHTS  <──  07 RISK MODEL  <─────────────────────────────────────┘
+          "money after       "how much        "how stocks
+            costs, on the      of each          move together"
+            holdout?"          stock?"
+              │
+              v
+        KEEP  or  DROP
 ```
 
 | Stages | Question they answer |
@@ -220,7 +220,7 @@ Read the diagrams first. The text is only there to explain them.
 
  block bootstrap: real  [ A A A | B B B | C C C | D D D ]
                   fake  [ C C C | A A A | D D D | C C C ]   <- the memory inside blocks is kept
-                  repeat 1000×  ->  how big a t you get by luck alone
+                  repeat 1000×  ->  how big (or small) a t you get by luck alone by simulating repeating regimes.
 ```
 
 | | |
