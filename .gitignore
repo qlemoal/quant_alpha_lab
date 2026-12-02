@@ -20,6 +20,12 @@ __pycache__/
 
 CLAUDE.md
 
+.claude/
+
 tmp/
 
 quant_alpha_lab.egg-info/
+
+README_*
+
+methodology_*.DS_Store
