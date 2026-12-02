@@ -26,7 +26,10 @@ conda activate quantlab311
 ```
 
 - **One experiment = one new `--tag`.** A run folder is never overwritten, and the project hook refuses to overwrite one.
-- **Each new try counts.** Add the number of signals you tried before to `--n_trials_extra` (section 4, stage 05).
+- **Each new try counts, automatically.** The runs folder is the record of your search (`src/evaluation/trials.py`):
+  - 05 counts the distinct signals of the earlier runs: the more you tried, the harder the test;
+  - 09 counts the earlier runs that looked at the holdout and widens the Sharpe range for all of them;
+  - so **never delete a run folder to make a result pass.** Runs with `--cheat` or `--placebo` are not holdout looks.
 
 ---
 
@@ -122,7 +125,7 @@ A new **feature** (for example 12-1 momentum) goes in `03_build_features.py`. It
 
 | Option | Default | Range | Effect | |
 |---|---|---|---|---|
-| `--n_trials_extra` | 0 | ≥ 0 | Signals tried in earlier runs on the same data. **Raise it at every new try.** | 🔧 must grow |
+| `--n_trials_extra` | counted | ≥ 0 | Signals tried in earlier runs on the same data. Default: counted from the runs folder. Set it only to count tries the folder cannot see (deleted runs, notebooks). | never lower it |
 | `--fwer_alpha` | 0.05 | 0.01 to 0.10 | The chance that any kept signal is luck. | 🔒 |
 | `--n_boot` | 1000 | 1000 to 5000 | More resamples give more precise p-values but take longer. The smallest p-value possible is 1 / (n_boot + 1). | 🔧 |
 | `--horizon` | 20 | 5, 10, 20 | The label: the forward return in days. | 🔒 |
@@ -132,7 +135,7 @@ A new **feature** (for example 12-1 momentum) goes in `03_build_features.py`. It
 `run_experiment.py` calls 05 with the defaults. To change an option, run 05 alone, then continue with `--from 06`:
 
 ```bash
-python scripts/pipeline/05_evaluate_signals.py --date D --tag T --n_trials_extra 30
+python scripts/pipeline/05_evaluate_signals.py --date D --tag T --n_boot 5000
 python scripts/pipeline/run_experiment.py --date D --tag T --from 06
 ```
 
@@ -174,6 +177,7 @@ python scripts/pipeline/run_experiment.py --date D --tag T --from 06
 | `spread_kwargs.spread_bps` | 3.0 | 1 to 10 | Half bid-ask spread. About 1 to 3 for large caps, more for small caps. | 🔒 |
 | `impact_kappa` | 0.5 | 0.3 to 1.0 | Strength of the market impact. | 🔒 |
 | `commission_bps` | 1.0 | 0.5 to 2 | Broker fee. | 🔒 |
+| `borrow_bps` | 50 | 25 to 300 | Yearly fee on the value of the shorts. About 25 to 50 for large caps, much more for hard-to-borrow stocks. | 🔒 |
 
 The cost knobs are 🔒: **never lower costs to make a strategy pass.** Check the line "survives higher costs" instead.
 
@@ -183,7 +187,7 @@ The cost knobs are 🔒: **never lower costs to make a strategy pass.** Check th
 
 ```
  1. new idea          -> new --tag                 (never overwrite a run)
- 2. new try           -> raise --n_trials_extra    (count every signal you ever tested)
+ 2. never delete runs -> the runs folder counts    (every signal tried, every holdout look)
  3. 🔒 parameters     -> set before the first real run, then leave them
  4. holdout result    -> read it ONCE per idea     (changing things after reading it turns it into search data)
  5. after src/ change -> run_synthetic_reference.py (does the machine still find the planted effects?)
@@ -195,10 +199,13 @@ The cost knobs are 🔒: **never lower costs to make a strategy pass.** Check th
 
 ```
  RESULT OF THE EXPERIMENT
-   05 signals kept         -> did any signal pass the 3 gates?
-   06 prediction quality   -> does the combined score predict the holdout (IC > 0)?
-   09 holdout, after costs -> is the 95% Sharpe range above 0?
-   [PASS] / [FAIL]         -> the decision
+   CHECKLIST: would you paper-trade this?
+   [PASS] not luck in the search period     05 kept at least one signal
+   [PASS] predicts the holdout              06 holdout IC > 0
+   [PASS] skill after costs                 09 holdout Sharpe range above 0 (widened for every holdout look)
+   [PASS] survives higher costs             09 Sharpe > 0 at 2x costs
+   [PASS] market neutral                    09 beta between -0.1 and +0.1
+   [PASS] ALL CHECKS PASS                   -> paper-trade it (live prices, no money). Not more.
 ```
 
 | What you see | What it means | What to try |

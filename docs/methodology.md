@@ -267,7 +267,7 @@ Read the diagrams first. The text is only there to explain them.
 | | |
 |---|---|
 | **Problem** | "I changed things until it worked." Romano-Wolf sees only the current run. |
-| **Solution** | Multiply by the number of runs made on the same data. You set `--n_trials_extra` yourself. |
+| **Solution** | Multiply by the number of runs made on the same data. The runs folder is the record: 05 counts the distinct signals of the earlier runs itself (`src/evaluation/trials.py`). |
 | **Why** | This is the main defence against overfitting by trial and error. |
 
 **Cross-checks** (Newey-West, FDR q-values, deflated Sharpe, IC by year, IC decay) are printed but decide nothing. A big disagreement with the gates is a warning sign.
@@ -399,20 +399,35 @@ Read the diagrams first. The text is only there to explain them.
 ### 09c · How to read the result
 
 ```
-                      before costs    trading costs    after costs
- return per year          +24%     −       4%       =      +20%     <- where the money goes
+                      before costs    costs (trading + borrow)    after costs
+ return per year          +24%     −            5%            =      +19%     <- where the money goes
 
- Sharpe after costs  +3.27      95% range  [+0.5 ─────────●───────── +6.1]
-                                            0 is outside -> unlikely to be luck
+ Sharpe after costs  +3.13      range  [+1.6 ───────●─────── +4.6]
+                                        0 is outside -> unlikely to be luck
 ```
+
+**Two ways the range stays honest**
+
+```
+ 1. block bootstrap of the daily returns          fat tails, calm and wild periods, memory: all kept
+ 2. widened for every look at the holdout         runs/ on this dataset:
+                                                    idea A  looked ─┐
+                                                    idea B  looked ─┼─> 3 looks: z = 2.39 instead of 1.96
+                                                    this run       ─┘
+```
+
+- **Why widen:** with 10 ideas, the best holdout Sharpe of the 10 is lucky. The range must hold for all 10 at once (Bonferroni). Runs with `--cheat` or `--placebo` do not count: their answer is known.
+- **Why it is automatic:** a person forgets the tries that failed. The runs folder does not. Deleting a run deletes its tries: never do it to pass a test.
 
 | Check | Pass when | Why |
 |---|---|---|
-| Skill after costs | the 95% range of the holdout Sharpe is above 0 | anything else could be luck |
+| Skill after costs | the holdout Sharpe range (95%, widened for all holdout looks) is above 0 | anything else could be luck |
 | Survives higher costs | Sharpe > 0 at 2× the cost assumption | the cost model is a guess |
 | Market neutral | beta between −0.1 and +0.1 | otherwise it is market exposure, not skill |
 | Risk model right | realised / planned volatility between 0.7 and 1.3 (full rebalance only) | otherwise the sizing is wrong |
 | Steady | most years gain after costs | one lucky year can carry a whole sample |
+
+`run_experiment.py` ends with ONE checklist: 05 kept a signal, the holdout IC is above 0, and the three holdout checks above. All pass → **a candidate for paper trading** (live prices, no money). Not more: the holdout is still only 3 years of one market.
 
 ---
 
@@ -421,7 +436,7 @@ Read the diagrams first. The text is only there to explain them.
 | Limit | Effect |
 |---|---|
 | Yahoo data = survivors only | Results are biased upwards. Use CRSP (with dead stocks) to be sure. |
-| No borrow fee or financing cost | Results are a little too good. |
+| No financing cost; one flat borrow fee (50 bps) for every short | Hard-to-borrow stocks cost much more. Results are a little too good. |
 | Only one holdout path of 3 years | A Sharpe is still known only to about ±1.1. |
-| Ideas never tested are not counted | `n_trials_extra` counts only what you report. |
+| Tries made outside the runs folder are not counted | Notebooks, other datasets, deleted runs: the registry cannot see them. |
 | The test assumes the past is one stable world | A signal that died in 2021 is averaged with its good years. Read the IC by year. |

@@ -15,7 +15,7 @@ import numpy as np
 import polars as pl
 import pytest
 
-from src.portfolio.weights_backtest import build_price_panel, exit_marks, simulate
+from src.portfolio.weights_backtest import build_price_panel, exit_marks, simulate, sharpe_se
 
 COSTLESS = {'aum': 1e8, 'spread_model': 'fixed', 'spread_kwargs': {'spread_bps': 0.0},
             'impact_kappa': 0.0, 'commission_bps': 0.0}
@@ -110,3 +110,19 @@ def test_partial_trade_moves_part_of_the_way():
     assert half['turnover'][0] == pytest.approx(0.5 * full['turnover'][0])
     with pytest.raises(ValueError):
         simulate(w, panel, {**COSTLESS, 'trade_rate': 0.0})
+
+
+def test_borrow_fee_is_paid_on_the_short_leg_only():
+    '''borrow_bps 252: a short of 0.5 pays 0.5 x 252 bps / 252 = 0.5 bp a day while held, and no trading cost.'''
+    prices, feats, d = _prices(dead_last=39)
+    panel = build_price_panel(prices, feats)
+    w = _weights(d[10], {'DEAD': 0.5, 'ALIVE': -0.5})
+    r, _ = simulate(w, panel, {**COSTLESS, 'borrow_bps': 252.0})
+    assert r['cost'][1:].to_numpy() == pytest.approx(0.5e-4)
+
+
+def test_sharpe_se_matches_lo_on_iid_returns():
+    '''iid normal returns: the bootstrap standard error equals Lo (2002) sqrt((1 + SR_d^2 / 2) / n) x sqrt(252).'''
+    r = np.random.default_rng(1).normal(0.001, 0.01, 2000)          # daily Sharpe 0.1, annual about 1.6
+    lo = np.sqrt((1 + 0.1 ** 2 / 2) / 2000) * np.sqrt(252)
+    assert sharpe_se(r, n_boot=2000) == pytest.approx(lo, rel=0.1)

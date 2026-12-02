@@ -37,7 +37,7 @@ flowchart LR
 4. One-sided in the prior direction. A signal without a prior is tested two-sided.
 5. Romano-Wolf step-down on the maximum of t* across the signals. Admitting with p_RW < 5% means: the chance that ANY admitted signal is luck is below 5% (family-wise error rate).
 
-**Earlier runs.** Romano-Wolf sees only the K signals of this run. `--n_trials_extra` counts the signals tried before on the same data. If each earlier run was tested the same way, the trials form (K + n_trials_extra) / K families, and the Bonferroni bound over families gives the factor in p_all.
+**Earlier runs.** Romano-Wolf sees only the K signals of this run. The signals tried before on the same data are counted from the runs folder (`src/evaluation/trials.py`: distinct `(feature, method, params)` of the earlier runs, not in this run). `--n_trials_extra N` replaces the count. If each earlier run was tested the same way, the trials form (K + n_trials_extra) / K families, and the Bonferroni bound over families gives the factor in p_all.
 
 **Why these tests and not the old ones.** `scripts/research/calibrate_tests.py` simulates IC series with a known truth (10 years, h = 20, IC std 0.15, 300 series per cell):
 

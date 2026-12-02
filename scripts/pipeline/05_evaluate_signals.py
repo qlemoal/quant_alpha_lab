@@ -25,8 +25,9 @@ WHY THESE TESTS (short; the long version is in docs/selection.md)
       memory inside blocks of days; its false-positive rate is about 5% at 5% (scripts/research/calibrate_tests.py).
     - Many signals are tested at once. Romano-Wolf controls the chance of admitting ANY false signal, and it uses the
       real correlation between the signals (it resamples the same days for all of them).
-    - Signals tried in earlier runs are invisible to Romano-Wolf. --n_trials_extra counts them: the p-value is
-      scaled by the number of families (Bonferroni over runs).
+    - Signals tried in earlier runs are invisible to Romano-Wolf. They are counted from the runs folder
+      (src/evaluation/trials.py), and the p-value is scaled by the number of families (Bonferroni over runs).
+      --n_trials_extra N replaces the count by N (for example after you deleted old runs).
 
 NO HOLDOUT LEAKAGE
     Only dates <= train_end are used. train_end is computed with the SAME rule as 06:
@@ -52,6 +53,7 @@ USAGE
 import argparse
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -68,6 +70,7 @@ from src.evaluation.signals.benchmarks import benchmark_gate_report
 from src.evaluation.signals.bootstrap import bootstrap_test_table
 from src.evaluation.signals.dsr import deflated_sharpe_table
 from src.evaluation.signals.yearly import yearly_ic_table
+from src.evaluation.trials import earlier_trials
 from src.evaluation.signals.selection import (
     SelectionConfig, GATES, GATE_WHY, apply_gates, gate_summary, config_dict, earlier_trials_factor,
 )
@@ -238,9 +241,14 @@ def main(date: str, tag: str = 'default', horizon: int = 20, alpha: float = 0.2,
          selection: "SelectionConfig | None" = None):
     if mode not in ('strict', 'legacy'):
         raise ValueError(f"mode must be 'strict' or 'legacy', got {mode!r}")
-    selection = selection or SelectionConfig()
+    selection = selection or SelectionConfig(n_trials_extra=None)
     run_id = run_id_from_args(date, tag)
     cfg = get_paths(run_id=run_id)
+    trials_source = 'set by --n_trials_extra'
+    if selection.n_trials_extra is None:                     # default: count them from the runs folder
+        n_extra, n_runs = earlier_trials(cfg.clean_base / 'runs', run_id)
+        selection = replace(selection, n_trials_extra=n_extra)
+        trials_source = f'counted from the {n_runs} earlier runs of this dataset'
     signals_file = cfg.stage_dir('signals') / 'signals.parquet'
     if not signals_file.exists():
         raise FileNotFoundError(f'Signals file not found: {signals_file}. Run 04_generate_signals.py first.')
@@ -290,12 +298,10 @@ def main(date: str, tag: str = 'default', horizon: int = 20, alpha: float = 0.2,
     out.step(5, N_STEPS, 'Earlier trials: signals tried in earlier runs on the same data also count',
              'Romano-Wolf sees only this run; each earlier run is one more family of tests (Bonferroni over runs)')
     factor = earlier_trials_factor(len(signal_cols), selection.n_trials_extra)
-    out.info('trials', f'{len(signal_cols)} in this run + {selection.n_trials_extra} earlier')
+    out.info('trials', f'{len(signal_cols)} in this run + {selection.n_trials_extra} earlier ({trials_source})')
     out.info('p_all', f'= p_RW x {factor:.2f}')
     out.info(f'signals with p_all < {selection.fwer_alpha:.0%}',
              f'{sum(min(1, v["p_rw"] * factor) < selection.fwer_alpha for v in boot["signals"].values())} of {len(signal_cols)}')
-    if selection.n_trials_extra == 0:
-        out.warn('--n_trials_extra is 0: right only if no signal was tried before this run on these data')
 
     # [6] ---------------------------------------------------------------------------------------------------------
     out.step(6, N_STEPS, 'Cross-checks (printed, they decide nothing)',
@@ -383,7 +389,8 @@ if __name__ == '__main__':
                     help='strict = gates (default). legacy = q < --alpha only (exploration, not evidence)')
     ap.add_argument('--alpha', type=float, default=0.2, help='FDR level of the cross-check and of --mode legacy')
     ap.add_argument('--fwer_alpha', type=float, default=d.fwer_alpha, help='p_all must be below this')
-    ap.add_argument('--n_trials_extra', type=int, default=0, help='signals tried in earlier runs on the same data')
+    ap.add_argument('--n_trials_extra', type=int, default=None,
+                    help='signals tried in earlier runs on the same data (default: counted from the runs folder)')
     ap.add_argument('--dsr_variance', choices=['null', 'trials'], default='null',
                     help="DSR cross-check: variance of skill-less Sharpe ratios, null = 1/(T-1), trials = across signals")
     ap.add_argument('--n_boot', type=int, default=d.n_boot, help='bootstrap resamples')

@@ -53,8 +53,9 @@ DELISTED STOCKS (the exit mark)
 CONVENTIONS AND ASSUMPTIONS (read them)
 ---------------------------------------
 - Prices are dividend- and split-adjusted opens (open_adj), so returns are total returns.
-- Cash earns nothing. No borrow cost on the short leg. No financing cost of leverage. (All of these make
-  the result slightly optimistic. They are listed so that nobody forgets them.)
+- BORROW FEE: the short leg pays borrow_bps a year on its value, charged every day (in the `cost` column).
+- Cash earns nothing and the leverage is not financed: with a dollar-neutral book the short sale pays for
+  the long leg, so both are small. (They make the result slightly optimistic.)
 - A stock with no REAL price on the entry date cannot be traded: its weight is dropped (counted in the trade log).
   Forward-filled prices (missing days, exit marks) are for marking only, never for trading.
 - The last period is marked at the last available open. There is no liquidation cost at the end.
@@ -67,6 +68,8 @@ import polars as pl
 
 from src.portfolio.costs import estimate_spread, estimate_market_impact, estimate_commission
 from src.evaluation.signals.performance import sharpe_ratio, max_drawdown
+from src.evaluation.signals.bootstrap import politis_white_block_length, stationary_bootstrap_indices
+from src.evaluation.trials import widened_z
 
 TRADING_DAYS = 252
 
@@ -213,7 +216,7 @@ def simulate(weights_df: pl.DataFrame, panel: PricePanel, cfg: dict) -> "tuple[p
         gross_ret   return of the book before costs
         long_ret    contribution of the long leg   (long_ret + short_ret = gross_ret)
         short_ret   contribution of the short leg
-        cost        trading cost paid at the open of `date` (fraction of AUM, 0 on non-trade days)
+        cost        trading cost paid at the open of `date` + the daily borrow fee of the shorts (fraction of AUM)
         market_ret  equal-weight average open-to-open return of all stocks (for the beta check)
     trades_df: one row per rebalance (see the keys below).
     '''
@@ -297,6 +300,7 @@ def simulate(weights_df: pl.DataFrame, panel: PricePanel, cfg: dict) -> "tuple[p
         nav = 1.0 + d_long + d_short                                      # buy-and-hold NAV, starts at 1
 
         rows = slice(e + 1, end + 1)
+        cost[rows] += cfg.get('borrow_bps', 0.0) / 1e4 / TRADING_DAYS * -w[is_short].sum()   # borrow fee of the shorts
         gross[rows] = nav[1:] / nav[:-1] - 1.0
         long_c[rows] = np.diff(d_long) / nav[:-1]
         short_c[rows] = np.diff(d_short) / nav[:-1]
@@ -342,6 +346,21 @@ def _num(x):
     return x if np.isfinite(x) else None
 
 
+def sharpe_se(r: np.ndarray, n_boot: int = 1000, seed: int = 0) -> "float | None":
+    '''
+    Standard error of the annualised Sharpe ratio, by the stationary block bootstrap of stage 05:
+    resample blocks of days (fat tails, calm and wild periods, autocorrelation are kept), recompute the Sharpe,
+    take the std of the n_boot values.
+    Check: for iid normal returns it equals Lo (2002), sqrt((1 + SR_daily^2 / 2) / n_days) x sqrt(252).
+    '''
+    r = np.asarray(r, dtype=float)
+    r = r[np.isfinite(r)]
+    if len(r) < 20 or r.std() == 0:
+        return None
+    s = r[stationary_bootstrap_indices(len(r), politis_white_block_length(r), n_boot, seed)]
+    return float(np.std(s.mean(axis=1) / s.std(axis=1, ddof=1) * np.sqrt(TRADING_DAYS), ddof=1))
+
+
 def period_metrics(df: pl.DataFrame, trades: pl.DataFrame, ex_ante_vol: "float | None" = None,
                    cost_multipliers=(0.0, 1.0, 2.0, 3.0)) -> dict:
     '''
@@ -359,6 +378,7 @@ def period_metrics(df: pl.DataFrame, trades: pl.DataFrame, ex_ante_vol: "float |
     years = n / TRADING_DAYS
 
     sr = sharpe_ratio(net)
+    se = sharpe_se(net)
     ann_ret = float(np.prod(1.0 + net) ** (1.0 / years) - 1.0)
     mdd = max_drawdown(net)
 
@@ -376,8 +396,8 @@ def period_metrics(df: pl.DataFrame, trades: pl.DataFrame, ex_ante_vol: "float |
         'ann_return': ann_ret,
         'ann_vol': float(net.std(ddof=1) * np.sqrt(TRADING_DAYS)),
         'sharpe': sr,
-        'sharpe_ci95': ([sr - 1.96 * np.sqrt((1 + 0.5 * sr ** 2) / years),
-                         sr + 1.96 * np.sqrt((1 + 0.5 * sr ** 2) / years)] if sr is not None else None),
+        'sharpe_se': se,
+        'sharpe_ci95': [sr - 1.96 * se, sr + 1.96 * se] if sr is not None and se is not None else None,
         'sharpe_gross': sharpe_ratio(gross),
         'gross_return_simple_ann': float(gross.mean() * TRADING_DAYS),   # before costs, not compounded
         'cost_ann': float(cost.sum() / years),                           # fraction of NAV per year
@@ -419,6 +439,34 @@ def summarise(returns_df: pl.DataFrame, trades_df: pl.DataFrame, holdout_start=N
         ):
             result[name] = period_metrics(returns_df.filter(cond_r), trades_df.filter(cond_t), ex_ante_vol)
     return result
+
+
+def add_holdout_looks(m: dict, looks: int) -> None:
+    '''
+    Widen the holdout Sharpe range for the number of looks at the holdout on this dataset (src/evaluation/trials.py).
+    Why: with 10 experiments, the best of 10 holdout Sharpe ratios is biased up. A range that must hold for all
+    10 at once (Bonferroni) stays honest for the one you pick.
+    '''
+    m['holdout_looks'] = looks
+    if m.get('sharpe') is not None and m.get('sharpe_se') is not None:
+        z = widened_z(looks)
+        m['sharpe_range_all_looks'] = [m['sharpe'] - z * m['sharpe_se'], m['sharpe'] + z * m['sharpe_se']]
+
+
+def holdout_checks(m: dict) -> list:
+    '''The holdout checks of a tradable result, as (passed, text). Used by 09 and by run_experiment.py.'''
+    sr, looks = m['sharpe'], m.get('holdout_looks', 1)
+    lo, hi = m.get('sharpe_range_all_looks') or m['sharpe_ci95']
+    checks = [(lo > 0, f'skill after costs: Sharpe {sr:+.2f}, range {lo:+.1f} to {hi:+.1f} '
+                       + (f'(95%, widened for {looks} holdout looks on this dataset)' if looks > 1 else '(95%)')
+                       + ('. Above 0.' if lo > 0 else '. It includes 0: this could be luck.'))]
+    two_x = (m.get('sharpe_vs_cost_multiplier') or {}).get('2x')
+    if two_x is not None:
+        checks.append((two_x > 0, f'survives higher costs: Sharpe {two_x:+.2f} if all costs were twice the assumption'))
+    beta = m.get('market_beta')
+    if beta is not None:
+        checks.append((abs(beta) < 0.1, f'market neutral: beta {beta:+.2f} (should be between -0.1 and +0.1)'))
+    return checks
 
 
 # =============================================================================

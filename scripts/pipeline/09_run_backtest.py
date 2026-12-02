@@ -33,12 +33,15 @@ WHERE IS THE COMPLICATED PART?
 
 HOW TO READ THE RESULT (the console prints it in this order)
     1. The HOLDOUT column, not the DEVELOPMENT one.
-    2. RETURN PER YEAR: before costs + trading costs = after costs. A large cost line means the book trades too much.
-    3. The Sharpe 95% range is wide: a few years of data cannot pin a Sharpe down.
+    2. RETURN PER YEAR: before costs + costs (trading, borrow) = after costs. A large cost line: the book trades too much.
+    3. The Sharpe 95% range comes from a block bootstrap of the daily returns (fat tails and memory kept).
+       A few years of data cannot pin a Sharpe down, so it is wide.
     4. YEAR BY YEAR: does the result hold every year, or does one year carry the sample?
     5. VERDICT: skill after costs, survives 2x costs, market neutral, risk model right.
+       If several runs on this dataset looked at the holdout, the range of the verdict is widened for all of them
+       (src/evaluation/trials.py): the best of many results is lucky.
     metrics.json also holds the alpha against the market (Newey-West t), hit rate, long and short legs.
-    Missing from the simulation: borrow cost, financing cost, survivorship bias of the universe.
+    Missing from the simulation: financing cost, survivorship bias of the universe (use CRSP data).
 
 INPUTS
     {clean_base}/runs/{run_id}/weights/weights.parquet, weights_diag.parquet
@@ -73,7 +76,9 @@ import numpy as np
 import polars as pl
 
 from config.paths import get_paths, run_id_from_args
-from src.portfolio.weights_backtest import make_price_panel, simulate, summarise, net_returns, plot_equity
+from src.portfolio.weights_backtest import (make_price_panel, simulate, summarise, net_returns, plot_equity,
+                                           add_holdout_looks, holdout_checks)
+from src.evaluation.trials import holdout_looks
 from src.evaluation.portfolio.attribution import alpha_regression, yearly_table
 from src.utils import console as out
 from src.utils.console import num
@@ -90,6 +95,7 @@ BACKTEST_CONFIG = {
     'spread_kwargs': {'spread_bps': 3.0}, # HALF-spread paid on each trade, in basis points
     'impact_kappa': 0.5,                  # square-root impact coefficient (costs.py default is 1.0)
     'commission_bps': 1.0,                # per dollar traded, in basis points
+    'borrow_bps': 50.0,                   # fee a year on the value of the shorts. Easy-to-borrow large caps: 25 to 50
     # ---- TRADING RULE ----
     'trade_rate': 0.25,                   # share of the way to the target traded at each rebalance (1 = all).
                                           # Prior: rebalance interval / signal horizon = 5 / 20 days. Not tuned.
@@ -144,7 +150,7 @@ def main(run_date: str, tag: str):
     out.info('cost assumptions', f'${c["aum"] / 1e6:,.0f}M book. Each trade pays half the bid-ask spread '
              f'({c["spread_kwargs"].get("spread_bps")} bps), a commission ({c["commission_bps"]} bp) and a market '
              f'impact that grows with the square root of (trade size / daily volume), k = {c["impact_kappa"]}')
-    out.note('not in the costs: borrow fee of the shorts, financing. A real book would do a little worse.')
+    out.info('borrow fee', f'the short leg pays {c["borrow_bps"]:g} bps a year on its value')
 
     # [1/4] -----------------------------------------------------------------------------------------------------------
     out.step(1, 4, 'Read the weights and the prices')
@@ -177,6 +183,8 @@ def main(run_date: str, tag: str):
              'the DEVELOPMENT column uses scores from models that were also trained on later data: you could not '
              'have traded it live. Use it to debug, never to judge')
     metrics = summarise(returns_df, trades_df, holdout_start, ex_ante_vol)
+    if (metrics.get('holdout') or {}).get('sharpe') is not None:
+        add_holdout_looks(metrics['holdout'], holdout_looks(paths.clean_base / 'runs', run_id))
     net_all = returns_df['net_ret'].to_numpy()
     mkt_all = returns_df['market_ret'].to_numpy()
     dates_all = returns_df['date'].to_numpy()
@@ -241,13 +249,13 @@ def print_metrics_table(metrics: dict) -> None:
         None,
         ('RETURN PER YEAR', None),
         ('  before costs', pct('gross_return_simple_ann')),
-        ('  trading costs', lambda m: num(-m['cost_ann'], '+.1%')),
+        ('  costs (trading, borrow)', lambda m: num(-m['cost_ann'], '+.1%')),
         ('  after costs', lambda m: num(m['gross_return_simple_ann'] - m['cost_ann'], '+.1%')),
         None,
         ('SHARPE RATIO (return / risk)', None),
         ('  before costs', sh('sharpe_gross')),
         ('  after costs', sh('sharpe')),
-        ('    95% range', ci),
+        ('    95% range (bootstrap)', ci),
         ('  if costs were 2x', lambda m: num((m.get('sharpe_vs_cost_multiplier') or {}).get('2x'), '+.2f')),
         None,
         ('RISK', None),
@@ -299,21 +307,16 @@ def judge_holdout(m: "dict | None", trade_rate: float = 1.0) -> None:
     if not m or m.get('sharpe') is None:
         out.warn('no holdout: the only honest number is missing')
         return
-    lo, hi = m['sharpe_ci95']
-    out.verdict(lo > 0, (f'skill after costs: Sharpe {m["sharpe"]:+.2f}, 95% range {lo:+.1f} to {hi:+.1f}. ')
-                + ('The range is above 0.' if lo > 0 else 'The range includes 0: this result could be luck.'))
-
-    gross, net, two_x = m.get('sharpe_gross'), m['sharpe'], (m.get('sharpe_vs_cost_multiplier') or {}).get('2x')
-    if gross is not None and two_x is not None:
-        out.verdict(two_x > 0, f'survives higher costs: Sharpe {gross:+.2f} before costs, {net:+.2f} after, '
-                    f'{two_x:+.2f} if costs were twice the assumption.')
-        if two_x <= 0 and gross > 1:
-            out.note(f'the signal works before costs, but the book is traded {m["annual_turnover"]:.0f} times a year, '
-                     f'which costs {m["cost_ann"]:.0%} of capital a year. Trade less first (stage 08), do not look for '
-                     'a better signal.')
-    beta = m.get('market_beta')
-    if beta is not None:
-        out.verdict(abs(beta) < 0.1, f'market neutral: beta {beta:+.2f} (should be between -0.1 and +0.1).')
+    for ok, text in holdout_checks(m):
+        out.verdict(ok, text)
+    if m.get('holdout_looks', 1) > 1:
+        out.note(f'{m["holdout_looks"]} runs on this dataset looked at the holdout. The best of many is lucky, so the '
+                 'range must hold for all of them at once (src/evaluation/trials.py)')
+    two_x, gross = (m.get('sharpe_vs_cost_multiplier') or {}).get('2x'), m.get('sharpe_gross')
+    if two_x is not None and two_x <= 0 and (gross or 0) > 1:
+        out.note(f'the signal works before costs, but the book is traded {m["annual_turnover"]:.0f} times a year, '
+                 f'which costs {m["cost_ann"]:.0%} of capital a year. Trade less first (trade_rate), do not look for '
+                 'a better signal.')
     ratio = m.get('realised_over_ex_ante_vol')
     if ratio is not None and trade_rate >= 1.0:
         out.verdict(0.7 <= ratio <= 1.3, f'risk model: realised volatility = {ratio:.2f} x the planned one '

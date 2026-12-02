@@ -243,7 +243,7 @@ flowchart LR
     A["signals<br/>(search period)"] --> B["daily<br/>Spearman IC"] --> C["studentized block bootstrap<br/>one p per signal"] --> D["Romano-Wolf<br/>+ earlier trials"] --> F["admitted<br/>prior, sign, p_all < 5%"]
 ```
 - **Why a bootstrap:** labels of consecutive days overlap by h − 1 days, and slow signals add memory. On simulated data Newey-West says "significant" 9% to 22% of the time at a nominal 5%; the block bootstrap keeps 5% (`scripts/research/calibrate_tests.py`).
-- **Why Romano-Wolf:** it controls the chance of admitting ANY false signal and uses the real correlation between signals. `--n_trials_extra` adds the signals of earlier runs.
+- **Why Romano-Wolf:** it controls the chance of admitting ANY false signal and uses the real correlation between signals. The signals of earlier runs are counted from the runs folder (`src/evaluation/trials.py`), so a forgotten try still counts.
 - **Guard:** Newey-West, the FDR rules and the deflated Sharpe are printed as cross-checks. Selection uses the search period only. See [docs/selection.md](docs/selection.md).
 
 ### 06 · Combine
@@ -451,7 +451,8 @@ These are written down on purpose.
 - [ ] Point-in-time constituents (a free approximation, then CRSP if available)
 - [ ] Index as market proxy for beta
 - [x] Cost-aware construction: partial trading toward the target (`trade_rate` in 09). On the synthetic holdout, turnover 73× to 14× a year, net Sharpe +0.4 to +3.3
-- [ ] Borrow and financing costs in the backtest
+- [x] Borrow fee on the short leg (`borrow_bps` in 09). Financing is still left out
+- [x] Trial registry: 05 counts earlier signals and 09 widens the holdout Sharpe range for every holdout look, both from the runs folder. Sharpe range by block bootstrap
 - [ ] Factor attribution (style, sector)
 - [ ] Wire PBO and walk-forward into the pipeline
 - [ ] Fundamentals, seasonality, intraday
