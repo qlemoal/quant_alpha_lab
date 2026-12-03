@@ -115,11 +115,16 @@ python scripts/pipeline/run_experiment.py --date 2026-11-27 --tag my_idea
 
 | Parameter | Default | Range | Effect | |
 |---|---|---|---|---|
-| `SIGNAL_SPECS` | 15 signals | list of `(feature, method, params)` | The candidates. **Comment out, do not delete**, a signal you tried: it still counts as a trial. | 🔧 |
+| `SIGNAL_SPECS` | 16 signals | list of `(feature, method, params)` | The candidates. **Comment out, do not delete**, a signal you tried: it still counts as a trial. | 🔧 |
 | method | `zscore_tanh` | `zscore_tanh`, `zscore_clip`, `rank`, `decile` | `tanh`: smooth features. `clip`: noisy ones. `rank`: very noisy ones. | 🔧 |
 | `PLACEBO_COUNT` | 20 | 10 to 50 | Number of noise benchmarks with `--placebo`. | 🔧 |
 
-A new **feature** (for example 12-1 momentum) goes in `03_build_features.py`. It also needs a **prior** in `src/signals/priors.py`, or stage 05 rejects it.
+A new **feature** goes in `03_build_features.py`. It also needs a **prior** in `src/signals/priors.py`, or stage 05 rejects it.
+Example, 12-1 momentum (`mom252_21`):
+- 03: `'momentum_skip': [(252, 21)]` builds `close[t-21] / close[t-252] − 1`;
+- 04: `('mom252_21', 'zscore_tanh', {})` in `SIGNAL_SPECS`;
+- priors: the rule `mom{w}_{s}` → family momentum, sign +1.
+- Other skip pairs, for example `(126, 21)`, need only the first two lines.
 
 ### 05 Selection: command-line options of `05_evaluate_signals.py`
 

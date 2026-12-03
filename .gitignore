@@ -31,3 +31,5 @@ README_*
 docs/methodology_*
 
 .DS_Store
+
+private/

@@ -108,6 +108,7 @@ Read the diagrams first. The text is only there to explain them.
 
 ```
  prices ──┬──> momentum    mom5 ... mom252     (return over the last w days)
+          │                mom252_21           (12-1: from 12 months ago to 1 month ago)
           ├──> volatility  vol5 ... vol252     (std of daily returns)
           ├──> liquidity   log_adv10 ... 60    (log of dollars traded per day)
           └──> beta        beta60, beta252     (sensitivity to the market)
@@ -120,6 +121,25 @@ Read the diagrams first. The text is only there to explain them.
 | **Solution** | Use trailing windows only, computed for each stock separately. |
 | **Why** | Short windows capture reversal, long windows capture trend. The data decides which ones work, in stage 05. |
 | **How** | `03_build_features.py`. A test cuts the prices at a date and checks that no earlier feature changes. |
+
+### 03b · 12-1 momentum: skip the last month
+
+```
+   t-252                                     t-21          t
+     |───────────── mom252_21 ────────────────|── skipped ──|
+       winners keep winning (momentum, +)       last month: losers rebound (reversal, −)
+
+   mom252    = close[t]    / close[t-252] − 1     both effects mixed: they partly cancel
+   mom252_21 = close[t-21] / close[t-252] − 1     the momentum effect alone
+```
+
+| | |
+|---|---|
+| **Problem** | The 12-month return holds two opposite effects: 11 months of momentum and 1 month of reversal. |
+| **Solution** | Leave the last 21 days out. This is the standard academic momentum factor (UMD). |
+| **Why** | A cleaner signal, with a prior written in advance: sign +1, family momentum (Jegadeesh-Titman 1993, Carhart 1997). |
+| **How** | `momentum_skip: [(252, 21)]` in `03_build_features.py`, `mom252_21` in `SIGNAL_SPECS` (04), rule `mom{w}_{s}` → momentum in `src/signals/priors.py`. |
+| **Note** | It is in the same family as `mom252`, so stage 06 averages them: the family gets one weight, not two. |
 
 ---
 
@@ -278,7 +298,7 @@ Read the diagrams first. The text is only there to explain them.
 
 ```
  kept signals ──> × prior sign ──> average inside each family ──> Elastic Net ──> one score
-                                   momentum: mom5, mom252          weights ≥ 0
+                                   momentum: mom252, mom252_21     weights ≥ 0
                                    liquidity: adv10, 20, 60        one-SE rule
 ```
 

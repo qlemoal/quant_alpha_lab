@@ -107,8 +107,9 @@ SIGNAL_SPECS = [
     ('mom60',  'zscore_tanh', {}),
     ('mom120', 'zscore_tanh', {}),
     ('mom252', 'zscore_tanh', {}),
+    ('mom252_21', 'zscore_tanh', {}),        # 12-1 momentum: skips the last month (reversal)
 
-    # Volatility (the sign is NOT flipped here: 05 and the combiner learn the sign from the data)
+    # Volatility (the sign is NOT flipped here: it is fixed ex ante in src/signals/priors.py)
     ('vol5',   'zscore_clip', {'low': -3, 'high': 3}),
     ('vol10',  'zscore_clip', {'low': -3, 'high': 3}),
     ('vol20',  'zscore_clip', {'low': -3, 'high': 3}),

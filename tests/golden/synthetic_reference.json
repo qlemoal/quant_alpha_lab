@@ -16,9 +16,9 @@
   "cluster_ari": 1.0,
   "market_mode_removed_share": 1.0,
   "beta_exposure_max_abs": 8.399335550185493e-15,
-  "realised_beta_full": 0.024352165968325075,
+  "realised_beta_full": 0.024357713137681907,
   "sharpe_gross_full": 2.7220217371127045,
-  "sharpe_net_full": 2.018396648157167,
-  "annual_cost_bps_full": 417.00032646602324,
-  "alpha_t_full": 5.158966363198163
+  "sharpe_net_full": 1.876949525427601,
+  "annual_cost_bps_full": 502.05378406683633,
+  "alpha_t_full": 4.79069172619995
 }

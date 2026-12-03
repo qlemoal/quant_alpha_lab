@@ -21,6 +21,7 @@ HOW A PRIOR IS FOUND FOR A COLUMN NAME
     A column that matches no rule has NO prior (prior_for returns None).
 
     mom5_zscore_tanh        -> strip transform -> "mom5"      -> rule "mom" with window <= 21 -> reversal
+    mom252_21_zscore_tanh   -> strip transform -> "mom252_21" -> rule "skip momentum"         -> momentum
     log_adv20_zscore_tanh   -> strip transform -> "log_adv20" -> rule "log_adv"               -> liquidity
 
 THE PRIORS ARE A CHOICE, NOT A RESULT
@@ -31,6 +32,7 @@ THE PRIORS ARE A CHOICE, NOT A RESULT
 References:
     Jegadeesh, N. (1990). Evidence of predictable behavior of security returns. JF, 45(3).    short-term reversal
     Jegadeesh, N. and Titman, S. (1993). Returns to buying winners and selling losers. JF, 48(1).    momentum
+    Carhart, M. (1997). On persistence in mutual fund performance. JF, 52(1).    12-1 momentum (UMD)
     Ang, A., Hodrick, R., Xing, Y. and Zhang, X. (2006). The cross-section of volatility and expected returns. JF, 61(1).
     Frazzini, A. and Pedersen, L. (2014). Betting against beta. JFE, 111(1).
     Amihud, Y. (2002). Illiquidity and stock returns. JFM, 5(1).
@@ -112,6 +114,8 @@ def prior_for(name: str) -> "Prior | None":
         return PRIORS['placebo']
 
     feature = strip_transform(name)
+    if re.fullmatch(r'mom\d+_\d+', feature):               # mom252_21: skips the reversal month, so momentum
+        return PRIORS['momentum']
     window = _window(feature)
     if feature.startswith('mom') and window is not None:
         return PRIORS['reversal'] if window <= SHORT_TERM_MAX_DAYS else PRIORS['momentum']

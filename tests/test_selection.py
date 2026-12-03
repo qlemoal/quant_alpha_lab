@@ -27,6 +27,7 @@ from src.evaluation.signals.selection import SelectionConfig, apply_gates, gate_
     ('mom20_zscore_tanh', 'reversal', -1),
     ('mom60_zscore_tanh', 'momentum', +1),
     ('mom252_rank', 'momentum', +1),
+    ('mom252_21_zscore_tanh', 'momentum', +1),
     ('vol60_zscore_clip', 'low_volatility', -1),
     ('log_adv20_zscore_tanh', 'illiquidity', -1),
     ('beta60_rank', 'low_beta', -1),

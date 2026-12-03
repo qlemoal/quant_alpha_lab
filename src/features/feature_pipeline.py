@@ -12,6 +12,7 @@ THE CHAIN
     [1] logret                   daily log-return of the adjusted close
     [2] beta{w}                  needs logret and the market return
     [3] mom{w}                   past return over w days
+        mom{w}_{s}               past return from w days ago to s days ago (12-1 momentum: mom252_21)
     [4] vol{w}                   std of logret over w days
     [5] dollar_volume, adv, log_adv{w}
     [6] fwdret                   LABEL (legacy, for the research scripts). Uses FUTURE prices.
@@ -30,7 +31,7 @@ import polars as pl
 from src.features.adv import add_adv, add_log_adv
 from src.features.beta import add_beta
 from src.features.liquidity import add_dollar_volume
-from src.features.momentum import add_momentum
+from src.features.momentum import add_momentum, add_skip_momentum
 from src.features.returns import add_log_returns, add_fwd_returns
 from src.features.volatility import add_volatility
 
@@ -44,13 +45,14 @@ def build_features(lf: pl.LazyFrame, windows: dict, min_tickers: int = 100) -> p
     '''
     Add all the features to the price table. Lazy: nothing is computed until .collect().
 
-    windows: {'beta': [...], 'momentum': [...], 'volatility': [...], 'adv': [...]}  (trading days)
+    windows: {'beta': [...], 'momentum': [...], 'momentum_skip': [(w, s)], 'volatility': [...], 'adv': [...]}
     min_tickers: a date needs this many stocks to have a market return (and so a beta).
     '''
     lf = lf.sort(['ticker', 'date'])
     lf = add_log_returns(lf)
     lf = add_beta(lf, window=windows['beta'], min_tickers=min_tickers)
     lf = add_momentum(lf, window=windows['momentum'])
+    lf = add_skip_momentum(lf, pairs=windows.get('momentum_skip', []))
     lf = add_volatility(lf, window=windows['volatility'])
     lf = add_dollar_volume(lf)
     lf = add_log_adv(lf, window=windows['adv'])

@@ -20,6 +20,7 @@ THE STAGE IN ONE PICTURE
             logret          log(close[t] / close[t-1])
             beta{w}         sensitivity to the equal-weight market, w days
             mom{w}          return over the last w days
+            mom{w}_{s}      return from w days ago to s days ago (mom252_21 = 12-1 momentum)
             vol{w}          daily volatility over the last w days
             dollar_volume   close_raw * volume          (dollars traded)
             log_adv{w}      log of the average dollar volume over w days
@@ -76,6 +77,7 @@ from src.utils.helpers import get_git_commit, file_hash
 WINDOWS = {                                    # in trading days
     'beta':       [60, 252],
     'momentum':   [5, 10, 20, 60, 120, 252],
+    'momentum_skip': [(252, 21)],              # 12-1 momentum: 12 months, minus the last one (reversal)
     'volatility': [5, 10, 20, 60, 120, 252],
     'adv':        [5, 10, 20, 60, 120, 252],
 }

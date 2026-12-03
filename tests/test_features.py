@@ -10,7 +10,7 @@ import pytest
 from src.features.feature_pipeline import build_features, check_ohlcv, check_features, LABEL_COLS
 from src.features.liquidity import add_dollar_volume
 
-WINDOWS = {'beta': [20], 'momentum': [5, 20], 'volatility': [5, 20], 'adv': [5, 20]}
+WINDOWS = {'beta': [20], 'momentum': [5, 20], 'momentum_skip': [(20, 5)], 'volatility': [5, 20], 'adv': [5, 20]}
 
 
 def make_ohlcv(n_days=150, n_tickers=8, seed=0):
@@ -58,6 +58,8 @@ def test_logret_momentum_volatility_by_hand():
     logret = np.diff(np.log(close))
     assert g['logret'][0] is None and g['logret'].to_numpy()[1:] == pytest.approx(logret)
     assert g['mom5'].to_numpy()[50] == pytest.approx(close[50] / close[45] - 1)
+    assert g['mom20_5'].to_numpy()[50] == pytest.approx(close[45] / close[30] - 1)     # skips the last 5 days
+    assert g['mom20_5'].null_count() == 20
     assert g['vol20'].to_numpy()[50] == pytest.approx(np.std(np.diff(np.log(close))[31:50], ddof=1) if False else
                                                       np.std(logret[50 - 20:50], ddof=1))   # logret[k-1] is the return of day k
     assert g['mom5'].null_count() == 5 and g['vol20'].null_count() == 20

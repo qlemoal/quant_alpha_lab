@@ -1,8 +1,8 @@
 {
-  "run_timestamp": "2026-11-30T09:51:06.398382",
+  "run_timestamp": "2026-12-02T20:30:00.068208",
   "source_ohlcv": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/clean/equities/US/SYNTH/daily/ohlcv/ohlcv.parquet",
   "ohlcv_hash": "sha256:4987a3a605e8d066",
-  "git_commit": "31fd109078b92095e628230ca10e54fd830a6b46",
+  "git_commit": "2c8e77a72c805285f67b1aebcd41d4597ddeb569",
   "windows": {
     "beta": [
       60,
@@ -15,6 +15,12 @@
       60,
       120,
       252
+    ],
+    "momentum_skip": [
+      [
+        252,
+        21
+      ]
     ],
     "volatility": [
       5,
@@ -58,6 +64,7 @@
     "mom60",
     "mom120",
     "mom252",
+    "mom252_21",
     "vol5",
     "vol10",
     "vol20",
@@ -104,6 +111,7 @@
       "mom60": 2.38,
       "mom120": 4.76,
       "mom252": 10.0,
+      "mom252_21": 10.0,
       "vol5": 0.2,
       "vol10": 0.4,
       "vol20": 0.79,
