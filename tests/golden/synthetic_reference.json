@@ -3,6 +3,7 @@
     "log_adv10_zscore_tanh",
     "log_adv20_zscore_tanh",
     "log_adv60_zscore_tanh",
+    "mom252_21_zscore_tanh",
     "mom252_zscore_tanh",
     "mom5_zscore_tanh"
   ],
@@ -11,14 +12,14 @@
     "momentum",
     "reversal"
   ],
-  "holdout_ic": 0.07116471076603967,
+  "holdout_ic": 0.0705931435687322,
   "avg_n_clusters": 7.8,
   "cluster_ari": 1.0,
   "market_mode_removed_share": 1.0,
-  "beta_exposure_max_abs": 8.399335550185493e-15,
-  "realised_beta_full": 0.024357713137681907,
-  "sharpe_gross_full": 2.7220217371127045,
-  "sharpe_net_full": 1.876949525427601,
-  "annual_cost_bps_full": 502.05378406683633,
-  "alpha_t_full": 4.79069172619995
+  "beta_exposure_max_abs": 6.162942145658863e-15,
+  "realised_beta_full": 0.02491405123020746,
+  "sharpe_gross_full": 2.6553995050702732,
+  "sharpe_net_full": 1.8435312510070654,
+  "annual_cost_bps_full": 486.83749406817327,
+  "alpha_t_full": 4.684745027797183
 }

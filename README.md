@@ -4,7 +4,7 @@
 
 > *If a strategy says PASS, would I paper-trade it?*
 
-It goes from raw prices to a dollar- and beta-neutral book, and judges it after costs, on 3 years the model never saw. Every way to fool yourself that we know of has a guard, a test, or a printed warning.
+It goes from raw prices to a dollar- and beta-neutral book, and judges it after costs, on 3 years the model never saw. Every way to fool signal evaluation that I know of has a guard, a test, or a printed warning.
 
 ---
 
@@ -25,10 +25,10 @@ It goes from raw prices to a dollar- and beta-neutral book, and judges it after 
  prices ──> features ──> signals ──> SELECT ──> COMBINE ──> risk model ──> weights ──> BACKTEST ──> CHECKLIST
  (01-02)     (03)         (04)       (05)        (06)         (07)          (08)        (09)         (end)
                                       │           │                                      │
-                          is it luck? ┘           └ one honest score       after costs, ┘
-                          (bootstrap,               (purged CV,            on the holdout,
-                           Romano-Wolf,              out-of-fold)          for every look
-                           every trial counted)                            at the holdout
+                          is it luck? ┘           └ one honest score        after costs, ┘
+                          (bootstrap,               (purged CV,             on the holdout,
+                           Romano-Wolf,              out-of-fold)           for every look
+                           every trial counted)                             at the holdout
 ```
 
 | | |

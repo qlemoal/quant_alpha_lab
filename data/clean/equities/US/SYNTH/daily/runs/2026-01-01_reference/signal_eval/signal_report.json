@@ -2,7 +2,7 @@
   "run_id": "2026-01-01_reference",
   "fwd_ret_col": "fwdret20",
   "horizon": 20,
-  "n_signals": 15,
+  "n_signals": 16,
   "selection_mode": "strict",
   "selection_config": {
     "fwer_alpha": 0.05,
@@ -34,8 +34,8 @@
     "prior": 0,
     "sign": 1,
     "fwer": 9,
-    "admitted": 5,
-    "tested": 15
+    "admitted": 6,
+    "tested": 16
   },
   "gates": [
     {
@@ -44,12 +44,12 @@
       "sign": -1,
       "mean_ic": -0.022535668597127252,
       "p_single": 0.000999000999000999,
-      "p_rw": 0.001998001998001998,
-      "p_all": 0.001998001998001998,
-      "dsr": 0.8248680307910043,
+      "p_rw": 0.002997002997002997,
+      "p_all": 0.002997002997002997,
+      "dsr": 0.8142688353966829,
       "nw_tstat": -5.586820629463925,
       "nonoverlap_tstat": -2.742496873697726,
-      "qvalue": 3.4689655481479065e-07,
+      "qvalue": 3.7002299180244336e-07,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": true,
@@ -64,10 +64,10 @@
       "p_single": 0.08691308691308691,
       "p_rw": 0.2137862137862138,
       "p_all": 0.2137862137862138,
-      "dsr": 0.23617405715977174,
+      "dsr": 0.2238138888888359,
       "nw_tstat": -1.838032095739765,
       "nonoverlap_tstat": -1.060531894315041,
-      "qvalue": 0.09007864908334758,
+      "qvalue": 0.08807690132593986,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -82,7 +82,7 @@
       "p_single": 0.5534465534465535,
       "p_rw": 0.5534465534465535,
       "p_all": 0.5534465534465535,
-      "dsr": 0.06387073563967088,
+      "dsr": 0.058932181577358585,
       "nw_tstat": 0.21773590736152287,
       "nonoverlap_tstat": -0.25463574585870863,
       "qvalue": 0.8276348847852995,
@@ -100,10 +100,10 @@
       "p_single": 0.06393606393606394,
       "p_rw": 0.21178821178821178,
       "p_all": 0.21178821178821178,
-      "dsr": 0.6460686334537981,
+      "dsr": 0.6313201132253027,
       "nw_tstat": 2.2826946764705207,
       "nonoverlap_tstat": 2.1440303012988084,
-      "qvalue": 0.042090674240071735,
+      "qvalue": 0.039908194835030976,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -118,10 +118,10 @@
       "p_single": 0.022977022977022976,
       "p_rw": 0.0999000999000999,
       "p_all": 0.0999000999000999,
-      "dsr": 0.9063005951250243,
+      "dsr": 0.8997298656647754,
       "nw_tstat": 3.2459104347466248,
       "nonoverlap_tstat": 3.0913055272531897,
-      "qvalue": 0.002926891664013498,
+      "qvalue": 0.002676015235669484,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -134,12 +134,30 @@
       "sign": 1,
       "mean_ic": 0.031738144780455564,
       "p_single": 0.004995004995004995,
-      "p_rw": 0.016983016983016984,
-      "p_all": 0.016983016983016984,
-      "dsr": 0.9385015521103331,
+      "p_rw": 0.01898101898101898,
+      "p_all": 0.01898101898101898,
+      "dsr": 0.9337478836256802,
       "nw_tstat": 3.7239809512217676,
       "nonoverlap_tstat": 3.1856000071107804,
-      "qvalue": 0.0005883171874752069,
+      "qvalue": 0.0006275383333068874,
+      "pass_prior": true,
+      "pass_sign": true,
+      "pass_fwer": true,
+      "selected": true,
+      "failed_gate": null
+    },
+    {
+      "signal": "mom252_21_zscore_tanh",
+      "family": "momentum",
+      "sign": 1,
+      "mean_ic": 0.031035248234335098,
+      "p_single": 0.004995004995004995,
+      "p_rw": 0.01898101898101898,
+      "p_all": 0.01898101898101898,
+      "dsr": 0.9357397879443144,
+      "nw_tstat": 3.4820126427130442,
+      "nonoverlap_tstat": 3.132261494495929,
+      "qvalue": 0.0013270938545986155,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": true,
@@ -154,10 +172,10 @@
       "p_single": 0.11288711288711288,
       "p_rw": 0.24475524475524477,
       "p_all": 0.24475524475524477,
-      "dsr": 0.3015291170234137,
+      "dsr": 0.28767119422266135,
       "nw_tstat": -1.5607639194579246,
       "nonoverlap_tstat": -1.260358589438568,
-      "qvalue": 0.13469239369023803,
+      "qvalue": 0.1340937608293925,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -172,10 +190,10 @@
       "p_single": 0.11788211788211789,
       "p_rw": 0.24475524475524477,
       "p_all": 0.24475524475524477,
-      "dsr": 0.14080237409873814,
+      "dsr": 0.13203234423690452,
       "nw_tstat": -1.5499841343447893,
       "nonoverlap_tstat": -0.6853837285034314,
-      "qvalue": 0.13469239369023803,
+      "qvalue": 0.1340937608293925,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -190,10 +208,10 @@
       "p_single": 0.13786213786213786,
       "p_rw": 0.24675324675324675,
       "p_all": 0.24675324675324675,
-      "dsr": 0.43979341973975167,
+      "dsr": 0.4238053126717573,
       "nw_tstat": -1.531228615979528,
       "nonoverlap_tstat": -1.6291399273639766,
-      "qvalue": 0.13469239369023803,
+      "qvalue": 0.1340937608293925,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -208,10 +226,10 @@
       "p_single": 0.08391608391608392,
       "p_rw": 0.2137862137862138,
       "p_all": 0.2137862137862138,
-      "dsr": 0.5568180519094322,
+      "dsr": 0.540870998480035,
       "nw_tstat": -1.8564403966897045,
       "nonoverlap_tstat": -1.903244575569748,
-      "qvalue": 0.09007864908334758,
+      "qvalue": 0.08807690132593986,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -226,10 +244,10 @@
       "p_single": 0.04295704295704296,
       "p_rw": 0.20679320679320679,
       "p_all": 0.20679320679320679,
-      "dsr": 0.7815674232098369,
+      "dsr": 0.7697069002543678,
       "nw_tstat": -2.1910798427299127,
       "nonoverlap_tstat": -2.50531923817402,
-      "qvalue": 0.04741002522246814,
+      "qvalue": 0.045513624213569415,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -244,10 +262,10 @@
       "p_single": 0.03596403596403597,
       "p_rw": 0.19480519480519481,
       "p_all": 0.19480519480519481,
-      "dsr": 0.7212209454896076,
+      "dsr": 0.7082242308656947,
       "nw_tstat": -2.3535545426315223,
       "nonoverlap_tstat": -2.2304979235014617,
-      "qvalue": 0.039846170702167685,
+      "qvalue": 0.037189759322023175,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": false,
@@ -260,12 +278,12 @@
       "sign": -1,
       "mean_ic": -0.02210198671098963,
       "p_single": 0.003996003996003996,
-      "p_rw": 0.016983016983016984,
-      "p_all": 0.016983016983016984,
-      "dsr": 0.9668234886630038,
+      "p_rw": 0.01898101898101898,
+      "p_all": 0.01898101898101898,
+      "dsr": 0.9639916326179822,
       "nw_tstat": -4.176376756487117,
       "nonoverlap_tstat": -3.8059954328456254,
-      "qvalue": 0.00014809454901287822,
+      "qvalue": 0.0001579675189470701,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": true,
@@ -278,12 +296,12 @@
       "sign": -1,
       "mean_ic": -0.021816111806192272,
       "p_single": 0.003996003996003996,
-      "p_rw": 0.016983016983016984,
-      "p_all": 0.016983016983016984,
-      "dsr": 0.8989101738588374,
+      "p_rw": 0.01898101898101898,
+      "p_all": 0.01898101898101898,
+      "dsr": 0.8915565857608632,
       "nw_tstat": -4.039550373216039,
       "nonoverlap_tstat": -3.066241092981059,
-      "qvalue": 0.00020082662160830766,
+      "qvalue": 0.0002142150630488615,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": true,
@@ -296,12 +314,12 @@
       "sign": -1,
       "mean_ic": -0.023255039673040597,
       "p_single": 0.002997002997002997,
-      "p_rw": 0.015984015984015984,
-      "p_all": 0.015984015984015984,
-      "dsr": 0.957094250932287,
+      "p_rw": 0.017982017982017984,
+      "p_all": 0.017982017982017984,
+      "dsr": 0.953425737583142,
       "nw_tstat": -4.332180624669421,
       "nonoverlap_tstat": -3.5416964162064493,
-      "qvalue": 0.00011072980414750244,
+      "qvalue": 0.00011811179109066927,
       "pass_prior": true,
       "pass_sign": true,
       "pass_fwer": true,
@@ -312,6 +330,7 @@
   "selected_signals": [
     "mom5_zscore_tanh",
     "mom252_zscore_tanh",
+    "mom252_21_zscore_tanh",
     "log_adv10_zscore_tanh",
     "log_adv20_zscore_tanh",
     "log_adv60_zscore_tanh"
@@ -388,6 +407,18 @@
       "nw_lag": 38,
       "p_value": 0.0001961057291584023,
       "nonoverlap_tstat": 3.1856000071107804
+    },
+    {
+      "signal": "mom252_21_zscore_tanh",
+      "mean_ic": 0.031035248234335098,
+      "std_ic": 0.08367772868388733,
+      "ir": 0.3708901845505174,
+      "hit_rate": 0.6426116838487973,
+      "n_obs": 1455,
+      "nw_tstat": 3.4820126427130442,
+      "nw_lag": 38,
+      "p_value": 0.0004976601954744808,
+      "nonoverlap_tstat": 3.132261494495929
     },
     {
       "signal": "vol5_zscore_clip",
@@ -503,7 +534,7 @@
     "run_id": "2026-01-01_reference",
     "signal_tag": "reference",
     "run_date": "2026-01-01",
-    "run_timestamp": "2026-12-02T20:28:50.420584",
+    "run_timestamp": "2026-12-03T19:43:24.684499",
     "signal_specs": [
       [
         "mom5",
@@ -532,6 +563,11 @@
       ],
       [
         "mom252",
+        "zscore_tanh",
+        {}
+      ],
+      [
+        "mom252_21",
         "zscore_tanh",
         {}
       ],
@@ -607,6 +643,7 @@
       "mom60_zscore_tanh",
       "mom120_zscore_tanh",
       "mom252_zscore_tanh",
+      "mom252_21_zscore_tanh",
       "vol5_zscore_clip",
       "vol10_zscore_clip",
       "vol20_zscore_clip",
@@ -634,7 +671,7 @@
     ],
     "date_start": null,
     "date_end": null,
-    "n_signals": 15,
+    "n_signals": 16,
     "n_rows": 756000,
     "output_cols": [
       "date",
@@ -645,6 +682,7 @@
       "mom60_zscore_tanh",
       "mom120_zscore_tanh",
       "mom252_zscore_tanh",
+      "mom252_21_zscore_tanh",
       "vol5_zscore_clip",
       "vol10_zscore_clip",
       "vol20_zscore_clip",
@@ -666,11 +704,11 @@
       "applied": false
     },
     "freq": "daily",
-    "git_commit": "2c8e77a72c805285f67b1aebcd41d4597ddeb569",
-    "git_diff": "2 files changed, 4 insertions(+), 4 deletions(-)",
+    "git_commit": "61b9c69305520602d7d5641fe200ef438136180f",
+    "git_diff": "3 files changed, 9 insertions(+), 9 deletions(-)",
     "features_file": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/clean/equities/US/SYNTH/daily/features/features.parquet",
-    "features_hash": "sha256:4dac98ee89aa9265",
-    "params_hash": "sha256:0815537cb04397cf",
+    "features_hash": "sha256:19cd849f92f18921",
+    "params_hash": "sha256:3ce34e56283c206c",
     "script_path": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/scripts/pipeline/04_generate_signals.py",
     "signal_stats": {
       "mom5_zscore_tanh": {
@@ -680,7 +718,7 @@
         "min": -0.9999999561375439,
         "max": 0.9999999999970182,
         "avg_names_per_date": 299.4047619047619,
-        "avg_cs_mean": -0.004830693232605852,
+        "avg_cs_mean": -0.004830693232605853,
         "avg_cs_std": 0.5996245676392593
       },
       "mom10_zscore_tanh": {
@@ -690,8 +728,8 @@
         "min": -0.999998282567866,
         "max": 0.9999999998593961,
         "avg_names_per_date": 298.8095238095238,
-        "avg_cs_mean": -0.006463846272153793,
-        "avg_cs_std": 0.6027945881816934
+        "avg_cs_mean": -0.006463846272153796,
+        "avg_cs_std": 0.6027945881816938
       },
       "mom20_zscore_tanh": {
         "null_pct": 0.7936507936507936,
@@ -700,8 +738,8 @@
         "min": -0.9999731838495991,
         "max": 0.9999999984876548,
         "avg_names_per_date": 297.6190476190476,
-        "avg_cs_mean": -0.00900059093363004,
-        "avg_cs_std": 0.6047353586687925
+        "avg_cs_mean": -0.009000590933630039,
+        "avg_cs_std": 0.6047353586687924
       },
       "mom60_zscore_tanh": {
         "null_pct": 2.380952380952381,
@@ -710,8 +748,8 @@
         "min": -0.9997423875422141,
         "max": 0.9999999925998402,
         "avg_names_per_date": 292.85714285714283,
-        "avg_cs_mean": -0.015672359631900987,
-        "avg_cs_std": 0.6052692044932569
+        "avg_cs_mean": -0.015672359631900983,
+        "avg_cs_std": 0.6052692044932568
       },
       "mom120_zscore_tanh": {
         "null_pct": 4.761904761904762,
@@ -721,7 +759,7 @@
         "max": 0.999999954603,
         "avg_names_per_date": 285.7142857142857,
         "avg_cs_mean": -0.02223431286614444,
-        "avg_cs_std": 0.6056914483789841
+        "avg_cs_std": 0.6056914483789843
       },
       "mom252_zscore_tanh": {
         "null_pct": 10.0,
@@ -730,8 +768,18 @@
         "min": -0.9970948567781971,
         "max": 0.9999999929735826,
         "avg_names_per_date": 270.0,
-        "avg_cs_mean": -0.03461892822603346,
-        "avg_cs_std": 0.6011839982968797
+        "avg_cs_mean": -0.034618928226033456,
+        "avg_cs_std": 0.60118399829688
+      },
+      "mom252_21_zscore_tanh": {
+        "null_pct": 10.0,
+        "mean": -0.032712991610776586,
+        "std": 0.6016288017050976,
+        "min": -0.9968427274866241,
+        "max": 0.9999999103175794,
+        "avg_names_per_date": 270.0,
+        "avg_cs_mean": -0.03271299161077659,
+        "avg_cs_std": 0.6023602380092513
       },
       "vol5_zscore_clip": {
         "null_pct": 0.1984126984126984,
@@ -740,8 +788,8 @@
         "min": -2.5777187955900094,
         "max": 3.0,
         "avg_names_per_date": 299.4047619047619,
-        "avg_cs_mean": -0.014134474360258522,
-        "avg_cs_std": 0.9362879568681407
+        "avg_cs_mean": -0.014134474360258518,
+        "avg_cs_std": 0.9362879568681404
       },
       "vol10_zscore_clip": {
         "null_pct": 0.3968253968253968,
@@ -750,7 +798,7 @@
         "min": -2.6823311291569176,
         "max": 3.0,
         "avg_names_per_date": 298.8095238095238,
-        "avg_cs_mean": -0.013721034922027293,
+        "avg_cs_mean": -0.013721034922027295,
         "avg_cs_std": 0.9380604805579998
       },
       "vol20_zscore_clip": {
@@ -761,7 +809,7 @@
         "max": 3.0,
         "avg_names_per_date": 297.6190476190476,
         "avg_cs_mean": -0.013208072005920108,
-        "avg_cs_std": 0.9409617531384028
+        "avg_cs_std": 0.9409617531384027
       },
       "vol60_zscore_clip": {
         "null_pct": 2.380952380952381,
@@ -770,7 +818,7 @@
         "min": -2.300778492484294,
         "max": 3.0,
         "avg_names_per_date": 292.85714285714283,
-        "avg_cs_mean": -0.011778424432647846,
+        "avg_cs_mean": -0.011778424432647847,
         "avg_cs_std": 0.9477917715171925
       },
       "vol120_zscore_clip": {
@@ -780,8 +828,8 @@
         "min": -2.255736020350482,
         "max": 3.0,
         "avg_names_per_date": 285.7142857142857,
-        "avg_cs_mean": -0.011294190653683958,
-        "avg_cs_std": 0.9504562624038694
+        "avg_cs_mean": -0.011294190653683953,
+        "avg_cs_std": 0.9504562624038698
       },
       "vol252_zscore_clip": {
         "null_pct": 10.0,
@@ -791,7 +839,7 @@
         "max": 3.0,
         "avg_names_per_date": 270.0,
         "avg_cs_mean": -0.011161830347610074,
-        "avg_cs_std": 0.9523766863961488
+        "avg_cs_std": 0.9523766863961491
       },
       "log_adv10_zscore_tanh": {
         "null_pct": 0.35714285714285715,
@@ -800,8 +848,8 @@
         "min": -0.9973025502043735,
         "max": 0.9999999994298714,
         "avg_names_per_date": 298.92857142857144,
-        "avg_cs_mean": -0.01697555545247659,
-        "avg_cs_std": 0.6186504134287601
+        "avg_cs_mean": -0.016975555452476584,
+        "avg_cs_std": 0.6186504134287598
       },
       "log_adv20_zscore_tanh": {
         "null_pct": 0.753968253968254,
@@ -810,8 +858,8 @@
         "min": -0.9967666526959752,
         "max": 0.9999999989053898,
         "avg_names_per_date": 297.73809523809524,
-        "avg_cs_mean": -0.017376292208073883,
-        "avg_cs_std": 0.6182153039348816
+        "avg_cs_mean": -0.017376292208073876,
+        "avg_cs_std": 0.6182153039348819
       },
       "log_adv60_zscore_tanh": {
         "null_pct": 2.3412698412698414,
