@@ -71,3 +71,22 @@ def add_fwdret_horizon(lf: pl.LazyFrame, horizon: int = 1, terminal: bool = Fals
         exit_ = pl.when(exit_.is_null() & c('is_dead')).then(c('close').log().last()).otherwise(exit_)
     fwd_expr = (exit_ - log_open.shift(-1)).over('ticker')
     return lf.sort(['ticker', 'date']).with_columns(fwd_expr.alias(f'fwdret{horizon}'))
+
+
+def add_intraday_split(lf: pl.LazyFrame, horizon: int) -> pl.LazyFrame:
+    '''
+    DIAGNOSTIC LABELS. Split fwdret{h} into the part earned in the day and the part earned at night:
+
+        day t+1                 day t+2                       day t+h
+        open ─intra─ close ─night─ open ─intra─ close ─ ... ─ close ─night─ open t+1+h
+
+        intra{h}[t] = Σ_{d=t+1..t+h} log(close[d]) - log(open_adj[d])          h intraday pieces
+        night{h}[t] = fwdret{h}[t] - intra{h}[t]                                h overnight pieces
+
+    Log returns add up, so intra{h} + night{h} = fwdret{h} exactly. `close` and `open_adj` are on the same
+    adjusted scale, so an ex-dividend drop is not counted as an overnight loss. Needs fwdret{h} in the frame.
+    '''
+    day = c('close').log() - c('open_adj').log()
+    intra = day.rolling_sum(horizon).shift(-horizon).over('ticker')
+    return (lf.sort(['ticker', 'date']).with_columns(intra.alias(f'intra{horizon}'))
+            .with_columns((c(f'fwdret{horizon}') - c(f'intra{horizon}')).alias(f'night{horizon}')))

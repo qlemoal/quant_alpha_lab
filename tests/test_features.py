@@ -118,3 +118,14 @@ def test_check_features_rejects_inf():
     bad = out.with_columns(pl.when(pl.col('date') == 60).then(float('inf')).otherwise(pl.col('mom5')).alias('mom5'))
     with pytest.raises(ValueError, match='inf'):
         check_features(bad, WINDOWS)
+
+def test_intraday_split_adds_up_and_matches_by_hand():
+    from src.features.returns import add_fwdret_horizon, add_intraday_split
+    o = [10.0, 11.0, 12.0, 11.5, 13.0, 12.0]
+    cl = [10.5, 11.2, 11.8, 12.2, 12.5, 12.4]
+    lf = pl.DataFrame({'ticker': ['A'] * 6, 'date': list(range(6)), 'open_adj': o, 'close': cl}).lazy()
+    df = add_intraday_split(add_fwdret_horizon(lf, 2), 2).collect()
+    # t = 0: entry open[1], exit open[3]; intraday pieces on days 1 and 2
+    assert np.isclose(df['intra2'][0], np.log(11.2 / 11.0) + np.log(11.8 / 12.0))
+    assert np.isclose(df['intra2'][0] + df['night2'][0], np.log(11.5 / 11.0))
+    assert np.isclose(df['night2'][0], np.log(12.0 / 11.2) + np.log(11.5 / 11.8))

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>quant_alpha_lab: the whole process on one page</title>
+<style>
+  :root { --ink:#1d2430; --mute:#5b6575; --line:#d7dce4; --bg:#f7f8fa; --card:#fff;
+          --data:#2f6db5; --sig:#7a4fc0; --sel:#c0392b; --comb:#b7791f; --risk:#2f855a; --bt:#1f7a8c; --trap:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .page { max-width:1020px; margin:0 auto; padding:28px 22px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:38px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--ink); }
+  .sub { color:var(--mute); margin:0 0 18px; }
+  .goal { background:var(--ink); color:#fff; border-radius:10px; padding:14px 18px; font-size:17px; }
+  .goal b { color:#ffd479; }
+  pre, code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size:12.5px; }
+  pre { margin:8px 0 0; background:#f3f5f8; border:1px solid var(--line); border-radius:6px; padding:8px 10px; overflow-x:auto; line-height:1.35; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .note { color:var(--mute); font-size:13px; }
+  /* pipeline */
+  .stage { display:grid; grid-template-columns:86px minmax(0,1fr) 210px; gap:0; background:var(--card); border:1px solid var(--line);
+           border-left:8px solid var(--c); border-radius:10px; overflow:hidden; }
+  .stage .num { background:var(--c); color:#fff; font-weight:700; font-size:22px; display:flex; flex-direction:column;
+                align-items:center; justify-content:center; text-align:center; padding:6px; }
+  .stage .num small { font-size:11px; font-weight:500; opacity:.9; }
+  .stage .body { padding:12px 14px; }
+  .stage .body h3 { margin:0 0 2px; font-size:16px; }
+  .stage .q { color:var(--c); font-weight:600; margin:0 0 6px; }
+  .stage .guard { background:#fff5f4; border-left:1px solid var(--line); padding:12px; font-size:13px; }
+  .stage .guard b { color:var(--trap); display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; }
+  .stage .guard .out { margin-top:10px; color:var(--mute); font-size:12px; }
+  .stage .guard .out b { color:var(--mute); }
+  .arrow { text-align:center; color:var(--mute); font-size:13px; height:34px; line-height:34px; position:relative; }
+  .arrow:before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:2px solid #9aa3b2; }
+  .arrow span { position:relative; background:var(--bg); padding:0 8px; }
+  .deep { margin:10px 0 0 30px; border:1px dashed var(--c); border-radius:10px; padding:12px 14px; background:#fff; }
+  .deep h4 { margin:0 0 6px; color:var(--c); font-size:14px; text-transform:uppercase; letter-spacing:.04em; }
+  .phase { margin:26px 0 8px; font-weight:700; color:var(--mute); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+  ol.steps { margin:6px 0 0; padding-left:20px; } ol.steps li { margin:2px 0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  td, th { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  th { background:#eef1f5; }
+  .pass { color:#1e7d32; font-weight:700; } .fail { color:var(--trap); font-weight:700; }
+  svg text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (max-width: 900px) { .stage { grid-template-columns:70px minmax(0,1fr); }
+    .stage .guard { grid-column:1 / -1; border-left:none; border-top:1px solid var(--line); }
+    .two { grid-template-columns:1fr; } .deep { margin-left:0; } }
+  @media print { body { background:#fff; } .stage, .card, .deep { break-inside:avoid; } }
+</style>
+</head>
+<body><div class="page">
+
+<h1>quant_alpha_lab: the whole process on one page</h1>
+<p class="sub">An equity long-short research lab. Read this page from top to bottom. Each box answers one question,
+and its red column names the trap it guards against.</p>
+
+<div class="goal">The question behind every choice: <b>if a signal is said to PASS, would you trade it live?</b><br>
+So each stage must remove one way to fool yourself, and stay simple enough to explain.</div>
+
+<!-- ============================================================ CLOCK -->
+<h2>1 · The clock: what we know, when we trade, what we measure</h2>
+<div class="card">
+<svg viewBox="0 0 960 230" width="100%">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1d2430"/></marker></defs>
+  <!-- days -->
+  <g font-size="13" fill="#1d2430">
+    <rect x="20"  y="40" width="170" height="44" fill="#eef1f5" stroke="#9aa3b2"/><text x="105" y="30" text-anchor="middle" font-weight="700">day t</text>
+    <rect x="240" y="40" width="170" height="44" fill="#eef1f5" stroke="#9aa3b2"/><text x="325" y="30" text-anchor="middle" font-weight="700">day t+1</text>
+    <rect x="460" y="40" width="170" height="44" fill="#eef1f5" stroke="#9aa3b2"/><text x="545" y="30" text-anchor="middle" font-weight="700">day t+2</text>
+    <text x="680" y="66" font-size="20" fill="#5b6575">· · ·</text>
+    <rect x="740" y="40" width="170" height="44" fill="#eef1f5" stroke="#9aa3b2"/><text x="825" y="30" text-anchor="middle" font-weight="700">day t+1+h</text>
+    <text x="28" y="67" font-size="11" fill="#5b6575">open</text><text x="155" y="67" font-size="11" fill="#5b6575">close</text>
+    <text x="248" y="67" font-size="11" fill="#5b6575">open</text><text x="375" y="67" font-size="11" fill="#5b6575">close</text>
+    <text x="468" y="67" font-size="11" fill="#5b6575">open</text><text x="595" y="67" font-size="11" fill="#5b6575">close</text>
+    <text x="748" y="67" font-size="11" fill="#5b6575">open</text>
+  </g>
+  <!-- markers -->
+  <circle cx="185" cy="62" r="7" fill="#7a4fc0"/><text x="185" y="110" text-anchor="middle" font-size="12" fill="#7a4fc0" font-weight="700">signal known</text>
+  <text x="185" y="125" text-anchor="middle" font-size="11" fill="#5b6575">features use prices up to this close</text>
+  <circle cx="245" cy="62" r="7" fill="#1f7a8c"/><text x="268" y="150" font-size="12" fill="#1f7a8c" font-weight="700">we trade (entry)</text>
+  <circle cx="745" cy="62" r="7" fill="#1f7a8c"/><text x="745" y="150" text-anchor="middle" font-size="12" fill="#1f7a8c" font-weight="700">exit</text>
+  <line x1="245" y1="172" x2="742" y2="172" stroke="#1d2430" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="245" y1="165" x2="245" y2="179" stroke="#1d2430" stroke-width="2"/>
+  <text x="495" y="195" text-anchor="middle" font-size="13" font-weight="700">label fwdret{h} = log open(t+1+h) − log open(t+1)</text>
+  <text x="495" y="214" text-anchor="middle" font-size="12" fill="#5b6575">= h intraday pieces (open → close) + h overnight pieces (close → next open): see overnight_split.py</text>
+</svg>
+<p class="note">Why a gap of one open between the signal and the trade: you cannot trade at the close price you use to compute the signal.
+Horizons h = 1, 5, 10, 20 days. Selection uses h = 20.</p>
+</div>
+
+<!-- ============================================================ CALENDAR -->
+<h2>2 · The calendar: which dates each stage may see</h2>
+<div class="card">
+<svg viewBox="0 0 960 270" width="100%">
+  <g font-size="12">
+    <text x="20" y="22" font-weight="700" font-size="13">Main run (one cut)</text>
+    <rect x="20" y="32" width="560" height="38" fill="#e7eefa" stroke="#2f6db5"/>
+    <text x="300" y="56" text-anchor="middle" fill="#2f6db5" font-weight="700">SEARCH PERIOD: 05 selects, 06 fits (look as much as you want)</text>
+    <rect x="580" y="32" width="40" height="38" fill="#fde8e6" stroke="#b42318"/><text x="600" y="90" text-anchor="middle" fill="#b42318" font-size="11">embargo</text>
+    <text x="600" y="104" text-anchor="middle" fill="#b42318" font-size="11">37 days</text>
+    <rect x="620" y="32" width="320" height="38" fill="#fff4dc" stroke="#b7791f"/>
+    <text x="780" y="50" text-anchor="middle" fill="#8a5a12" font-weight="700">HOLDOUT: last 756 days</text>
+    <text x="780" y="64" text-anchor="middle" fill="#8a5a12" font-size="11">looked at ONCE per run, every look is counted</text>
+    <text x="20" y="96" fill="#5b6575" font-size="11">2016</text><text x="930" y="96" fill="#5b6575" font-size="11" text-anchor="end">2025</text>
+
+    <text x="20" y="140" font-weight="700" font-size="13">Walk-forward (walk_forward.py): the same choice, made again every year</text>
+    <!-- rows -->
+    <rect x="20" y="152" width="460" height="18" fill="#e7eefa" stroke="#2f6db5"/><rect x="480" y="152" width="14" height="18" fill="#fde8e6"/><rect x="494" y="152" width="90" height="18" fill="#fff4dc" stroke="#b7791f"/><text x="539" y="165" text-anchor="middle" font-size="11">test 2021</text>
+    <rect x="20" y="174" width="550" height="18" fill="#e7eefa" stroke="#2f6db5"/><rect x="570" y="174" width="14" height="18" fill="#fde8e6"/><rect x="584" y="174" width="90" height="18" fill="#fff4dc" stroke="#b7791f"/><text x="629" y="187" text-anchor="middle" font-size="11">test 2022</text>
+    <rect x="20" y="196" width="640" height="18" fill="#e7eefa" stroke="#2f6db5"/><rect x="660" y="196" width="14" height="18" fill="#fde8e6"/><rect x="674" y="196" width="90" height="18" fill="#fff4dc" stroke="#b7791f"/><text x="719" y="209" text-anchor="middle" font-size="11">test 2023</text>
+    <rect x="20" y="218" width="730" height="18" fill="#e7eefa" stroke="#2f6db5"/><rect x="750" y="218" width="14" height="18" fill="#fde8e6"/><rect x="764" y="218" width="90" height="18" fill="#fff4dc" stroke="#b7791f"/><text x="809" y="231" text-anchor="middle" font-size="11">test 2024 …</text>
+    <text x="250" y="166" text-anchor="middle" font-size="11" fill="#2f6db5">train: all data before the gap</text>
+    <path d="M870,160 L900,160 L900,232 L870,232" fill="none" stroke="#1d2430"/>
+    <text x="906" y="190" font-size="11">glue the</text><text x="906" y="204" font-size="11">test years</text><text x="906" y="218" font-size="11">→ 07, 08, 09</text>
+    <text x="20" y="260" font-size="12" fill="#5b6575">One Sharpe on the glued daily returns (not an average of yearly Sharpes). It answers: "does the PROCESS work year after year?"</text>
+  </g>
+</svg>
+</div>
+
+<!-- ============================================================ PIPELINE -->
+<h2>3 · The pipeline, stage by stage</h2>
+
+<div class="phase">Phase A · Data (once per dataset, shared by all runs)</div>
+
+<div class="stage" style="--c:var(--data)">
+  <div class="num">01–02<small>prices</small></div>
+  <div class="body"><h3>Download and clean the prices</h3>
+    <p class="q">Are the prices right and on one scale?</p>
+    Types, duplicates, bad rows. Adjusted close (splits + dividends) and <code>open_adj</code> on the same scale.</div>
+  <div class="guard"><b>Trap</b>A fake jump on a split or dividend day looks like a return.
+    <div class="out"><b>Out</b> ohlcv.parquet</div></div>
+</div>
+<div class="arrow"><span>prices</span></div>
+<div class="stage" style="--c:var(--data)">
+  <div class="num">02b<small>universe</small></div>
+  <div class="body"><h3>Point-in-time universe</h3>
+    <p class="q">On each date, which stocks could we really have traded?</p>
+    Top N by dollar volume using that day's data only. Audit: does the file contain dead companies?</div>
+  <div class="guard"><b>Trap</b>Survivorship: testing only on stocks that are still alive today.
+    <div class="out"><b>Out</b> universe.parquet, audit</div></div>
+</div>
+<div class="arrow"><span>prices + universe</span></div>
+<div class="stage" style="--c:var(--data)">
+  <div class="num">03<small>features</small></div>
+  <div class="body"><h3>Features: raw measurements per stock and day</h3>
+    <p class="q">What can we measure at the close of t?</p>
+<pre>momentum   mom{w}     = close(t)/close(t−w) − 1          w = 5 … 252
+12-1       mom252_21  = close(t−21)/close(t−252) − 1      skip the last month
+volatility vol{w}     = std of daily returns over w days
+liquidity  log_adv{w} = log of the average dollar volume</pre></div>
+  <div class="guard"><b>Trap</b>Look-ahead: a feature that uses a price after t. Tests check every feature against a by-hand value.
+    <div class="out"><b>Out</b> features.parquet</div></div>
+</div>
+
+<div class="phase">Phase B · One experiment = one run folder runs/{date}_{tag}/ (stages 04 to 09)</div>
+
+<div class="stage" style="--c:var(--sig)">
+  <div class="num">04<small>signals</small></div>
+  <div class="body"><h3>Signals: make the features comparable across stocks</h3>
+    <p class="q">For each day, which stocks rank high and low on this feature?</p>
+<pre>raw feature (one day, all stocks)  ──> z-score across stocks ──> tanh or clip  ──> signal in [−1, +1]
+      mom5:  +8%  −2%  +1% …                 +1.9  −0.6  +0.1          +0.96 −0.54 +0.10
++ labels fwdret1, 5, 10, 20 (open to open, see the clock)</pre>
+    16 signals in the default spec. Each is <code>{feature}_{method}</code>, e.g. <code>mom5_zscore_tanh</code>.</div>
+  <div class="guard"><b>Trap</b>A few extreme stocks drive everything (tanh and clip cap them). Labels built from the wrong ticker (tested).
+    <div class="out"><b>Out</b> signals.parquet, config.json</div></div>
+</div>
+<div class="arrow"><span>signals + labels</span></div>
+
+<div class="stage" style="--c:var(--sel)">
+  <div class="num">05<small>select</small></div>
+  <div class="body"><h3>Selection: is this signal real, or luck?</h3>
+    <p class="q">Does the signal predict the label by more than luck can explain, given that we tried many?</p>
+    One number per day: the <b>IC</b> = rank correlation between the signal and the next 20-day return, across stocks.
+    Then three gates, in order:
+<pre>gate 1  prior   the signal has an economic story, written BEFORE the test  (priors.py)
+gate 2  sign    the mean IC has the sign of the story                      (reversal: −, momentum: +)
+gate 3  luck    p_all < 0.05   (block bootstrap + Romano-Wolf + every earlier trial counted)</pre></div>
+  <div class="guard"><b>Trap</b>Data mining: try 100 signals, 5 pass by chance. Also overlap: 20-day labels make days dependent, so naive t-stats are about 4× too big.
+    <div class="out"><b>Out</b> selected_signals.json, ic tables</div></div>
+</div>
+
+<div class="deep" style="--c:var(--sel)">
+<h4>Inside gate 3, part 1: why blocks</h4>
+<div class="two">
+<div>
+<svg viewBox="0 0 440 170" width="100%">
+  <g font-size="11">
+    <text x="0" y="14" font-weight="700">Daily ICs with a 20-day label</text>
+    <rect x="0" y="22" width="420" height="16" fill="#fff"/>
+    <!-- overlapping windows -->
+    <rect x="10" y="26" width="200" height="10" fill="#c0392b" opacity=".35"/><text x="215" y="35">day d: returns of d+1 … d+20</text>
+    <rect x="20" y="42" width="200" height="10" fill="#c0392b" opacity=".35"/><text x="225" y="51">day d+1: shares 19 of 20 days</text>
+    <rect x="30" y="58" width="200" height="10" fill="#c0392b" opacity=".35"/><text x="235" y="67">day d+2: shares 18 …</text>
+    <text x="0" y="92" font-weight="700">So neighbour days are almost copies:</text>
+    <text x="0" y="108">corr(IC_d, IC_d+k) ≈ 1 − k/20</text>
+    <text x="0" y="124">true Var(mean IC) ≈ σ²/n × 20</text>
+    <text x="0" y="140" fill="#b42318">shuffle single days → Var = σ²/n → SE 4.5× too small</text>
+    <text x="0" y="158" fill="#2f855a">shuffle BLOCKS of days → the memory stays inside each block</text>
+  </g>
+</svg>
+</div>
+<div>
+<svg viewBox="0 0 440 170" width="100%">
+  <g font-size="11">
+    <text x="0" y="14" font-weight="700">One fake history (stationary block bootstrap)</text>
+    <g>
+      <rect x="0"   y="24" width="420" height="20" fill="#eef1f5" stroke="#9aa3b2"/><text x="4" y="38">real:  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 …</text>
+      <rect x="0"  y="58" width="70" height="20" fill="#f6d5d1" stroke="#c0392b"/><text x="6" y="72">6 7 8 9</text>
+      <rect x="70" y="58" width="45" height="20" fill="#d9ecdf" stroke="#2f855a"/><text x="76" y="72">2 3</text>
+      <rect x="115" y="58" width="95" height="20" fill="#e7eefa" stroke="#2f6db5"/><text x="121" y="72">12 13 14 15 16</text>
+      <rect x="210" y="58" width="60" height="20" fill="#fff4dc" stroke="#b7791f"/><text x="216" y="72">4 5 6</text>
+      <text x="278" y="72">… until n days</text>
+    </g>
+    <text x="0" y="100">random start, random length (mean set by Politis-White, at least h)</text>
+    <text x="0" y="120" font-weight="700">Repeat 1000 times → 1000 fake histories.</text>
+    <text x="0" y="138">Each is centred: fake t* = (mean* − real mean) / se*</text>
+    <text x="0" y="156" fill="#5b6575">= what t looks like in a world where the true IC is 0</text>
+  </g>
+</svg>
+</div>
+</div>
+<h4 style="margin-top:12px">Inside gate 3, part 2: studentize (t, not the mean)</h4>
+<pre>on the real series AND again on every fake series, the same way:
+   mean = average of all daily ICs
+   se   = batch means: cut the series into consecutive batches of L days (L ≥ 4h, ≥ 2 blocks),
+          average each batch, se = std(batch means) / √(number of batches)
+   t    = mean / se
+why recompute se on each fake series: with ~17 batches the se is itself noisy, so t has fat tails
+(like a Student t with 16 df: 5% bar ≈ 2.12, not 1.96). Shuffling single days would hide that.</pre>
+<h4 style="margin-top:12px">Inside gate 3, part 3: Romano-Wolf step-down (the best of K is lucky by construction)</h4>
+<pre>real t:   A = 3.5    B = 2.6    C = 1.2           1000 fake vectors (t*_A, t*_B, t*_C), same days for all
+
+step 1  {A,B,C}  M = max(t*_A, t*_B, t*_C) per resample   p_A = share of M ≥ 3.5
+step 2  {B,C}    M = max(t*_B, t*_C)                       p_B = max(p_A, share of M ≥ 2.6)
+step 3  {C}      M = t*_C                                  p_C = max(p_B, share of t*_C ≥ 1.2)
+
+"step down": once A is real, A leaves the max, so the bar for B is lower (more power).
+correlated signals → the max grows less → a smaller penalty than Bonferroni, for free.
+
+p_all = p_RW × (K + earlier trials) / K        earlier trials: trials.py counts every signal tried in earlier runs</pre>
+</div>
+
+<div class="arrow"><span>kept signals</span></div>
+
+<div class="stage" style="--c:var(--comb)">
+  <div class="num">06<small>combine</small></div>
+  <div class="body"><h3>Combine: one score per stock and day</h3>
+    <p class="q">How much weight should each kept idea get?</p>
+<pre>kept signals × prior sign ──> average inside each family ──> Elastic Net ──> one score
+                               reversal:  mom5, mom10          weights ≥ 0
+                               momentum:  mom252, mom252_21    one-SE rule (most cautious fit)
+                               liquidity: log_adv10, 20, 60
+                               low vol:   vol60 … vol252</pre>
+    A family = one economic idea. adv10/20/60 have a correlation of about 0.9: one idea measured three times.
+    The number of families is not capped; it is simply how many ideas 05 kept (often 2 to 5).</div>
+  <div class="guard"><b>Trap</b>Overfitting the combination: unstable weights, signs that flip. Fixed with few columns, weights ≥ 0, one-SE.
+    <div class="out"><b>Out</b> en_scores, en_model/model.json, holdout IC</div></div>
+</div>
+<div class="deep" style="--c:var(--comb)">
+<h4>How the Elastic Net is tuned without leaking: purged CPCV</h4>
+<pre>search period cut into 10 blocks; each fold tests 2 blocks and trains on the rest → C(10,2) = 45 folds
+   blocks:  1   2   3   4   5   6   7   8   9   10
+   fold k:  .   T  |x| .   .   T  |x| .   .   .        T = test    x = purged / embargoed days    . = train
+purge: drop training days whose 20-day label overlaps a test day. embargo: drop a few more after it.
+45 out-of-sample scores → choose the penalty → one-SE rule → refit on the whole search period.</pre>
+</div>
+
+<div class="arrow"><span>score</span></div>
+
+<div class="stage" style="--c:var(--risk)">
+  <div class="num">07<small>risk</small></div>
+  <div class="body"><h3>Risk model: how do the stocks move together?</h3>
+    <p class="q">Which co-movements are real, and which are noise in a 300 × 300 correlation matrix?</p>
+<pre>past returns ──> correlation ──> Marchenko-Pastur: eigenvalues inside the noise band → replaced by their mean
+                              ──> Ledoit-Wolf shrinkage ──> covariance Σ
+                              ──> Louvain on the cleaned correlation ──> clusters (sector-like groups)</pre></div>
+  <div class="guard"><b>Trap</b>An optimizer that trusts noise: it bets on correlations that are not real. Past data only.
+    <div class="out"><b>Out</b> risk_model/ (Σ, clusters)</div></div>
+</div>
+<div class="arrow"><span>score + Σ + clusters</span></div>
+
+<div class="stage" style="--c:var(--risk)">
+  <div class="num">08<small>weights</small></div>
+  <div class="body"><h3>Weights: keep only the bet we intend</h3>
+    <p class="q">How much to buy and short of each stock, with no hidden market, sector or style bet?</p>
+<pre>score + Σ ──> raw weights w ──> remove exposures:  w_clean = w − Aᵀ(AAᵀ)⁺ A w ──> scale to the target gross
+                                 A rows:  ones           → dollar neutral
+                                          beta           → market neutral
+                                          style z-scores → only styles 05 did NOT keep (unintended)
+                                          cluster dummies→ sector neutral</pre></div>
+  <div class="guard"><b>Trap</b>A factor bet sold as alpha: "my signal works" when the book is just long low-vol stocks.
+    <div class="out"><b>Out</b> weights/</div></div>
+</div>
+<div class="deep" style="--c:var(--risk)">
+<h4>Removing one style, by hand (4 stocks)</h4>
+<table>
+<tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>check</th></tr>
+<tr><td>raw weight w</td><td>+0.5</td><td>+0.3</td><td>−0.2</td><td>−0.6</td><td>Σw = 0 (dollar neutral)</td></tr>
+<tr><td>vol z-score z</td><td>+1</td><td>+1</td><td>−1</td><td>−1</td><td></td></tr>
+<tr><td>exposure Σ w·z</td><td colspan="4">0.5 + 0.3 + 0.2 + 0.6 = <b>1.6</b> → the book is mostly "buy volatile stocks"</td><td></td></tr>
+<tr><td>w − z·(1.6 / Σz²) = w − 0.4·z</td><td>+0.1</td><td>−0.1</td><td>+0.2</td><td>−0.2</td><td>Σ w·z = 0 ✓ Σw = 0 ✓</td></tr>
+</table>
+<p class="note">Gross 1.6 → 0.6: 62% of the book was the vol bet. With several rows in A, the formula does the same for all at once
+(a least-squares projection). A style is removed only in a year where 05 did NOT keep its family. If momentum is kept, momentum stays: it is the bet.</p>
+</div>
+
+<div class="arrow"><span>target weights</span></div>
+
+<div class="stage" style="--c:var(--bt)">
+  <div class="num">09<small>backtest</small></div>
+  <div class="body"><h3>Backtest: what would we have earned, after costs?</h3>
+    <p class="q">Net of realistic costs, is the Sharpe above 0 by more than luck, and where does the return come from?</p>
+<pre>each day: trade 25% of the gap to the target (less turnover)
+costs:    half-spread 3 bps + √-impact (k = 0.5) + commission 1 bp + borrow 50 bps/yr on shorts
+Sharpe:   95% range from a block bootstrap of daily net returns, widened for every holdout look
+2× costs: the Sharpe must stay above 0
+sources:  net return = α + Σ βᵢ × style return i     (Newey-West t on α)</pre></div>
+  <div class="guard"><b>Trap</b>Paper profits: no costs, a lucky period, a reused holdout, a style bet in disguise.
+    <div class="out"><b>Out</b> backtest/ (metrics, P&amp;L, sources)</div></div>
+</div>
+<div class="arrow"><span>numbers</span></div>
+
+<div class="card" style="border:2px solid var(--ink)">
+<b style="font-size:16px">The checklist: would you paper-trade this?</b> (run_experiment.py prints it at the end)
+<pre><span class="pass">[PASS]</span> not luck in the search period     05 kept at least one signal
+<span class="pass">[PASS]</span> predicts the holdout              06 holdout IC > 0
+<span class="pass">[PASS]</span> skill after costs                09 holdout Sharpe range above 0 (widened for every look)
+<span class="pass">[PASS]</span> survives higher costs            09 Sharpe > 0 at 2× costs
+<span class="pass">[PASS]</span> market neutral                   09 beta between −0.1 and +0.1
+       ALL CHECKS PASS → paper trading (live prices, no money). Not more.      any <span class="fail">[FAIL]</span> → do not trade it</pre>
+</div>
+
+<!-- ============================================================ AROUND -->
+<h2>4 · Around the pipeline: the tools of the researcher</h2>
+<div class="two">
+<div class="card"><b>Trial registry</b> <code>src/evaluation/trials.py</code>
+<pre>every run folder = a record of what you tried
+earlier trials = distinct signals of earlier runs
+holdout looks  = earlier runs that reached the holdout
+→ 05 scales p, 09 widens the Sharpe range</pre>
+<p class="note">Why: "I tried 3 things this week" must count in the p-value of the 4th.</p></div>
+<div class="card"><b>IC profile</b> <code>scripts/research/ic_profile.py</code>
+<pre>IC
+ |   plateau  o─o─o─o      = plausible
+ |   spike        O        = luck
+ └──────────────── window</pre>
+<p class="note">Window × horizon, ± 2 SE, search period only. Looking is free; choosing a window is a trial (quote its p_rw).</p></div>
+<div class="card"><b>Overnight split</b> <code>scripts/research/overnight_split.py</code>
+<pre>fwdret = intraday part + overnight part
+long-short return of each signal on each part</pre>
+<p class="note">Why: a book that is flat at night keeps only the intraday part.</p></div>
+<div class="card"><b>Walk-forward</b> <code>scripts/pipeline/walk_forward.py</code>
+<pre>every year: redo 05 + 06 on the past → trade the next year
+glue the years → 07, 08, 09</pre>
+<p class="note">Why: the main run makes one choice at one date. Live, you choose again every year.</p></div>
+</div>
+
+<h2>5 · Adding a new signal to an existing book (the research loop)</h2>
+<div class="card">
+<pre>idea (with an economic story, written first)
+   │
+   ▼
+04 build it ──> IC profile: plateau? which horizon? ──> overnight split: when does it earn?
+   │
+   ▼
+05 is it real?  (counted as a trial; Romano-Wolf with all the others)
+   │ no ──> reject (it stays counted)
+   ▼ yes
+is it new?  corr(signal, current score) high ──> same bet again, little value
+   │
+   ▼
+06 add it: does the out-of-sample IC go up, or the net Sharpe (diversification)?
+   │ no ──> reject
+   ▼ yes
+walk-forward with it ──> checklist ──> paper trading</pre>
+</div>
+
+<h2>6 · One-sentence answers for tomorrow</h2>
+<table>
+<tr><th>They ask</th><th>You say</th></tr>
+<tr><td>What is it?</td><td>A research pipeline for equity long-short: features → signals → a statistical selection → a combination → a risk-aware book → a backtest with costs.</td></tr>
+<tr><td>Why trust a PASS?</td><td>Each stage removes one way to fool yourself: look-ahead, survivorship, data mining, overlap, overfitting, factor bets, costs, a reused holdout.</td></tr>
+<tr><td>How do you test luck?</td><td>A studentized block bootstrap of the daily IC, Romano-Wolf across all signals, and every earlier try counted.</td></tr>
+<tr><td>Why blocks?</td><td>20-day labels make neighbour days near copies; shuffling single days makes the standard error about 4× too small.</td></tr>
+<tr><td>Why families?</td><td>Correlated signals are one idea; averaging them first gives few stable inputs to the Elastic Net.</td></tr>
+<tr><td>How do you avoid factor bets?</td><td>Project the weights off the market, the clusters and the styles we did not choose, then regress the P&amp;L on style portfolios.</td></tr>
+<tr><td>Is the holdout clean?</td><td>It is cut off with an embargo, and every look is counted: the Sharpe range gets wider with each look.</td></tr>
+<tr><td>Does it work?</td><td>On a synthetic market with planted effects, it finds the strong ones and rejects noise; the weak one (momentum) is found only in some years: with 5% false alarms and 4 to 6 years of data, a weak effect is a near coin flip.</td></tr>
+</table>
+
+</div></body>
+</html>

@@ -316,6 +316,23 @@ Read the diagrams first. The text is only there to explain them.
 - **Looking is free, choosing is a trial.** Put the chosen window in `SIGNAL_SPECS` and run 05: the trial registry counts it.
 - **Not a gate.** It is a picture for the researcher, not a line of the checklist.
 
+## Research tool · Overnight / intraday split: when does a signal earn?
+
+```
+ python scripts/research/overnight_split.py --date D --tag T --horizons 1 20
+
+ open t+1 ─intra─ close ─night─ open ─intra─ close ─ ... ─ close ─night─ open t+1+h
+ fwdret{h} = intra{h} (h day pieces) + night{h} (h night pieces)        log returns: exact sum
+```
+
+| | |
+|---|---|
+| **Problem** | A book that is flat every night only earns the intraday part. Some effects (momentum, in the literature) earn mostly at night. |
+| **Solution** | Split the label in two, and measure the long-short return of each signal on each part. The return adds up; the IC does not. |
+| **How** | `add_intraday_split` in `src/features/returns.py`, `scripts/research/overnight_split.py`. Search period only. Output: `signal_eval/profiles/overnight_split.csv`. |
+
+- **Synthetic check:** the synthetic open is built from 35% of the day's move, so every effect shows about 35% at night.
+
 ---
 
 ## 06 · Combine: one score from the kept signals
