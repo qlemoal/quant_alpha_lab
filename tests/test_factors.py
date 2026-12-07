@@ -1,5 +1,5 @@
 '''
-Tests for src/evaluation/signals/robustness.py and the factor removal (src/portfolio/factors.py).
+Tests for the factor removal (src/portfolio/factors.py) and the IC profile helpers.
 '''
 
 from types import SimpleNamespace
@@ -9,22 +9,14 @@ import polars as pl
 import pytest
 
 from src.evaluation.portfolio.attribution import factor_regression
-from src.evaluation.signals.robustness import judge, neighbours, signal_verdicts, windows_for
+from src.evaluation.signals.profile import feature_name, windows_for
 from src.portfolio.factors import STYLES, cluster_dummies, style_returns, styles_to_remove, zscore
 from src.risk.weights_pipeline import build_weights
 
 
-def test_neighbours_and_their_windows():
-    assert neighbours('mom5') == ['mom3', 'mom4', 'mom6', 'mom7']
-    assert neighbours('mom252_21')[0] == 'mom151_21'            # the skip stays fixed
-    assert neighbours('placebo_001') == []
-    assert windows_for(['mom3', 'mom151_21', 'log_adv8'])['momentum_skip'] == [(151, 21)]
-
-
-def test_a_spike_fails_and_a_weak_half_only_warns():
-    assert not judge('window', 0.03, 0.01) and judge('window', 0.03, 0.02)
-    t = pl.DataFrame({'signal': ['a', 'a', 'b'], 'test': ['window', 'half: dates', 'window'], 'passed': [True, False, False]})
-    assert signal_verdicts(t) == {'a': True, 'b': False}
+def test_profile_windows():
+    assert windows_for('mom', [126, 252], skip=21)['momentum_skip'] == [(126, 21), (252, 21)]
+    assert windows_for('log_adv', [5, 10])['adv'] == [5, 10] and feature_name('mom', 252, 21) == 'mom252_21'
 
 
 def test_the_book_has_no_removed_exposure():

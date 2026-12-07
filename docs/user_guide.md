@@ -78,7 +78,6 @@ python scripts/pipeline/run_experiment.py --date 2026-11-27 --tag my_idea
 |---|---|---|
 | `--brief` | numbers and verdicts only, no "why", no notes | once you know the pipeline |
 | `--from 07` | start at stage 07 (reuse 04 to 06) | you changed only a risk, weight or backtest knob |
-| `--only 05b` | robustness and horizons of the kept signals (part of the normal run) | after 05 |
 | `--only 09` | run one stage | you changed only a backtest knob |
 | `--check` | check the input files, run nothing | before a long run |
 | `--cheat` | add signals that peek at the future (tag must contain `cheat`) | to test that the pipeline finds a known effect |
@@ -217,7 +216,6 @@ The cost knobs are 🔒: **never lower costs to make a strategy pass.** Check th
  RESULT OF THE EXPERIMENT
    CHECKLIST: would you paper-trade this?
    [PASS] not luck in the search period     05 kept at least one signal
-   [PASS] robust                            05b no signal loses half its IC when one thing changes
    [PASS] predicts the holdout              06 holdout IC > 0
    [PASS] skill after costs                 09 holdout Sharpe range above 0 (widened for every holdout look)
    [PASS] survives higher costs             09 Sharpe > 0 at 2x costs

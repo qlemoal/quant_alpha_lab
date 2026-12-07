@@ -294,25 +294,27 @@ Read the diagrams first. The text is only there to explain them.
 
 ---
 
-## 05b · Robustness: change one thing at a time
+## Research tool · IC profile: shake one parameter
 
 ```
-   plateau = plausible             spike = suspicious
-   IC    o  o  O  o  o             IC          O
-       3  4  5  6  7   window          o  o         o  o
-                                       3  4    5    6  7
+ python scripts/research/ic_profile.py --date D --tag T --kind mom --windows 2 3 4 5 6 8 10 20 60 252
+
+   IC                                    plateau = plausible        spike = suspicious
+    |      o──o──o──o                    IC    o  o  O  o  o        IC          O
+    |    o          o──o                     3  4  5  6  7               o  o     o  o
+    |──o──────────────────── window
 ```
 
-| Change | Rule | Why |
-|---|---|---|
-| Window × 0.6, 0.8, 1.2, 1.4 | keeps ≥ 50% of the IC | a real effect changes slowly with its parameter |
-| Other transform | keeps ≥ 50% | a few extreme stocks must not do the work |
-| Signal 1 day older | keeps ≥ 50% | you cannot always trade at once |
-| Half of the dates, half of the stocks | warning only | half of the data is noisy |
+| | |
+|---|---|
+| **Problem** | A signal can pass 05 because its window was lucky: IC high at 5 days, low at 4 and 6. |
+| **Solution** | Rebuild the feature for many windows, compute the IC at every label horizon, plot IC ± 2 SE against the window. |
+| **Why** | A real effect changes slowly with its parameter. The plot also shows the horizon where the signal predicts. |
+| **How** | `scripts/research/ic_profile.py`, `src/evaluation/signals/profile.py`. Search period only. Output: `signal_eval/profiles/*.png, *.csv`. |
 
-- **A pass is weak evidence.** mom4 and mom6 have a 0.9 correlation with mom5 on the synthetic market, so a lucky mom5 has lucky neighbours. Luck is tested in 05.
-- **It can only reject.** If you pick the best neighbour, that is a new trial.
-- **Horizons:** the same stage shows the IC at 1, 5, 10 and 20 days. All signals × horizons are ONE Romano-Wolf family.
+- **A plateau is weak evidence.** mom4 and mom6 have a 0.9 correlation with mom5, so a lucky mom5 has lucky neighbours. Luck is tested in 05.
+- **Looking is free, choosing is a trial.** Put the chosen window in `SIGNAL_SPECS` and run 05: the trial registry counts it.
+- **Not a gate.** It is a picture for the researcher, not a line of the checklist.
 
 ---
 

@@ -45,11 +45,11 @@ It goes from raw prices to a dollar- and beta-neutral book, and judges it after 
 
 ---
 
-## 2. Why you can trust a PASS
+## 2. Why trust a PASS
 
 A backtest can lie in many ways. Each line below is one of them, and what the lab does about it.
 
-| Way to fool yourself | Guard | Where |
+| Danger | Guard | Where |
 |---|---|---|
 | **Look-ahead**: a feature uses tomorrow's data | Signal at the close of t, trade at the open of t+1, label from the same open. A test cuts the prices at a date and checks that no earlier feature changes | `tests/test_features.py` |
 | **Overlapping labels** make a t-stat too large | Studentized block bootstrap. On simulated noise it says "significant" 5% of the time at 5% (Newey-West: 9% to 22%) | `scripts/research/calibrate_tests.py` |
@@ -60,7 +60,7 @@ A backtest can lie in many ways. Each line below is one of them, and what the la
 | **Holdout reused** until it says yes | The holdout Sharpe range is widened for **every** run that looked at it (Bonferroni) | stage 09 |
 | **Sharpe interval too narrow** | Block bootstrap of the daily net returns: fat tails and autocorrelation kept | stage 09 |
 | **Costs ignored** | Spread, impact, commission and borrow fee. The Sharpe at 2× costs must stay above 0 | stage 09 |
-| **A lucky parameter** | Neighbour windows, other transforms and a 1-day delay must keep half the IC | stage 05b |
+| **A lucky parameter** | Plot the IC against the window and the horizon: a plateau, not a spike. A window picked from the plot is a new trial | `scripts/research/ic_profile.py` |
 | **Factor bet disguised as alpha** | Clusters and unintended styles projected out; the P&L regressed on style portfolios | stages 08, 09 |
 | **One lucky test period** | Walk-forward: select and fit again every year | `walk_forward.py` |
 | **Market bet disguised as alpha** | Beta-neutral book. The realised beta must be within ±0.1 | stages 08, 09 |
@@ -362,7 +362,7 @@ Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-L
 - [x] 12-1 momentum
 - [ ] Run 01 → 09 on CRSP data and write a results section
 - [x] Market, cluster and unintended-style neutrality (08), style attribution (09)
-- [x] Robustness and horizon stage (05b), walk-forward (`walk_forward.py`)
+- [x] IC profile tool (window × horizon), walk-forward (`walk_forward.py`)
 - [ ] Size, value and sector factors (needs CRSP / Compustat)
 - [ ] Marginal value of a new signal against the existing book
 - [ ] Index as market proxy for beta

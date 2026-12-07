@@ -17,8 +17,6 @@ THE PIPELINE
      |
     05  evaluate signals        signals/                         ->  signal_eval/   (IC, FDR, selection)
      |
-    05b robustness              signals/, ohlcv                  ->  signal_eval/   (one change at a time, horizons)
-     |
     06  fit the combiner        signals/, signal_eval/           ->  en_scores/, en_model/
      |
     07  estimate risk model     en_scores/, features.parquet     ->  risk_model/
@@ -70,7 +68,6 @@ from src.utils.console import num
 PHASES = [
     ('04', '04_generate_signals.py',     'build the candidate signals and the labels'),
     ('05', '05_evaluate_signals.py',     'test the signals, keep the ones that are not luck'),
-    ('05b', '05b_robustness.py',         'change one thing at a time: are the kept signals robust?'),
     ('06', '06_fit_combiner.py',         'combine the kept signals into one score'),
     ('07', '07_estimate_risk_model.py',  'estimate how the stocks move together'),
     ('08', '08_construct_weights.py',    'build the long-short books'),
@@ -91,7 +88,6 @@ def required_inputs(phase_id: str, cfg) -> list:
     return {
         '04': [cfg.features_file, cfg.ohlcv_file],
         '05': [signals / 'signals.parquet', signals / 'config.json'],
-        '05b': [signals / 'signals.parquet', cfg.stage_dir('signal_eval') / 'selected_signals.json', cfg.ohlcv_file],
         '06': [signals / 'signals.parquet', cfg.stage_dir('signal_eval') / 'selected_signals.json'],
         '07': [en_scores, cfg.features_file],
         '08': [en_scores, risk / 'cov.parquet', risk / 'clusters.parquet', risk / 'summary.json'],
@@ -165,11 +161,6 @@ def print_headline(cfg) -> None:
         out.info('05 signals kept', f'{len(kept)} of {report.get("n_signals", "?")} (+ {trials} tried in earlier runs): '
                  f'{", ".join(kept) or "none"}')
         checks.append((len(kept) > 0, f'not luck in the search period: {len(kept)} signal(s) pass the 3 gates of 05'))
-    robust = _read_json(cfg.stage_dir('signal_eval') / 'robustness.json')
-    if robust:
-        weak = [k for k, ok in robust.items() if not ok]
-        checks.append((not weak, f'robust: {len(robust) - len(weak)} of {len(robust)} signals survive small changes'
-                       + (f'. Fragile: {", ".join(weak)}' if weak else '')))
     if model:
         s, h = (model.get('search_report') or {}).get('ic_mean'), (model.get('holdout_report') or {}).get('ic_mean')
         out.info('06 prediction quality', f'IC {num(s, "+.3f")} development, {num(h, "+.3f")} holdout '
