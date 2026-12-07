@@ -1,0 +1,8 @@
+{
+  "mom5_zscore_tanh": true,
+  "mom252_zscore_tanh": true,
+  "mom252_21_zscore_tanh": true,
+  "log_adv10_zscore_tanh": true,
+  "log_adv20_zscore_tanh": true,
+  "log_adv60_zscore_tanh": true
+}

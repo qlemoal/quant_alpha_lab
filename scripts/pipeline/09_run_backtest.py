@@ -79,7 +79,8 @@ from config.paths import get_paths, run_id_from_args
 from src.portfolio.weights_backtest import (make_price_panel, simulate, summarise, net_returns, plot_equity,
                                            add_holdout_looks, holdout_checks)
 from src.evaluation.trials import holdout_looks
-from src.evaluation.portfolio.attribution import alpha_regression, yearly_table
+from src.evaluation.portfolio.attribution import alpha_regression, factor_regression, yearly_table
+from src.portfolio.factors import STYLES, style_returns
 from src.utils import console as out
 from src.utils.console import num
 
@@ -188,6 +189,8 @@ def main(run_date: str, tag: str):
     net_all = returns_df['net_ret'].to_numpy()
     mkt_all = returns_df['market_ret'].to_numpy()
     dates_all = returns_df['date'].to_numpy()
+    feats = pl.read_parquet(paths.features_file, columns=['date', 'ticker'] + [f for f, _ in STYLES.values()])
+    styles = {k: v[-len(dates_all):] for k, v in style_returns(panel, feats).items()}     # returns_df ends on the last panel date
     for name, m in metrics.items():
         if holdout_start is not None and name == 'holdout':
             sel = dates_all >= np.datetime64(holdout_start)
@@ -196,11 +199,15 @@ def main(run_date: str, tag: str):
         else:
             sel = np.ones(len(dates_all), dtype=bool)
         m['alpha_regression'] = alpha_regression(net_all[sel], mkt_all[sel])
+        m['factor_regression'] = factor_regression(
+            net_all[sel], {'market': mkt_all[sel], **{k: v[sel] for k, v in styles.items()}})
     print_metrics_table(metrics)
 
     yearly = yearly_table(dates_all, returns_df['gross_ret'].to_numpy(), returns_df['cost'].to_numpy(), mkt_all,
                           trades_df['entry_date'].to_numpy(), trades_df['turnover'].to_numpy())
     print_yearly(yearly, holdout_start)
+    if metrics.get('holdout'):
+        print_factors(metrics['holdout']['factor_regression'])
     judge_holdout(metrics.get('holdout'), c['trade_rate'])
 
     # [4/4] -----------------------------------------------------------------------------------------------------------
@@ -298,6 +305,22 @@ def print_yearly(yearly: list, holdout_start) -> None:
     gains = sum(1 for r in full if r['net_return'] > 0)
     print(out.INDENT + f'{gains} of {len(full)} years gain after costs'
           + (f' ({n_short} partial year of less than 120 days not shown)' if n_short else ''))
+
+
+def print_factors(r: dict) -> None:
+    '''Where the holdout return comes from: known factors, or the part nobody can buy cheaply (alpha).'''
+    if 'note' in r:
+        return
+    print()
+    out.info('holdout return by source', 'regression of the daily net return on the market and style portfolios')
+    rows = [[k, num(v['beta'], '+.2f'), num(v['t'], '+.1f'), num(v['contribution_ann'], '+.1%')]
+            for k, v in r['loadings'].items()]
+    total = r['alpha_ann'] + sum(v['contribution_ann'] for v in r['loadings'].values())
+    out.table(['source', 'beta', 't', 'return a year'],
+              rows + [['ALPHA (the rest)', '', num(r['alpha_t'], '+.1f'), num(r['alpha_ann'], '+.1%')],
+                      ['total after costs', '', '', num(total, '+.1%')]], [-20, 8, 8, 14])
+    out.note('alpha t above 2: the book earns more than these styles explain. The styles are free of costs, the book is '
+             'not, so this is strict. If momentum is an admitted signal, its line is an intended bet, not an accident.')
 
 
 def judge_holdout(m: "dict | None", trade_rate: float = 1.0) -> None:

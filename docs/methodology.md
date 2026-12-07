@@ -294,6 +294,28 @@ Read the diagrams first. The text is only there to explain them.
 
 ---
 
+## 05b · Robustness: change one thing at a time
+
+```
+   plateau = plausible             spike = suspicious
+   IC    o  o  O  o  o             IC          O
+       3  4  5  6  7   window          o  o         o  o
+                                       3  4    5    6  7
+```
+
+| Change | Rule | Why |
+|---|---|---|
+| Window × 0.6, 0.8, 1.2, 1.4 | keeps ≥ 50% of the IC | a real effect changes slowly with its parameter |
+| Other transform | keeps ≥ 50% | a few extreme stocks must not do the work |
+| Signal 1 day older | keeps ≥ 50% | you cannot always trade at once |
+| Half of the dates, half of the stocks | warning only | half of the data is noisy |
+
+- **A pass is weak evidence.** mom4 and mom6 have a 0.9 correlation with mom5 on the synthetic market, so a lucky mom5 has lucky neighbours. Luck is tested in 05.
+- **It can only reject.** If you pick the best neighbour, that is a new trial.
+- **Horizons:** the same stage shows the IC at 1, 5, 10 and 20 days. All signals × horizons are ONE Romano-Wolf family.
+
+---
+
 ## 06 · Combine: one score from the kept signals
 
 ```
@@ -368,6 +390,31 @@ Read the diagrams first. The text is only there to explain them.
 | 6 | A silent bug. | Stop if the book is not neutral or not finite. |
 
 **How:** `08_construct_weights.py`
+
+---
+
+### 08b · Remove the known factors
+
+```
+ return of the book  =  market  +  clusters  +  styles you did NOT choose  +  styles you DID choose  +  alpha
+                        └──────────── removed here, by projection ───────┘   └──────── kept ───────┘
+
+ one stock in the book, seen as an arrow:
+
+     w = desired book            the part of w along a factor is a hidden factor bet
+     ↑   ↗                       w_new = w − Aᵀ(AAᵀ)⁺ A w
+     |  /                        A has one row per factor: ones, beta, z(style), cluster 0/1
+     | / remove this part ──> factor exposure A·w_new = 0
+     +──────→ factor direction   (smallest possible change of w)
+```
+
+| | |
+|---|---|
+| **Problem** | A book can be dollar- and beta-neutral and still be long calm stocks or one industry. |
+| **Solution** | Project the book on the space where every row of A has zero exposure. |
+| **Why not remove every style** | If 05 admitted momentum, momentum IS the bet. Only styles nobody admitted are removed (`remove_styles = 'unintended'`). |
+| **Clusters** | The old cap limits the GROSS of a cluster. Long 8% tech against 0% short passes it. `cluster_neutral` makes the NET zero. |
+| **Missing** | Size, value, quality and official sectors: they need market caps, accounts and sector codes. |
 
 ---
 
@@ -448,6 +495,30 @@ Read the diagrams first. The text is only there to explain them.
 | Steady | most years gain after costs | one lucky year can carry a whole sample |
 
 `run_experiment.py` ends with ONE checklist: 05 kept a signal, the holdout IC is above 0, and the three holdout checks above. All pass → **a candidate for paper trading** (live prices, no money). Not more: the holdout is still only 3 years of one market.
+
+---
+
+### 09d · Where does the return come from?
+
+09 regresses the holdout return on the market and on paper portfolios of each style:
+
+```
+ net return  =  alpha  +  Σ beta_j × factor_j  +  noise          (Newey-West t)
+ synthetic holdout:  +15.3%  =  +3.6% alpha (t = 1.5)  +  6.4% momentum  +  3.1% reversal  +  2.7% illiquidity  − 0.4% low vol
+```
+
+There, almost all of the return is style return. That is correct: the styles ARE the planted effects.
+
+### 09e · Walk-forward: redo the research every year
+
+```
+ train on all the past  ==================|gap|2021|
+                        =======================|gap|2022|
+                        ============================|gap|2023|    glue the test years
+ every year: select again (05), fit again (06). Nothing after the gap is seen.
+```
+
+`python scripts/pipeline/walk_forward.py --date D --tag T` writes the run `{D}_{T}_wf`. Synthetic market: net Sharpe +1.5 over 2021-2025, against +3.2 on the single holdout. Less past data admits fewer signals, so this is the more realistic number.
 
 ---
 

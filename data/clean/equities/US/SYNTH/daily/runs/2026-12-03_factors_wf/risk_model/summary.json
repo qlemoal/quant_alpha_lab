@@ -1,0 +1,4898 @@
+{
+  "n_rebalances": 244,
+  "date_range": {
+    "start": "2021-01-01",
+    "end": "2025-08-29"
+  },
+  "avg_n_unclustered": 0.0,
+  "avg_n_clusters": 7.7,
+  "market_mode_removed_share": 1.0,
+  "avg_market_variance_share": 0.3355,
+  "avg_lambda_max": 4.3727,
+  "avg_shrinkage": 0.0358,
+  "avg_median_vol": 0.2706,
+  "n_skipped": 0,
+  "skipped": [],
+  "per_date": [
+    {
+      "date": "2021-01-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32995158022712895,
+      "shrinkage": 0.036703241514198945,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2021-01-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.332773523544149,
+      "shrinkage": 0.035944230744196726,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2021-01-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32894317326002614,
+      "shrinkage": 0.0364422039314836,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2685
+    },
+    {
+      "date": "2021-01-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3349800374763032,
+      "shrinkage": 0.035034861190945975,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2708
+    },
+    {
+      "date": "2021-01-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33369434506348344,
+      "shrinkage": 0.03527970722832477,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2021-02-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3369963517188738,
+      "shrinkage": 0.034671726785192834,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2021-02-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34068895998616877,
+      "shrinkage": 0.033789573029027346,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2021-02-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34067959691816746,
+      "shrinkage": 0.0337636302996287,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2021-02-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 75,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34890062667527866,
+      "shrinkage": 0.03252799551926127,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.274
+    },
+    {
+      "date": "2021-03-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 75,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3483688451968646,
+      "shrinkage": 0.032678938759352946,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2732
+    },
+    {
+      "date": "2021-03-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 76,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3469581902401454,
+      "shrinkage": 0.03278016803891392,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2739
+    },
+    {
+      "date": "2021-03-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 76,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3469424739572529,
+      "shrinkage": 0.03285669669345513,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2738
+    },
+    {
+      "date": "2021-03-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 76,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35124080111193595,
+      "shrinkage": 0.03224084915417345,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.274
+    },
+    {
+      "date": "2021-04-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34810779217475457,
+      "shrinkage": 0.03295253288762307,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2732
+    },
+    {
+      "date": "2021-04-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3468687270900304,
+      "shrinkage": 0.03318197873506841,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2723
+    },
+    {
+      "date": "2021-04-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3494313771415938,
+      "shrinkage": 0.03265189587516086,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2736
+    },
+    {
+      "date": "2021-04-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34777374682120094,
+      "shrinkage": 0.033027421823810035,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2021-04-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34455315309554685,
+      "shrinkage": 0.03345632482468198,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2717
+    },
+    {
+      "date": "2021-05-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33719469644639116,
+      "shrinkage": 0.03407955468606453,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2708
+    },
+    {
+      "date": "2021-05-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33059092791054917,
+      "shrinkage": 0.03524439460223964,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2721
+    },
+    {
+      "date": "2021-05-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3316357724868715,
+      "shrinkage": 0.03497821939868141,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2715
+    },
+    {
+      "date": "2021-05-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3347424770505613,
+      "shrinkage": 0.03458387791074302,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.273
+    },
+    {
+      "date": "2021-06-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 36,
+        "max": 76,
+        "median": 46,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33648896137173595,
+      "shrinkage": 0.03417864922452592,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2021-06-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3322640206630245,
+      "shrinkage": 0.03489715015536769,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2727
+    },
+    {
+      "date": "2021-06-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3318842403441407,
+      "shrinkage": 0.03491518274206603,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2711
+    },
+    {
+      "date": "2021-06-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32775130911557454,
+      "shrinkage": 0.03587356575248616,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2021-07-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33092634511729907,
+      "shrinkage": 0.03537882862243347,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.272
+    },
+    {
+      "date": "2021-07-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32916321802337944,
+      "shrinkage": 0.0357097071947368,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2707
+    },
+    {
+      "date": "2021-07-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32923618337302396,
+      "shrinkage": 0.03560392762810784,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2021-07-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32630524181671033,
+      "shrinkage": 0.036282827658441895,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2021-07-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32643464632650165,
+      "shrinkage": 0.03627579278610648,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2021-08-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3280232165611677,
+      "shrinkage": 0.03587901306393539,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2704
+    },
+    {
+      "date": "2021-08-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33178303585217556,
+      "shrinkage": 0.035084748571219175,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2715
+    },
+    {
+      "date": "2021-08-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33019237660915396,
+      "shrinkage": 0.035668909776663885,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2702
+    },
+    {
+      "date": "2021-08-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3307554635702814,
+      "shrinkage": 0.035538110982572514,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2716
+    },
+    {
+      "date": "2021-09-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 76,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33320707119066334,
+      "shrinkage": 0.03507897787254014,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2713
+    },
+    {
+      "date": "2021-09-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3300716171330299,
+      "shrinkage": 0.035437001711999774,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.269
+    },
+    {
+      "date": "2021-09-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33446819662465654,
+      "shrinkage": 0.03441218613077464,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2712
+    },
+    {
+      "date": "2021-09-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33722653165002014,
+      "shrinkage": 0.03396993446196757,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2021-10-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33279758470672777,
+      "shrinkage": 0.03459427061426054,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2704
+    },
+    {
+      "date": "2021-10-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.330600789638016,
+      "shrinkage": 0.03502825590117794,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2021-10-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33095258991138227,
+      "shrinkage": 0.034946757658700464,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2021-10-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33435643391291764,
+      "shrinkage": 0.03455878831870087,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2719
+    },
+    {
+      "date": "2021-10-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33497631449815735,
+      "shrinkage": 0.03437912231288192,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2021-11-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33620979347521796,
+      "shrinkage": 0.034135569279982056,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2021-11-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3380961465138714,
+      "shrinkage": 0.03370969741665844,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2738
+    },
+    {
+      "date": "2021-11-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33716511019746437,
+      "shrinkage": 0.03389360052764173,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.274
+    },
+    {
+      "date": "2021-11-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33320932675291454,
+      "shrinkage": 0.034688762202106815,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2716
+    },
+    {
+      "date": "2021-12-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3364306704422071,
+      "shrinkage": 0.03402735907201886,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2717
+    },
+    {
+      "date": "2021-12-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33488786407018767,
+      "shrinkage": 0.03442822676458904,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2021-12-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3329363580875876,
+      "shrinkage": 0.03484832878376055,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.272
+    },
+    {
+      "date": "2021-12-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 45,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3319320131892714,
+      "shrinkage": 0.03515606669046695,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2715
+    },
+    {
+      "date": "2021-12-31",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 45,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33137857628110096,
+      "shrinkage": 0.035319573937184365,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.269
+    },
+    {
+      "date": "2022-01-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3325493849627819,
+      "shrinkage": 0.03559202888425546,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2685
+    },
+    {
+      "date": "2022-01-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 75,
+        "median": 40,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3384735620072931,
+      "shrinkage": 0.034697383446508176,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2727
+    },
+    {
+      "date": "2022-01-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33938250722934604,
+      "shrinkage": 0.0345018025108444,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2022-01-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34134666564792976,
+      "shrinkage": 0.03456826346399613,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2022-02-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33864441396871164,
+      "shrinkage": 0.03517682330986379,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2721
+    },
+    {
+      "date": "2022-02-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3371594883539954,
+      "shrinkage": 0.03550998266687128,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2022-02-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3339468453229237,
+      "shrinkage": 0.03564099955937968,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2707
+    },
+    {
+      "date": "2022-02-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33256456507327653,
+      "shrinkage": 0.035996419987788235,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2022-03-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33419645893702504,
+      "shrinkage": 0.035682100417563895,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2022-03-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3316234479677662,
+      "shrinkage": 0.03609406967591192,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2689
+    },
+    {
+      "date": "2022-03-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33655166611767195,
+      "shrinkage": 0.03505341447535566,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2692
+    },
+    {
+      "date": "2022-03-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3361226156003334,
+      "shrinkage": 0.03517670910740309,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2689
+    },
+    {
+      "date": "2022-04-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33271211687315155,
+      "shrinkage": 0.035870818712069305,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2691
+    },
+    {
+      "date": "2022-04-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33230826729593943,
+      "shrinkage": 0.03599581508163998,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2695
+    },
+    {
+      "date": "2022-04-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3345125539939655,
+      "shrinkage": 0.03539141447332562,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2701
+    },
+    {
+      "date": "2022-04-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3323537612389182,
+      "shrinkage": 0.035948090598188626,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2022-04-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3333817285071822,
+      "shrinkage": 0.035821845261088524,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2022-05-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3333755005667958,
+      "shrinkage": 0.035789001910053096,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2022-05-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3358512889004698,
+      "shrinkage": 0.035359257513718934,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2022-05-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3378243816898145,
+      "shrinkage": 0.034903623185305606,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2022-05-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3348582571815859,
+      "shrinkage": 0.03543117838745261,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2713
+    },
+    {
+      "date": "2022-06-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33914177279829577,
+      "shrinkage": 0.03452509673394913,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2727
+    },
+    {
+      "date": "2022-06-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3399883159583447,
+      "shrinkage": 0.0342972810358117,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2733
+    },
+    {
+      "date": "2022-06-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3368189578923624,
+      "shrinkage": 0.03481967816322461,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2729
+    },
+    {
+      "date": "2022-06-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33879107489062754,
+      "shrinkage": 0.03444723583800689,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2723
+    },
+    {
+      "date": "2022-07-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3345125781025093,
+      "shrinkage": 0.035499726374597924,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2704
+    },
+    {
+      "date": "2022-07-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3322528220448051,
+      "shrinkage": 0.03613086740961049,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2702
+    },
+    {
+      "date": "2022-07-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33247718511041363,
+      "shrinkage": 0.03609360390352589,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2022-07-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3319793492950306,
+      "shrinkage": 0.03621311893591845,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2022-07-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33027450711654377,
+      "shrinkage": 0.036588516954065016,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2692
+    },
+    {
+      "date": "2022-08-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3293486427431365,
+      "shrinkage": 0.03653040969744026,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2685
+    },
+    {
+      "date": "2022-08-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 47,
+        "median": 37,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33923081197659505,
+      "shrinkage": 0.03598471727322423,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2022-08-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34426076048825216,
+      "shrinkage": 0.03510087780468424,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2022-08-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33981842659275574,
+      "shrinkage": 0.03607571676906572,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2723
+    },
+    {
+      "date": "2022-09-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3410838821864705,
+      "shrinkage": 0.035850293164175075,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2735
+    },
+    {
+      "date": "2022-09-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 74,
+        "median": 37,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.350047660500934,
+      "shrinkage": 0.034021147362878805,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2759
+    },
+    {
+      "date": "2022-09-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 74,
+        "median": 37,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34918526996256793,
+      "shrinkage": 0.034145850831111386,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2744
+    },
+    {
+      "date": "2022-09-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 76,
+        "median": 47,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3489151600689815,
+      "shrinkage": 0.03423151919540025,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2746
+    },
+    {
+      "date": "2022-09-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 75,
+        "median": 47,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35292606861268727,
+      "shrinkage": 0.03366765040907695,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2756
+    },
+    {
+      "date": "2022-10-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35132139111721483,
+      "shrinkage": 0.034024916633890574,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2755
+    },
+    {
+      "date": "2022-10-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 73,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3534412314372906,
+      "shrinkage": 0.03358135330474751,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2746
+    },
+    {
+      "date": "2022-10-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 72,
+        "median": 40,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3499852843363845,
+      "shrinkage": 0.03434807199169544,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.274
+    },
+    {
+      "date": "2022-10-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 75,
+        "median": 37,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3452262768969059,
+      "shrinkage": 0.03526270203052894,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2729
+    },
+    {
+      "date": "2022-11-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 76,
+        "median": 48,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3460339175002375,
+      "shrinkage": 0.03500560675570471,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2725
+    },
+    {
+      "date": "2022-11-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 75,
+        "median": 48,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35012994400751934,
+      "shrinkage": 0.034219548762051695,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2022-11-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3512768963825135,
+      "shrinkage": 0.03408590069745804,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2022-11-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35080463381923105,
+      "shrinkage": 0.03413327806597454,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2727
+    },
+    {
+      "date": "2022-12-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3537431114357575,
+      "shrinkage": 0.033453061260589424,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2726
+    },
+    {
+      "date": "2022-12-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 71,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3561787843782278,
+      "shrinkage": 0.03289959869529446,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2734
+    },
+    {
+      "date": "2022-12-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35382443943097014,
+      "shrinkage": 0.03333762395039413,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2719
+    },
+    {
+      "date": "2022-12-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3520642654629609,
+      "shrinkage": 0.03305963375813708,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2022-12-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34991351819543665,
+      "shrinkage": 0.03318469233290946,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2697
+    },
+    {
+      "date": "2023-01-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3476376389195059,
+      "shrinkage": 0.03366691836845151,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2697
+    },
+    {
+      "date": "2023-01-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34512133332684813,
+      "shrinkage": 0.03422300188184756,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2023-01-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3419641781785077,
+      "shrinkage": 0.03448502591800426,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2691
+    },
+    {
+      "date": "2023-01-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34234211472018417,
+      "shrinkage": 0.03440684197085246,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2692
+    },
+    {
+      "date": "2023-02-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34217114840686863,
+      "shrinkage": 0.03449788146381789,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.269
+    },
+    {
+      "date": "2023-02-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34170248782292545,
+      "shrinkage": 0.03464590949639408,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.269
+    },
+    {
+      "date": "2023-02-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3400294131982137,
+      "shrinkage": 0.03495352825687077,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2023-02-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3423106512685918,
+      "shrinkage": 0.03446630492883949,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2023-03-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3365252167308698,
+      "shrinkage": 0.0357628263247443,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2678
+    },
+    {
+      "date": "2023-03-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34041069159692017,
+      "shrinkage": 0.03476609155455436,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2687
+    },
+    {
+      "date": "2023-03-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34337562562215074,
+      "shrinkage": 0.034156263050448984,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2695
+    },
+    {
+      "date": "2023-03-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34137699385576004,
+      "shrinkage": 0.03456653369686029,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2023-03-31",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34357904347980006,
+      "shrinkage": 0.03411841610960012,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2023-04-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3458419627507619,
+      "shrinkage": 0.03368503709641594,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2704
+    },
+    {
+      "date": "2023-04-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3498786553097605,
+      "shrinkage": 0.03285000719945092,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2725
+    },
+    {
+      "date": "2023-04-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34226622378684235,
+      "shrinkage": 0.034409310247972426,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2023-04-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3309593893728282,
+      "shrinkage": 0.03608920349391058,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2679
+    },
+    {
+      "date": "2023-05-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33315618110300593,
+      "shrinkage": 0.03549160892749672,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2682
+    },
+    {
+      "date": "2023-05-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3340392846658503,
+      "shrinkage": 0.035291340732223696,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2683
+    },
+    {
+      "date": "2023-05-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 45,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.335016389156361,
+      "shrinkage": 0.035132843787663535,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2689
+    },
+    {
+      "date": "2023-05-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 45,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33425546918669163,
+      "shrinkage": 0.03522047064155338,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2023-06-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3452000194845823,
+      "shrinkage": 0.033785642193094,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2717
+    },
+    {
+      "date": "2023-06-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34201925851757004,
+      "shrinkage": 0.034493281412806734,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2707
+    },
+    {
+      "date": "2023-06-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3391097334878724,
+      "shrinkage": 0.0351039110618295,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2708
+    },
+    {
+      "date": "2023-06-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3401993829603238,
+      "shrinkage": 0.03489447338843664,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2023-06-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3387269235922171,
+      "shrinkage": 0.0352204340175833,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2708
+    },
+    {
+      "date": "2023-07-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 46,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.339095655397181,
+      "shrinkage": 0.03518512656590493,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2706
+    },
+    {
+      "date": "2023-07-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.337994271101494,
+      "shrinkage": 0.03542578770347872,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2023-07-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3349977843504909,
+      "shrinkage": 0.036067752290507064,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2694
+    },
+    {
+      "date": "2023-07-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3267524978505929,
+      "shrinkage": 0.03673813904435343,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2679
+    },
+    {
+      "date": "2023-08-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3269173615057909,
+      "shrinkage": 0.03662689009301466,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2679
+    },
+    {
+      "date": "2023-08-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3202950809184985,
+      "shrinkage": 0.03818635666772326,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2662
+    },
+    {
+      "date": "2023-08-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3201222394864396,
+      "shrinkage": 0.03818197355593085,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2667
+    },
+    {
+      "date": "2023-08-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3191447016394517,
+      "shrinkage": 0.03850766886265995,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2669
+    },
+    {
+      "date": "2023-09-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31242049933026445,
+      "shrinkage": 0.03980400624195931,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2646
+    },
+    {
+      "date": "2023-09-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31393205328677853,
+      "shrinkage": 0.039355013801792106,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2658
+    },
+    {
+      "date": "2023-09-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3104294000220281,
+      "shrinkage": 0.039974210610885984,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2659
+    },
+    {
+      "date": "2023-09-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.30979911092516316,
+      "shrinkage": 0.03990200740717181,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.266
+    },
+    {
+      "date": "2023-09-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3082697394261124,
+      "shrinkage": 0.040368890789471534,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2656
+    },
+    {
+      "date": "2023-10-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3133129536802588,
+      "shrinkage": 0.039714655752926716,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2673
+    },
+    {
+      "date": "2023-10-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31544247393641567,
+      "shrinkage": 0.0391309111729414,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2671
+    },
+    {
+      "date": "2023-10-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3207112632894763,
+      "shrinkage": 0.03778753753360325,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2023-10-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3168354650691462,
+      "shrinkage": 0.03878482101127312,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2684
+    },
+    {
+      "date": "2023-11-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3200969597826337,
+      "shrinkage": 0.03798038059747997,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2023-11-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3125074099271835,
+      "shrinkage": 0.03990186228045361,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2683
+    },
+    {
+      "date": "2023-11-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 46,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.30878917832322716,
+      "shrinkage": 0.040914337046281966,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2673
+    },
+    {
+      "date": "2023-11-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3137454160227089,
+      "shrinkage": 0.039802706211526526,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2023-12-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 39,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31860846288727585,
+      "shrinkage": 0.03865658513118326,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2724
+    },
+    {
+      "date": "2023-12-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31699886484543255,
+      "shrinkage": 0.03906915942246109,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2023-12-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3116330870431603,
+      "shrinkage": 0.04053040491593556,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2023-12-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3113008072129192,
+      "shrinkage": 0.04065838519000981,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2023-12-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3102461551000222,
+      "shrinkage": 0.04093285807786348,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2689
+    },
+    {
+      "date": "2024-01-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31026092707186964,
+      "shrinkage": 0.04095785361119111,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2683
+    },
+    {
+      "date": "2024-01-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.308168757324866,
+      "shrinkage": 0.04162453266139501,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2669
+    },
+    {
+      "date": "2024-01-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.30884591555915597,
+      "shrinkage": 0.041421273407138026,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2659
+    },
+    {
+      "date": "2024-01-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3137591496234621,
+      "shrinkage": 0.03998681979368503,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2673
+    },
+    {
+      "date": "2024-02-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 37,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31434360981112225,
+      "shrinkage": 0.03975214010988154,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.267
+    },
+    {
+      "date": "2024-02-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 37,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3154288021761226,
+      "shrinkage": 0.03940225585092119,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2688
+    },
+    {
+      "date": "2024-02-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.31883468383933516,
+      "shrinkage": 0.03920696393740164,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2688
+    },
+    {
+      "date": "2024-02-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3272731680492257,
+      "shrinkage": 0.0375150035550486,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.269
+    },
+    {
+      "date": "2024-03-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33007553420300295,
+      "shrinkage": 0.03713386891759297,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2728
+    },
+    {
+      "date": "2024-03-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3341948476442012,
+      "shrinkage": 0.03634374489476483,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2024-03-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3309309512058328,
+      "shrinkage": 0.03706557786337287,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2709
+    },
+    {
+      "date": "2024-03-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3311630947326593,
+      "shrinkage": 0.037059133057168854,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2694
+    },
+    {
+      "date": "2024-03-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3280765575981151,
+      "shrinkage": 0.03783249010646306,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2685
+    },
+    {
+      "date": "2024-04-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32732350081685135,
+      "shrinkage": 0.03811729716723489,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2661
+    },
+    {
+      "date": "2024-04-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.328951469845147,
+      "shrinkage": 0.037782183264677506,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2671
+    },
+    {
+      "date": "2024-04-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32877185304482065,
+      "shrinkage": 0.03768381766693268,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2024-04-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 48,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33398349131245403,
+      "shrinkage": 0.03671140552390367,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2708
+    },
+    {
+      "date": "2024-05-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33327275951304647,
+      "shrinkage": 0.03683032823315594,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2713
+    },
+    {
+      "date": "2024-05-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3299591471279287,
+      "shrinkage": 0.0376051070464934,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2024-05-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32416061431578913,
+      "shrinkage": 0.03842810812172226,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2669
+    },
+    {
+      "date": "2024-05-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32173565222812317,
+      "shrinkage": 0.03860135005872393,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2677
+    },
+    {
+      "date": "2024-05-31",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33212597392997517,
+      "shrinkage": 0.03643314284901946,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2024-06-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3373220536729844,
+      "shrinkage": 0.03545684280595545,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2717
+    },
+    {
+      "date": "2024-06-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3408452396908151,
+      "shrinkage": 0.034774653320114306,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2024-06-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33750189132707753,
+      "shrinkage": 0.03560366256928318,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2024-06-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34126444065762374,
+      "shrinkage": 0.0349255793001922,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2024-07-05",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3445451405489095,
+      "shrinkage": 0.034137599429480685,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2709
+    },
+    {
+      "date": "2024-07-12",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3448278434461186,
+      "shrinkage": 0.03395015133406776,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2721
+    },
+    {
+      "date": "2024-07-19",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3462057053552498,
+      "shrinkage": 0.03366751268727836,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2723
+    },
+    {
+      "date": "2024-07-26",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.35261161735167124,
+      "shrinkage": 0.03285204706937807,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2733
+    },
+    {
+      "date": "2024-08-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3502515024654724,
+      "shrinkage": 0.03332401405985417,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.273
+    },
+    {
+      "date": "2024-08-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3464870001646514,
+      "shrinkage": 0.03424334372031184,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2724
+    },
+    {
+      "date": "2024-08-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34547994217782774,
+      "shrinkage": 0.03441970654276619,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2727
+    },
+    {
+      "date": "2024-08-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34928417635750747,
+      "shrinkage": 0.033764432421886224,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2726
+    },
+    {
+      "date": "2024-08-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34982934115136144,
+      "shrinkage": 0.033674780639614335,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2729
+    },
+    {
+      "date": "2024-09-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3456124462687357,
+      "shrinkage": 0.034595513110477226,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2702
+    },
+    {
+      "date": "2024-09-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34553147067994966,
+      "shrinkage": 0.03452405291788889,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2712
+    },
+    {
+      "date": "2024-09-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3437115994444252,
+      "shrinkage": 0.03501926423812378,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2024-09-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3383337158467158,
+      "shrinkage": 0.036023660158082546,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2024-10-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3403904573780111,
+      "shrinkage": 0.036144125321279905,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2693
+    },
+    {
+      "date": "2024-10-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3411912214675965,
+      "shrinkage": 0.03593784218848504,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2702
+    },
+    {
+      "date": "2024-10-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3382478182960184,
+      "shrinkage": 0.036613033813737095,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2695
+    },
+    {
+      "date": "2024-10-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34130303164769143,
+      "shrinkage": 0.03582808111644283,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2024-11-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3424295162758804,
+      "shrinkage": 0.03552956923007826,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2712
+    },
+    {
+      "date": "2024-11-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 70,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3460660253214135,
+      "shrinkage": 0.0350124422281523,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2024-11-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34207072780080827,
+      "shrinkage": 0.035891911270245484,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2719
+    },
+    {
+      "date": "2024-11-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 70,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3444047831787869,
+      "shrinkage": 0.03515319724848348,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2024-11-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 70,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34192600009451257,
+      "shrinkage": 0.035661612773338944,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2024-12-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 69,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3451150544929481,
+      "shrinkage": 0.03498265933299926,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2711
+    },
+    {
+      "date": "2024-12-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 6,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 38,
+        "max": 70,
+        "median": 47,
+        "mean": 50.0
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3442674399707763,
+      "shrinkage": 0.03529008611854679,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2716
+    },
+    {
+      "date": "2024-12-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 70,
+        "median": 38,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3460351669690585,
+      "shrinkage": 0.03485563924221806,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2024-12-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3459725331294906,
+      "shrinkage": 0.03486685278038071,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2025-01-03",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 68,
+        "median": 40,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34718691278026287,
+      "shrinkage": 0.03468574633499113,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2724
+    },
+    {
+      "date": "2025-01-10",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 73,
+        "median": 40,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34769543079191967,
+      "shrinkage": 0.03471592236417323,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2722
+    },
+    {
+      "date": "2025-01-17",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 32,
+        "max": 72,
+        "median": 40,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34814964555836253,
+      "shrinkage": 0.03464975243918772,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2729
+    },
+    {
+      "date": "2025-01-24",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 48,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34929501750486713,
+      "shrinkage": 0.034637541426233806,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2724
+    },
+    {
+      "date": "2025-01-31",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3492798094246669,
+      "shrinkage": 0.034560625994735694,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2735
+    },
+    {
+      "date": "2025-02-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 48,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3340578392629408,
+      "shrinkage": 0.037009870988828235,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2025-02-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33325423395892706,
+      "shrinkage": 0.037320986718392166,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2025-02-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32376989197946926,
+      "shrinkage": 0.0394409511704442,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2667
+    },
+    {
+      "date": "2025-02-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3271082229169689,
+      "shrinkage": 0.038571346749854664,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2682
+    },
+    {
+      "date": "2025-03-07",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 66,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32949618545609766,
+      "shrinkage": 0.03793493861889502,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.268
+    },
+    {
+      "date": "2025-03-14",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 66,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3376504941319874,
+      "shrinkage": 0.03648644441080766,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2025-03-21",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33887439760541616,
+      "shrinkage": 0.03609626706495865,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2714
+    },
+    {
+      "date": "2025-03-28",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33717670889916584,
+      "shrinkage": 0.03635187095986873,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2711
+    },
+    {
+      "date": "2025-04-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 30,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3367453633104767,
+      "shrinkage": 0.03647280386811136,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2709
+    },
+    {
+      "date": "2025-04-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33878149034361854,
+      "shrinkage": 0.036388762570483076,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2715
+    },
+    {
+      "date": "2025-04-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3373615397885708,
+      "shrinkage": 0.0366693116912845,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2698
+    },
+    {
+      "date": "2025-04-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 66,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33993577261295826,
+      "shrinkage": 0.03606992363939745,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2707
+    },
+    {
+      "date": "2025-05-02",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 66,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3410674418131207,
+      "shrinkage": 0.035719110104379455,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2726
+    },
+    {
+      "date": "2025-05-09",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3390392626314746,
+      "shrinkage": 0.03613155674439534,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2717
+    },
+    {
+      "date": "2025-05-16",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3369872877155831,
+      "shrinkage": 0.03640839793547029,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2718
+    },
+    {
+      "date": "2025-05-23",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 66,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33391099450691625,
+      "shrinkage": 0.03692735921583008,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2703
+    },
+    {
+      "date": "2025-05-30",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.331472924346945,
+      "shrinkage": 0.03744809218894768,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2025-06-06",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3310764182893146,
+      "shrinkage": 0.03752571314228883,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2025-06-13",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.33244667330261835,
+      "shrinkage": 0.037025212141835934,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2702
+    },
+    {
+      "date": "2025-06-20",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3301358806895795,
+      "shrinkage": 0.03762255677495931,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2696
+    },
+    {
+      "date": "2025-06-27",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3334519092810955,
+      "shrinkage": 0.036813535002473606,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.271
+    },
+    {
+      "date": "2025-07-04",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 7,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 33,
+        "max": 67,
+        "median": 39,
+        "mean": 42.86
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3330763181216492,
+      "shrinkage": 0.036840617184508116,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.27
+    },
+    {
+      "date": "2025-07-11",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3279150207639019,
+      "shrinkage": 0.03758061895129049,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2699
+    },
+    {
+      "date": "2025-07-18",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.32762958786257523,
+      "shrinkage": 0.03752099379120983,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2697
+    },
+    {
+      "date": "2025-07-25",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3279453770573169,
+      "shrinkage": 0.03748064605019852,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2694
+    },
+    {
+      "date": "2025-08-01",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3318018857880146,
+      "shrinkage": 0.03651485202619335,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2705
+    },
+    {
+      "date": "2025-08-08",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3302260735865562,
+      "shrinkage": 0.03675595903315454,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.271
+    },
+    {
+      "date": "2025-08-15",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34482886837282906,
+      "shrinkage": 0.03501876617699797,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2731
+    },
+    {
+      "date": "2025-08-22",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.34363319429993694,
+      "shrinkage": 0.035190728524394886,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.274
+    },
+    {
+      "date": "2025-08-29",
+      "n_tickers": 300,
+      "n_obs": 252,
+      "q_ratio": 1.1905,
+      "lambda_max": 4.3727,
+      "n_clusters": 8,
+      "n_unclustered": 0,
+      "cluster_size_stats": {
+        "min": 31,
+        "max": 47,
+        "median": 38,
+        "mean": 37.5
+      },
+      "market_mode_removed": true,
+      "market_variance_share": 0.3509996835969158,
+      "shrinkage": 0.034026634541556806,
+      "cov_method": "ledoit_wolf",
+      "median_vol": 0.2743
+    }
+  ]
+}

@@ -67,6 +67,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tqdm import tqdm
 
 from config.paths import get_paths, run_id_from_args
+from src.signals.priors import prior_for
+from src.portfolio.factors import STYLES, styles_to_remove
 from src.risk.weights_pipeline import (
     risk_model_dates,
     load_scores_by_date,
@@ -91,6 +93,8 @@ PORTFOLIO_CONFIG = {
     'beta_source': 'features',       # 'features': feature beta (below). 'covariance': betas implied by the risk model
     'beta_feature': 'beta252',       # rolling beta of the features table (03)
     'beta_shrink': 1.0 / 3.0,        # Blume: beta_adj = (1 - k) beta + k. Missing beta -> 1
+    'remove_styles': 'unintended',   # 'unintended': styles whose family 05 did not admit. 'none', or a list of styles
+    'cluster_neutral': True,         # long = short inside each cluster (no industry bet)
     'max_cluster_multiple': 2.0,     # a cluster may hold at most 2x its fair share of gross
     'signal_method': 'proportional', # 'proportional', 'inv_vol' or 'rank'
     'cap_method': 'cap',             # 'cap' or 'rescale'
@@ -140,8 +144,25 @@ def main(run_date: str, tag: str):
     if PORTFOLIO_CONFIG['beta_neutral'] and PORTFOLIO_CONFIG['beta_source'] == 'features':
         betas_by_date = load_betas_by_date(paths.features_file, PORTFOLIO_CONFIG['beta_feature'], dates)
         out.info('betas', f'{c["beta_feature"]} (rolling, past only), shrunk {c["beta_shrink"]:.2f} toward 1')
+    styles = c['remove_styles']
+    if styles == 'unintended':
+        model_file = paths.stage_dir('en_model') / 'model.json'
+        model = json.loads(model_file.read_text())
+        admitted = model['admitted_signals']
+        families = sorted({p.family for p in map(prior_for, admitted) if p})
+        styles = styles_to_remove(families)
+        out.info('intended bets', f'{", ".join(families) or "none"} (families admitted by 05: kept)')
+    styles = [] if styles == 'none' else list(styles)
+    styles_by_date = {s: load_betas_by_date(paths.features_file, STYLES[s][0], dates) for s in styles}
+    if c['remove_styles'] == 'unintended' and 'walk_forward' in model:      # each year knows only its own admissions
+        keep = {str(r['year']): {p.family for p in map(prior_for, r['kept']) if p} for r in model['walk_forward']}
+        styles_by_date = {s: {d: x for d, x in load_betas_by_date(paths.features_file, STYLES[s][0], dates).items()
+                              if s not in keep.get(d[:4], set())} for s in STYLES}
+        styles = ['the styles not admitted in each year']
+    out.info('factors removed', ', '.join((['market'] if c['beta_neutral'] else []) + styles
+             + (['every cluster'] if c['cluster_neutral'] else [])) or 'none')
     weights_df, diag_df, skipped = construct_all(
-        dates, scores_by_date, reader, PORTFOLIO_CONFIG, betas_by_date=betas_by_date,
+        dates, scores_by_date, reader, PORTFOLIO_CONFIG, betas_by_date=betas_by_date, styles_by_date=styles_by_date,
         progress=lambda it: tqdm(it, desc='      books', unit='date', leave=False),
     )
     for s in skipped:

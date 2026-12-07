@@ -27,6 +27,8 @@ THE CHAIN FOR ONE REBALANCE DATE
    [3b] beta-neutralise  <---------------- betas of the stocks (feature beta252, shrunk toward 1)
        smallest change of the weights that gives sum(w) = 0 AND beta' w = 0.
        A book with equal long and short money can still be long the market (long high-beta, short low-beta).
+       The same projection also removes the extra exposures of stage 08 (clusters, unintended styles):
+       src/portfolio/factors.py.
             |
             v                              |
    [4] volatility target  <---------------- Σ
@@ -56,6 +58,7 @@ import numpy as np
 import polars as pl
 
 from src.risk.portfolio_construction import raw_weights_from_score, apply_cluster_caps, apply_vol_target
+from src.portfolio.factors import cluster_dummies, zscore
 from src.utils.risk_io import load_matrix_for_date
 
 NET_TOLERANCE = 1e-8      # |sum of weights| above this is a bug, not rounding
@@ -136,7 +139,7 @@ def shrink_betas(raw: np.ndarray, weight_on_one: float = 1.0 / 3.0) -> np.ndarra
 
 
 def build_weights(scores: np.ndarray, cov: np.ndarray, clusters: np.ndarray, cfg: dict,
-                  betas: "np.ndarray | None" = None) -> "dict | None":
+                  betas: "np.ndarray | None" = None, exposures: "np.ndarray | None" = None) -> "dict | None":
     '''
     Scores -> final weights for ONE date, following the chain in the file header.
 
@@ -148,7 +151,9 @@ def build_weights(scores: np.ndarray, cov: np.ndarray, clusters: np.ndarray, cfg
                from cov (market_betas). That fallback is contaminated by the volatility of the stocks
                (a cleaned covariance mixes total volatility into the beta), so the script passes feature betas.
 
-    Returns a dict (raw, capped, neutral, final, ex_ante_vol, leverage_capped), or None if the
+    exposures: (k, n) extra rows that must have zero exposure in the book (styles, clusters). None = none.
+
+    Returns a dict (raw, capped, final, ex_ante_vol, leverage_capped, ...), or None if the
     scores cannot form a long-short book (for example all scores equal).
     '''
     n = len(scores)
@@ -176,12 +181,15 @@ def build_weights(scores: np.ndarray, cov: np.ndarray, clusters: np.ndarray, cfg
     # [3b] beta-neutral (optional). Without it, beta_before == beta_after.
     b = betas if betas is not None else market_betas(cov)
     beta_before = float(b @ neutral)
-    if cfg.get('beta_neutral', False):
-        neutral, _, beta_after = beta_neutralise(neutral, b)
-        if not np.any(neutral):
+    rows = [np.ones(n)] + ([b] if cfg.get('beta_neutral', False) else [])
+    if exposures is not None and len(exposures):
+        rows += list(exposures)
+    if len(rows) > 1:
+        gross_before = np.abs(neutral).sum()
+        neutral = project_out(neutral, np.vstack(rows))
+        if np.abs(neutral).sum() < 1e-6 * gross_before:      # the whole bet was a removed factor
             return None
-    else:
-        beta_after = beta_before
+    beta_after = float(b @ neutral)
 
     # [4] volatility target (uniform scaling)
     targeted = apply_vol_target(
@@ -337,7 +345,7 @@ def one_way_turnover(prev: "dict | None", current: dict) -> "float | None":
 
 
 def construct_all(dates: list, scores_by_date: dict, reader: RiskModelReader, cfg: dict, progress=None,
-                  betas_by_date: "dict | None" = None):
+                  betas_by_date: "dict | None" = None, styles_by_date: "dict | None" = None):
     '''
     Run build_weights on every date. Returns (weights_df, diag_df, skipped).
 
@@ -346,6 +354,8 @@ def construct_all(dates: list, scores_by_date: dict, reader: RiskModelReader, cf
     `progress`: optional iterator wrapper (e.g. tqdm) around the dates.
     `betas_by_date`: output of load_betas_by_date. With it, step 3b uses these betas (shrunk toward 1, missing = 1).
                      Without it, 3b falls back to the betas implied by the covariance.
+    `styles_by_date`: {style: output of load_betas_by_date for its feature}. Each style is removed from the book.
+    cfg['cluster_neutral']: True also makes long = short inside each cluster.
     '''
     weight_frames, diag_rows, skipped = [], [], []
     prev_book = None
@@ -373,7 +383,10 @@ def construct_all(dates: list, scores_by_date: dict, reader: RiskModelReader, cf
         if betas_by_date is not None:
             raw_b = np.array([betas_by_date.get(date_str, {}).get(t, np.nan) for t in tickers])
             betas = shrink_betas(raw_b, cfg.get('beta_shrink', 1.0 / 3.0))
-        result = build_weights(sc, cov, clusters, cfg, betas)
+        extra = [zscore([by.get(date_str, {}).get(t, np.nan) for t in tickers]) for by in (styles_by_date or {}).values()]
+        if cfg.get('cluster_neutral', False):
+            extra += list(cluster_dummies(clusters))
+        result = build_weights(sc, cov, clusters, cfg, betas, np.array(extra) if extra else None)
         if result is None:
             skipped.append({'date': date_str, 'reason': 'scores cannot form a long-short book'})
             continue

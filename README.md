@@ -14,7 +14,7 @@ It goes from raw prices to a dollar- and beta-neutral book, and judges it after 
 📧 qs.lemoal@gmail.com · 🔗 [LinkedIn](https://www.linkedin.com/in/qlemoal/)
 
 > **How to read this repo.** This is a research project, not a product.
-> The design, the statistics and the bug hunting are mine. Since stage 04, most of the code is written with a language model, and I review every line ([section 12](#12-design-principles)).
+> Since stage 04, the code is LLM-generated; the logic and the bug detection are human ([section 12](#12-design-principles)).
 > **No performance number on real data is quoted here** ([section 9](#9-status)). The numbers below come from the synthetic market, where the truth is known.
 
 ---
@@ -60,6 +60,9 @@ A backtest can lie in many ways. Each line below is one of them, and what the la
 | **Holdout reused** until it says yes | The holdout Sharpe range is widened for **every** run that looked at it (Bonferroni) | stage 09 |
 | **Sharpe interval too narrow** | Block bootstrap of the daily net returns: fat tails and autocorrelation kept | stage 09 |
 | **Costs ignored** | Spread, impact, commission and borrow fee. The Sharpe at 2× costs must stay above 0 | stage 09 |
+| **A lucky parameter** | Neighbour windows, other transforms and a 1-day delay must keep half the IC | stage 05b |
+| **Factor bet disguised as alpha** | Clusters and unintended styles projected out; the P&L regressed on style portfolios | stages 08, 09 |
+| **One lucky test period** | Walk-forward: select and fit again every year | `walk_forward.py` |
 | **Market bet disguised as alpha** | Beta-neutral book. The realised beta must be within ±0.1 | stages 08, 09 |
 | **Survivorship bias** | Dead stocks supported (CRSP), point-in-time universe, delisting return booked in labels and P&L | `docs/survivorship.md` |
 | **The machine itself is broken** | A synthetic market with planted effects must be found; cheating signals (known IC) must be found; placebo signals (pure noise) must be rejected | `docs/synthetic_market.md` |
@@ -279,7 +282,7 @@ quant_alpha_lab/
 └── docs/                methodology, user_guide, selection, survivorship, synthetic_market, findings
 ```
 
-Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-Litterman, cost-aware MVO (`optimization.py`), a GBM combiner with a PBO comparison, walk-forward CV.
+Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-Litterman, cost-aware MVO (`optimization.py`), a GBM combiner with a PBO comparison.
 
 ---
 
@@ -299,7 +302,7 @@ Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-L
 | One holdout path of 3 years | A Sharpe is known to about ±1.1 |
 | Tries made outside the runs folder are not counted | Notebooks or deleted runs escape the registry |
 | Market = equal-weight mean of the stocks, not the index | Beta is measured against that proxy |
-| No factor neutralisation beyond beta | Part of a "signal" can be a known style premium |
+| No size, value, quality or official sectors in the data | Only the market, the clusters and price-based styles are removed or measured |
 
 ---
 
@@ -332,7 +335,7 @@ Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-L
 | 12 | `01_download_data.py` | Tickers with a dot not converted | BRK.B and BF.B silently missing | `test_to_yahoo_symbol` |
 | 13 | stage 06 | NaN labels passed the null filter | Holdout IC was NaN | `is_not_nan` filters, test |
 | 14 | `weights_backtest.py` | The last close of a dead stock (with its delisting return) was never booked | Longs in dying stocks avoided the crash | `test_weights_backtest.py` |
-| 15 | stage 09 | Sharpe range: Lo's formula with the annual Sharpe in place of the daily one | Range about 2.5× too wide; iid only | bootstrap, `test_sharpe_se_matches_lo_on_iid_returns` |
+| 15 | stage 09 | Sharpe range: Lo's formula with the annual Sharpe in place of the daily one | Range about 2× too wide at Sharpe 3; iid only | bootstrap, `test_sharpe_se_matches_lo_on_iid_returns` |
 
 ---
 
@@ -358,8 +361,9 @@ Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-L
 - [x] Trial registry: earlier signals and holdout looks counted from the runs folder; bootstrap Sharpe range
 - [x] 12-1 momentum
 - [ ] Run 01 → 09 on CRSP data and write a results section
-- [ ] Factor neutralisation (size, value, sector) and factor attribution
-- [ ] Walk-forward backtest (refit the model as time passes) next to the single holdout
+- [x] Market, cluster and unintended-style neutrality (08), style attribution (09)
+- [x] Robustness and horizon stage (05b), walk-forward (`walk_forward.py`)
+- [ ] Size, value and sector factors (needs CRSP / Compustat)
 - [ ] Marginal value of a new signal against the existing book
 - [ ] Index as market proxy for beta
 

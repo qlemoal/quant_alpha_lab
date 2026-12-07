@@ -78,12 +78,21 @@ python scripts/pipeline/run_experiment.py --date 2026-11-27 --tag my_idea
 |---|---|---|
 | `--brief` | numbers and verdicts only, no "why", no notes | once you know the pipeline |
 | `--from 07` | start at stage 07 (reuse 04 to 06) | you changed only a risk, weight or backtest knob |
+| `--only 05b` | robustness and horizons of the kept signals (part of the normal run) | after 05 |
 | `--only 09` | run one stage | you changed only a backtest knob |
 | `--check` | check the input files, run nothing | before a long run |
 | `--cheat` | add signals that peek at the future (tag must contain `cheat`) | to test that the pipeline finds a known effect |
 | `--placebo` | add pure-noise signals (tag must contain `placebo`) | to test that the pipeline rejects noise |
 
 `--brief` also works for one stage: `QAL_BRIEF=1 python scripts/pipeline/09_run_backtest.py --date ... --tag ...`
+
+### Walk-forward (after a finished run)
+
+```bash
+python scripts/pipeline/walk_forward.py --date 2026-12-03 --tag my_idea      # writes the run 2026-12-03_my_idea_wf
+```
+
+`--min_train_years` (default 4): the past needed before the first test year. It counts as one more holdout look.
 
 ### Checks and tools (any time)
 
@@ -170,6 +179,8 @@ python scripts/pipeline/run_experiment.py --date D --tag T --from 06
 | `target_vol` | 0.10 | 0.05 to 0.15 | Risk of each target book. With partial trading the held book is calmer, about 0.6 × target. | 🔧 |
 | `max_gross_leverage` | 4.0 | 2 to 6 | Borrowing limit. Set it to what a prime broker would give you. | 🔒 |
 | `beta_neutral` | True | True / False | Removes the market exposure. Keep it True. | 🔒 |
+| `remove_styles` | `unintended` | `unintended`, `none`, or a list of `momentum`, `low_volatility`, `illiquidity`, `reversal` | Styles removed from the book. `unintended` = those 05 did not admit. | 🔒 |
+| `cluster_neutral` | True | True / False | Long = short inside each cluster. | 🔒 |
 | `max_cluster_multiple` | 2.0 | 1.5 to 3 | A cluster may hold at most this multiple of its fair share of the gross. | 🔧 |
 | `signal_method` | `proportional` | `proportional`, `inv_vol`, `rank` | How a score becomes a weight. | 🔧 |
 
@@ -206,6 +217,7 @@ The cost knobs are 🔒: **never lower costs to make a strategy pass.** Check th
  RESULT OF THE EXPERIMENT
    CHECKLIST: would you paper-trade this?
    [PASS] not luck in the search period     05 kept at least one signal
+   [PASS] robust                            05b no signal loses half its IC when one thing changes
    [PASS] predicts the holdout              06 holdout IC > 0
    [PASS] skill after costs                 09 holdout Sharpe range above 0 (widened for every holdout look)
    [PASS] survives higher costs             09 Sharpe > 0 at 2x costs

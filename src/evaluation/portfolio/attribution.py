@@ -16,7 +16,8 @@ GOAL: answer two questions the Sharpe ratio cannot answer.
 
 The market is the equal-weight average return of all stocks of the universe (column market_ret of stage 09).
 It is a market proxy of THIS universe, not the S&P 500 index.
-Size, value and momentum factors are not removed here: that needs factor data (a later step).
+factor_regression does the same with several factors: the styles of src/portfolio/factors.py.
+Size and value are not in the data.
 '''
 
 import numpy as np
@@ -29,47 +30,60 @@ def _nw_lag(n: int) -> int:
     return int(4 * (n / 100.0) ** (2.0 / 9.0))
 
 
-def alpha_regression(net, market, max_lag: "int | None" = None) -> dict:
+def factor_regression(net, factors: dict, max_lag: "int | None" = None) -> dict:
     '''
-    OLS of the daily strategy return on the market return, with Newey-West standard errors.
+    OLS of the daily strategy return on SEVERAL factor returns, with Newey-West (HAC) standard errors.
 
-    net, market: 1-D arrays of the same length (daily returns). Rows with NaN in either are dropped.
-    Returns {n, beta, beta_t, alpha_daily, alpha_ann, alpha_t, r2, max_lag}.
-    Returns {n, note} if there are fewer than 30 usable days or the market has no variance.
+        net_t = alpha + sum_j beta_j * factor_{j,t} + error_t
+
+    factors: {name: 1-D array}. Days with a NaN anywhere are dropped.
+    Returns {n, max_lag, alpha_daily, alpha_ann, alpha_t, r2,
+             loadings: {name: {beta, t, contribution_ann}}},  contribution_ann = beta x mean factor return x 252.
+    alpha_ann + the contributions = the average net return a year (OLS identity).
+    Returns {n, note} if there are too few usable days or a factor has no variance.
     '''
     y = np.asarray(net, dtype=float)
-    x = np.asarray(market, dtype=float)
-    ok = np.isfinite(y) & np.isfinite(x)
-    y, x = y[ok], x[ok]
+    F = np.column_stack([np.asarray(f, dtype=float) for f in factors.values()])
+    ok = np.isfinite(y) & np.isfinite(F).all(axis=1)
+    y, F = y[ok], F[ok]
     n = len(y)
-    if n < 30 or np.var(x) <= 0:
-        return {'n': n, 'note': 'too short or no market variance'}
+    if n < 30 or (F.var(axis=0) <= 0).any():
+        return {'n': n, 'note': 'too short or no factor variance'}
 
-    X = np.column_stack([np.ones(n), x])
+    X = np.column_stack([np.ones(n), F])
     XtX_inv = np.linalg.inv(X.T @ X)
     coef = XtX_inv @ (X.T @ y)
     resid = y - X @ coef
 
     L = _nw_lag(n) if max_lag is None else int(max_lag)
     L = min(L, n - 1)
-    scores = X * resid[:, None]                          # (n, 2): x_t e_t
+    scores = X * resid[:, None]                          # (n, 1 + k): x_t e_t
     S = scores.T @ scores                                # lag 0
     for k in range(1, L + 1):
         w = 1.0 - k / (L + 1.0)                          # Bartlett weight
         G = scores[k:].T @ scores[:-k]
         S += w * (G + G.T)
-    cov = XtX_inv @ S @ XtX_inv
-    se = np.sqrt(np.diag(cov))
+    se = np.sqrt(np.diag(XtX_inv @ S @ XtX_inv))
+    t = [float(b / e) if e > 0 else None for b, e in zip(coef, se)]
 
     ss_tot = float(((y - y.mean()) ** 2).sum())
-    r2 = 1.0 - float((resid ** 2).sum()) / ss_tot if ss_tot > 0 else None
     return {
         'n': n, 'max_lag': L,
-        'beta': float(coef[1]), 'beta_t': float(coef[1] / se[1]) if se[1] > 0 else None,
-        'alpha_daily': float(coef[0]), 'alpha_ann': float(coef[0] * TRADING_DAYS),
-        'alpha_t': float(coef[0] / se[0]) if se[0] > 0 else None,
-        'r2': r2,
+        'alpha_daily': float(coef[0]), 'alpha_ann': float(coef[0] * TRADING_DAYS), 'alpha_t': t[0],
+        'r2': 1.0 - float((resid ** 2).sum()) / ss_tot if ss_tot > 0 else None,
+        'loadings': {name: {'beta': float(coef[j]), 't': t[j],
+                            'contribution_ann': float(coef[j] * F[:, j - 1].mean() * TRADING_DAYS)}
+                     for j, name in enumerate(factors, start=1)},
     }
+
+
+def alpha_regression(net, market, max_lag: "int | None" = None) -> dict:
+    '''factor_regression on the market alone, flat: {n, max_lag, beta, beta_t, alpha_daily, alpha_ann, alpha_t, r2}.'''
+    r = factor_regression(net, {'market': market}, max_lag)
+    if 'note' in r:
+        return r
+    m = r.pop('loadings')['market']
+    return {**r, 'beta': m['beta'], 'beta_t': m['t']}
 
 
 def yearly_table(dates, gross_ret, cost, market, trade_dates=None, trade_turnover=None) -> list:

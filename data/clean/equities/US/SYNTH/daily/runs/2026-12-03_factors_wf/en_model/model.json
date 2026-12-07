@@ -1,0 +1,88 @@
+{
+  "run_id": "2026-12-03_factors_wf",
+  "walk_forward": [
+    {
+      "year": 2021,
+      "train_end": "2020-11-11",
+      "kept": [
+        "mom5_zscore_tanh",
+        "vol252_zscore_clip",
+        "log_adv10_zscore_tanh",
+        "log_adv20_zscore_tanh",
+        "log_adv60_zscore_tanh"
+      ],
+      "ic": -0.005915217704206931
+    },
+    {
+      "year": 2022,
+      "train_end": "2021-11-11",
+      "kept": [
+        "mom5_zscore_tanh",
+        "log_adv10_zscore_tanh",
+        "log_adv20_zscore_tanh",
+        "log_adv60_zscore_tanh"
+      ],
+      "ic": 0.02696286027109703
+    },
+    {
+      "year": 2023,
+      "train_end": "2022-11-10",
+      "kept": [
+        "mom5_zscore_tanh",
+        "log_adv10_zscore_tanh",
+        "log_adv20_zscore_tanh",
+        "log_adv60_zscore_tanh"
+      ],
+      "ic": 0.034144194764557205
+    },
+    {
+      "year": 2024,
+      "train_end": "2023-11-09",
+      "kept": [
+        "mom5_zscore_tanh",
+        "mom120_zscore_tanh",
+        "mom252_zscore_tanh",
+        "mom252_21_zscore_tanh",
+        "vol120_zscore_clip",
+        "vol252_zscore_clip",
+        "log_adv10_zscore_tanh",
+        "log_adv20_zscore_tanh",
+        "log_adv60_zscore_tanh"
+      ],
+      "ic": 0.08380446805643048
+    },
+    {
+      "year": 2025,
+      "train_end": "2024-11-11",
+      "kept": [
+        "mom5_zscore_tanh",
+        "mom60_zscore_tanh",
+        "mom120_zscore_tanh",
+        "mom252_zscore_tanh",
+        "mom252_21_zscore_tanh",
+        "vol60_zscore_clip",
+        "vol120_zscore_clip",
+        "vol252_zscore_clip",
+        "log_adv10_zscore_tanh",
+        "log_adv20_zscore_tanh",
+        "log_adv60_zscore_tanh"
+      ],
+      "ic": 0.054810845851503615
+    }
+  ],
+  "admitted_signals": [
+    "log_adv10_zscore_tanh",
+    "log_adv20_zscore_tanh",
+    "log_adv60_zscore_tanh",
+    "mom120_zscore_tanh",
+    "mom252_21_zscore_tanh",
+    "mom252_zscore_tanh",
+    "mom5_zscore_tanh",
+    "mom60_zscore_tanh",
+    "vol120_zscore_clip",
+    "vol252_zscore_clip",
+    "vol60_zscore_clip"
+  ],
+  "horizon": 20,
+  "holdout_start": "2021-01-01"
+}

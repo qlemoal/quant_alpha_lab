@@ -15,12 +15,12 @@ An honest review of the lab as of 2026-12-02. What is solid, what is missing, an
  the holdout verdict (09)                     ███████   bootstrap range, every look counted
  the costs                              ████            assumptions, not measured fills
  the data (Yahoo, survivors)        ██                  biased up; CRSP path ready, not run
- "is it really NEW alpha?"          ██                  only beta is removed, not styles
+ "is it really NEW alpha?"          ████                clusters and styles; no size, value, sector
  ready to run live                  █                   no live data, orders or monitoring
 ```
 
 **In short:**
-- **The statistics: I trust them.** A PASS on clean data is very unlikely to be luck. Every test is calibrated, every trial and every holdout look is counted, and the machine finds planted effects and rejects noise.
+- **The statistics: I trust them.** A PASS on clean data is very unlikely to be luck. The selection test is calibrated, every trial and every holdout look is counted, and the machine finds planted effects and rejects noise.
 - **The inputs and the meaning: not yet.** A PASS can still be (a) a survivorship artefact, (b) a known style premium, or (c) eaten by real costs. These are the next steps, in this order.
 
 ---
@@ -30,8 +30,8 @@ An honest review of the lab as of 2026-12-02. What is solid, what is missing, an
 | # | Step | Why it matters | Size |
 |---|---|---|---|
 | 1 | **Run 01 to 09 on CRSP data** (dead stocks, point-in-time universe) | Yahoo survivors make every long-side signal look better. Nothing on real data counts until this runs | data access, no code |
-| 2 | **Factor-neutral result**: regress the holdout P&L on market, size, value, momentum, low-vol and industry returns | Low-vol, illiquidity and momentum are KNOWN premia. A fund pays for the residual (alpha), not for a cheap factor ETF | small: one regression in 09 |
-| 3 | **Walk-forward backtest**: refit 05 and 06 every year on an expanding window | Live trading refits. One frozen model on one 3-year holdout is one path. Walk-forward gives ~15 out-of-sample years | medium |
+| 2 | **Factor-neutral result** (done for market, clusters, price styles; size, value and sectors need data) | Low-vol, illiquidity and momentum are KNOWN premia. A fund pays for the residual (alpha), not for a cheap factor ETF | small: one regression in 09 |
+| 3 | **Walk-forward backtest** (done: `walk_forward.py`; to run on CRSP) | Live trading refits. One frozen model on one 3-year holdout is one path. Walk-forward gives ~15 out-of-sample years | medium |
 | 4 | **Capacity curve**: Sharpe after costs at AUM $10M, $100M, $1B | Illiquidity signals buy the least liquid names: impact grows with √(trade / ADV) | small: loop over `aum` |
 | 5 | **Paper-trading protocol, written BEFORE it starts** | Without rules written in advance, paper trading becomes a new search | a page of text |
 | 6 | **Live pipeline**: daily data, target book, orders, fills, P&L vs backtest | Paper trading needs it. The gap between live and backtest P&L is the real test of the cost model | large |

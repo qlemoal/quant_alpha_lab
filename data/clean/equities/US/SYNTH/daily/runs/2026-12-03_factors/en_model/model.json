@@ -1,0 +1,143 @@
+{
+  "run_id": "2026-12-03_factors",
+  "signal_tag": "factors",
+  "signal_dir": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/clean/equities/US/SYNTH/daily/runs/2026-12-03_factors/signals",
+  "signals": [
+    "fam_illiquidity",
+    "fam_momentum",
+    "fam_reversal"
+  ],
+  "combine_mode": "family",
+  "admitted_signals": [
+    "mom5_zscore_tanh",
+    "mom252_zscore_tanh",
+    "mom252_21_zscore_tanh",
+    "log_adv10_zscore_tanh",
+    "log_adv20_zscore_tanh",
+    "log_adv60_zscore_tanh"
+  ],
+  "families": {
+    "illiquidity": [
+      {
+        "signal": "log_adv10_zscore_tanh",
+        "sign": -1
+      },
+      {
+        "signal": "log_adv20_zscore_tanh",
+        "sign": -1
+      },
+      {
+        "signal": "log_adv60_zscore_tanh",
+        "sign": -1
+      }
+    ],
+    "momentum": [
+      {
+        "signal": "mom252_21_zscore_tanh",
+        "sign": 1
+      },
+      {
+        "signal": "mom252_zscore_tanh",
+        "sign": 1
+      }
+    ],
+    "reversal": [
+      {
+        "signal": "mom5_zscore_tanh",
+        "sign": -1
+      }
+    ]
+  },
+  "drop_one": {
+    "fam_illiquidity": {
+      "ic_full": 0.036840824157305455,
+      "ic_without": 0.03411531758523931,
+      "delta": 0.002725506572066147
+    },
+    "fam_momentum": {
+      "ic_full": 0.036840824157305455,
+      "ic_without": 0.027018452171423516,
+      "delta": 0.009822371985881938
+    },
+    "fam_reversal": {
+      "ic_full": 0.036840824157305455,
+      "ic_without": 0.033223548379250796,
+      "delta": 0.0036172757780546586
+    }
+  },
+  "positive_coefficients": true,
+  "one_se_rule": true,
+  "fwd_ret_col": "fwdret20",
+  "horizon": 20,
+  "target": "csdemean",
+  "alpha": 0.004635228724151294,
+  "l1_ratio": 0.1,
+  "coefficients_standardised": {
+    "fam_illiquidity": 0.000647504422049392,
+    "fam_momentum": 0.0015533052151905037,
+    "fam_reversal": 0.0009582249408566792
+  },
+  "coefficients_raw_units": {
+    "fam_illiquidity": 0.0010564003102981215,
+    "fam_momentum": 0.0026421335272856267,
+    "fam_reversal": 0.0016003044093455246
+  },
+  "score_variance_share": {
+    "fam_illiquidity": 0.13678083145785402,
+    "fam_momentum": 0.6475909445385624,
+    "fam_reversal": 0.2156282240035782
+  },
+  "score_variance_share_by_group": {
+    "real": 0.9999999999999946
+  },
+  "intercept_raw_units": 6.923881187672595e-05,
+  "cv_method": "cpcv",
+  "n_blocks": 10,
+  "n_test_blocks": 2,
+  "n_folds": 45,
+  "holdout_dates": 756,
+  "embargo_window": 16,
+  "purge_w": 21,
+  "embargo_w": 37,
+  "train_end": "2022-07-19",
+  "holdout_start": "2022-09-08",
+  "q_weighting": false,
+  "q_power": 1.0,
+  "q_values": {},
+  "oof_share": 1.0,
+  "sign_flips": [],
+  "search_report": {
+    "signal": "combined_score",
+    "ic_mean": 0.036840824157305455,
+    "ic_std": 0.08220631686430728,
+    "ic_ir": 0.44815076946113824,
+    "ic_tstat_naive": 17.094470106011713,
+    "ic_tstat_nw": 4.896396636600475,
+    "ic_pval_nw": 9.760995289820329e-07,
+    "ic_lag1_autocorr": 0.8913835348406286,
+    "hit_rate": 0.6646048109965635,
+    "n_days": 1455,
+    "recent_coverage": 1.0,
+    "avg_turnover": 0.0004752355771518487,
+    "long_short_sharpe": 1.3719922868586132,
+    "long_short_max_dd": -0.07433078545599717,
+    "horizon": 20
+  },
+  "holdout_report": {
+    "signal": "combined_score",
+    "ic_mean": 0.0705931435687322,
+    "ic_std": 0.08235983242255737,
+    "ic_ir": 0.8571307334204529,
+    "ic_tstat_naive": 23.567198798233445,
+    "ic_tstat_nw": 6.365885662241905,
+    "ic_pval_nw": 1.9416601659827393e-10,
+    "ic_lag1_autocorr": 0.9090869204107027,
+    "hit_rate": 0.798941798941799,
+    "n_days": 756,
+    "recent_coverage": 1.0,
+    "avg_turnover": 0.00048297521709846585,
+    "long_short_sharpe": 2.3420605565126738,
+    "long_short_max_dd": -0.03801186368268774,
+    "horizon": 20
+  }
+}
