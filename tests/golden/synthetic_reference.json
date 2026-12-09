@@ -16,10 +16,10 @@
   "avg_n_clusters": 7.8,
   "cluster_ari": 1.0,
   "market_mode_removed_share": 1.0,
-  "beta_exposure_max_abs": 6.162942145658863e-15,
-  "realised_beta_full": 0.02491405123020746,
-  "sharpe_gross_full": 2.6553995050702732,
-  "sharpe_net_full": 1.8435312510070654,
-  "annual_cost_bps_full": 486.83749406817327,
-  "alpha_t_full": 4.684745027797183
+  "beta_exposure_max_abs": 1.721332578203548e-14,
+  "realised_beta_full": 0.03105009131978189,
+  "sharpe_gross_full": 3.333778585596047,
+  "sharpe_net_full": 2.2890591339695394,
+  "annual_cost_bps_full": 496.35224513271555,
+  "alpha_t_full": 6.1467234011715
 }

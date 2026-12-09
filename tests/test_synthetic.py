@@ -76,6 +76,27 @@ def test_momentum_is_planted():
     assert np.mean(cors) > 0.02
 
 
+def test_reversal_x_volatility_interaction_is_planted():
+    cfg = replace(SMALL, n_tickers=200, n_days=800, c_vol=0.0, c_liq=0.0, c_rev=0.0, c_mom=0.0, c_rev_x_vol=0.004)
+    m = simulate_market(cfg)
+    r = m['total_ret']
+    past = np.array([r[t - 5:t].sum(axis=0) for t in range(6, 795)])
+    nxt = r[6:795]
+    hi, lo = m['z_vol'] > 0.5, m['z_vol'] < -0.5
+    rev = lambda k: np.mean([np.corrcoef(a[k], b[k])[0, 1] for a, b in zip(past, nxt)])
+    assert rev(hi) < rev(lo) - 0.02                    # reversal only where volatility is high
+
+
+def test_simple_drift_removes_the_volatility_bonus_of_simple_returns():
+    base = replace(SMALL, n_tickers=300, n_days=2000, c_vol=0.0, c_liq=0.0, c_rev=0.0, c_mom=0.0, base_idio_vol=0.03)
+    def slope(cfg):
+        m = simulate_market(cfg)
+        simple = np.expm1(m['total_ret']).mean(axis=0)
+        return np.polyfit(m['z_vol'], simple, 1)[0]
+    assert slope(base) > 2e-5                          # volatile stocks earn more in simple return: the drag
+    assert abs(slope(replace(base, simple_drift=True))) < 0.3 * slope(base)
+
+
 def test_stocks_of_one_industry_move_together(mkt):
     r = mkt['total_ret']
     r = r - r.mean(axis=1, keepdims=True)              # remove the market

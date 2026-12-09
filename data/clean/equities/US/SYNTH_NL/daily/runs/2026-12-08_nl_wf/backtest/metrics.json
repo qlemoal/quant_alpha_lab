@@ -1,0 +1,185 @@
+{
+  "full": {
+    "start": "2021-01-04",
+    "end": "2025-08-29",
+    "n_days": 1215.0,
+    "years": 4.82,
+    "ann_return": 0.2497070903760903,
+    "ann_vol": 0.05204878608594656,
+    "sharpe": 4.310568031644749,
+    "sharpe_se": 0.48454208257219167,
+    "sharpe_ci95": [
+      3.360865549803253,
+      5.260270513486245
+    ],
+    "sharpe_gross": 5.109640910179706,
+    "gross_return_simple_ann": 0.26532557084204433,
+    "cost_ann": 0.040920974772019794,
+    "max_drawdown": -0.02259869705573503,
+    "calmar": 11.049623337143695,
+    "hit_rate": 0.594238683127572,
+    "long_contribution_ann": 0.27163183902512283,
+    "short_contribution_ann": -0.0063062681830774936,
+    "market_beta": 0.020303967256233683,
+    "market_corr": 0.04636702660061897,
+    "n_rebalances": 243.0,
+    "avg_turnover_per_rebalance": 0.23524839681131138,
+    "annual_turnover": 11.856519199290094,
+    "annual_cost_bps": 409.2097477201979,
+    "avg_gross_exposure": 3.5745200420878676,
+    "avg_untradable_names": 0.0,
+    "sharpe_vs_cost_multiplier": {
+      "0x": 5.109640910179706,
+      "1x": 4.310568031644749,
+      "2x": 3.493600181079972,
+      "3x": 2.674465233542641
+    },
+    "ex_ante_vol": 0.07569689822648913,
+    "realised_over_ex_ante_vol": 0.6875947007790707,
+    "alpha_regression": {
+      "n": 1215,
+      "max_lag": 6,
+      "alpha_daily": 0.0008848031276744914,
+      "alpha_ann": 0.22297038817397183,
+      "alpha_t": 9.282937288090636,
+      "r2": 0.0021499011557823966,
+      "beta": 0.0203039672562337,
+      "beta_t": 1.5850212569155944
+    },
+    "factor_regression": {
+      "n": 1215,
+      "max_lag": 6,
+      "alpha_daily": 5.133074670416067e-05,
+      "alpha_ann": 0.01293534816944849,
+      "alpha_t": 0.7840469409335381,
+      "r2": 0.6786490812733748,
+      "loadings": {
+        "market": {
+          "beta": 0.19913275926582005,
+          "t": 21.199007819650387,
+          "contribution_ann": 0.013627093455473116
+        },
+        "momentum": {
+          "beta": 0.33543750932902644,
+          "t": 11.884128238670923,
+          "contribution_ann": 0.0437430620415335
+        },
+        "low_volatility": {
+          "beta": 0.8869395429402379,
+          "t": 29.149850332860957,
+          "contribution_ann": 0.059318360080144523
+        },
+        "illiquidity": {
+          "beta": 0.955077612137247,
+          "t": 28.401360650666795,
+          "contribution_ann": 0.07371045546075063
+        },
+        "reversal": {
+          "beta": 0.07625023731194722,
+          "t": 3.2005365117710545,
+          "contribution_ann": 0.021025514180647013
+        }
+      }
+    }
+  },
+  "pre_holdout": {
+    "n_days": 0,
+    "note": "too short for metrics",
+    "alpha_regression": {
+      "n": 0,
+      "note": "too short or no factor variance"
+    },
+    "factor_regression": {
+      "n": 0,
+      "note": "too short or no factor variance"
+    }
+  },
+  "holdout": {
+    "start": "2021-01-04",
+    "end": "2025-08-29",
+    "n_days": 1215.0,
+    "years": 4.82,
+    "ann_return": 0.2497070903760903,
+    "ann_vol": 0.05204878608594656,
+    "sharpe": 4.310568031644749,
+    "sharpe_se": 0.48454208257219167,
+    "sharpe_ci95": [
+      3.360865549803253,
+      5.260270513486245
+    ],
+    "sharpe_gross": 5.109640910179706,
+    "gross_return_simple_ann": 0.26532557084204433,
+    "cost_ann": 0.040920974772019794,
+    "max_drawdown": -0.02259869705573503,
+    "calmar": 11.049623337143695,
+    "hit_rate": 0.594238683127572,
+    "long_contribution_ann": 0.27163183902512283,
+    "short_contribution_ann": -0.0063062681830774936,
+    "market_beta": 0.020303967256233683,
+    "market_corr": 0.04636702660061897,
+    "n_rebalances": 243.0,
+    "avg_turnover_per_rebalance": 0.23524839681131138,
+    "annual_turnover": 11.856519199290094,
+    "annual_cost_bps": 409.2097477201979,
+    "avg_gross_exposure": 3.5745200420878684,
+    "avg_untradable_names": 0.0,
+    "sharpe_vs_cost_multiplier": {
+      "0x": 5.109640910179706,
+      "1x": 4.310568031644749,
+      "2x": 3.493600181079972,
+      "3x": 2.674465233542641
+    },
+    "ex_ante_vol": 0.07569689822648913,
+    "realised_over_ex_ante_vol": 0.6875947007790707,
+    "holdout_looks": 2,
+    "sharpe_range_all_looks": [
+      3.2245140861280572,
+      5.396621977161441
+    ],
+    "alpha_regression": {
+      "n": 1215,
+      "max_lag": 6,
+      "alpha_daily": 0.0008848031276744914,
+      "alpha_ann": 0.22297038817397183,
+      "alpha_t": 9.282937288090636,
+      "r2": 0.0021499011557823966,
+      "beta": 0.0203039672562337,
+      "beta_t": 1.5850212569155944
+    },
+    "factor_regression": {
+      "n": 1215,
+      "max_lag": 6,
+      "alpha_daily": 5.133074670416067e-05,
+      "alpha_ann": 0.01293534816944849,
+      "alpha_t": 0.7840469409335381,
+      "r2": 0.6786490812733748,
+      "loadings": {
+        "market": {
+          "beta": 0.19913275926582005,
+          "t": 21.199007819650387,
+          "contribution_ann": 0.013627093455473116
+        },
+        "momentum": {
+          "beta": 0.33543750932902644,
+          "t": 11.884128238670923,
+          "contribution_ann": 0.0437430620415335
+        },
+        "low_volatility": {
+          "beta": 0.8869395429402379,
+          "t": 29.149850332860957,
+          "contribution_ann": 0.059318360080144523
+        },
+        "illiquidity": {
+          "beta": 0.955077612137247,
+          "t": 28.401360650666795,
+          "contribution_ann": 0.07371045546075063
+        },
+        "reversal": {
+          "beta": 0.07625023731194722,
+          "t": 3.2005365117710545,
+          "contribution_ann": 0.021025514180647013
+        }
+      }
+    }
+  }
+}

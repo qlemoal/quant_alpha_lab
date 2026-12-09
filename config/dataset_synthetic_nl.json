@@ -1,0 +1,10 @@
+{
+  "source": "synthetic",
+  "asset": "equities",
+  "region": "US",
+  "universe": "SYNTH_NL",
+  "freq": "daily",
+  "raw_root": "data/synthetic",
+  "synthetic": {"c_rev_x_vol": 0.0005, "c_illiq_tail": 0.0003, "simple_drift": true},
+  "description": "Synthetic market with the linear effects PLUS two non-linear ones (an interaction and a threshold), drift set for simple returns. For the ML walk-forward. QAL_DATASET_CONFIG=config/dataset_synthetic_nl.json"
+}

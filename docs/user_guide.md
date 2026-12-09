@@ -93,6 +93,24 @@ python scripts/pipeline/walk_forward.py --date 2026-12-03 --tag my_idea      # w
 
 `--min_train_years` (default 4): the past needed before the first test year. It counts as one more holdout look.
 
+### ML signals in the walk-forward
+
+```bash
+python scripts/pipeline/walk_forward.py --date 2026-12-03 --tag my_idea --model gbm     # one model: run ..._wf_gbm
+python scripts/research/compare_models.py --date 2026-12-03 --tag my_idea               # all models, one table
+```
+
+The models see every signal of the base run. To give them more features, add rows to `SIGNAL_SPECS` (stage 04) and make a new base run.
+
+### The non-linear synthetic market
+
+```bash
+export QAL_DATASET_CONFIG=config/dataset_synthetic_nl.json
+python scripts/demos/make_synthetic_market.py      # writes to data/synthetic/, never data/raw/
+```
+
+The effect sizes are in the `"synthetic"` block of the dataset file. `"raw_root"` sets where its raw files live.
+
 ### Checks and tools (any time)
 
 | Script | Why |

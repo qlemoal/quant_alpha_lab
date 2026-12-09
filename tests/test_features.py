@@ -120,12 +120,16 @@ def test_check_features_rejects_inf():
         check_features(bad, WINDOWS)
 
 def test_intraday_split_adds_up_and_matches_by_hand():
-    from src.features.returns import add_fwdret_horizon, add_intraday_split
+    from src.features.returns import add_intraday_split
     o = [10.0, 11.0, 12.0, 11.5, 13.0, 12.0]
     cl = [10.5, 11.2, 11.8, 12.2, 12.5, 12.4]
     lf = pl.DataFrame({'ticker': ['A'] * 6, 'date': list(range(6)), 'open_adj': o, 'close': cl}).lazy()
-    df = add_intraday_split(add_fwdret_horizon(lf, 2), 2).collect()
-    # t = 0: entry open[1], exit open[3]; intraday pieces on days 1 and 2
-    assert np.isclose(df['intra2'][0], np.log(11.2 / 11.0) + np.log(11.8 / 12.0))
-    assert np.isclose(df['intra2'][0] + df['night2'][0], np.log(11.5 / 11.0))
-    assert np.isclose(df['night2'][0], np.log(12.0 / 11.2) + np.log(11.5 / 11.8))
+    df = add_intraday_split(lf, 2).collect()
+    # t = 0: entry open[1] = 11, exit open[3] = 11.5; day moves on days 1 and 2: +0.2 and -0.2
+    assert np.isclose(df['ret2'][0], 11.5 / 11.0 - 1)
+    assert np.isclose(df['intra2'][0], (0.2 - 0.2) / 11.0)
+    assert np.isclose(df['night2'][0], ((12.0 - 11.2) + (11.5 - 11.8)) / 11.0)
+    # a book: the parts of Σ w * ret add up exactly
+    w = np.array([0.7, -0.3])
+    r, i, n = (np.array([df[k][0], df[k][1]]) for k in ('ret2', 'intra2', 'night2'))
+    assert np.isclose(w @ r, w @ i + w @ n)

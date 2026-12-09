@@ -1,0 +1,25 @@
+{
+  "run_timestamp": "2026-12-08T10:11:06.694606",
+  "source": "synthetic",
+  "raw_dir": "/Users/lemoal/switchdrive/Laptop Files/Documents/Personnal/Projects/quant_alpha_lab/data/synthetic/synthetic/equities/US/SYNTH_NL/daily/ohlcv",
+  "output_file": "ohlcv.parquet",
+  "output_hash": "sha256:f52f4f137cb242c6",
+  "git_commit": "6310af3ce7079e4bacfe10107a1a8b4753e178b8",
+  "n_raw_rows": 756000,
+  "removed": {
+    "unreadable": 0,
+    "not_positive": 0,
+    "duplicate": 0
+  },
+  "quality": {
+    "n_rows": 756000,
+    "n_tickers": 300,
+    "n_dates": 2520,
+    "first_date": "2016-01-04",
+    "last_date": "2025-08-29",
+    "high_below_low": 0,
+    "open_outside_range": 0,
+    "adj_factor_above_one": 0,
+    "short_history": 0
+  }
+}

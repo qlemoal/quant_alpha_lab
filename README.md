@@ -21,6 +21,8 @@ It goes from raw prices to a dollar- and beta-neutral book, and judges it after 
 
 ## 1. In 30 seconds
 
+The whole process on one visual page: [docs/project_map.html](docs/project_map.html) (open it in a browser).
+
 ```
  prices ──> features ──> signals ──> SELECT ──> COMBINE ──> risk model ──> weights ──> BACKTEST ──> CHECKLIST
  (01-02)     (03)         (04)       (05)        (06)         (07)          (08)        (09)         (end)
@@ -362,7 +364,8 @@ Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-L
 - [x] 12-1 momentum
 - [ ] Run 01 → 09 on CRSP data and write a results section
 - [x] Market, cluster and unintended-style neutrality (08), style attribution (09)
-- [x] IC profile tool (window × horizon), walk-forward (`walk_forward.py`)
+- [x] IC profile tool (window × horizon), overnight / intraday split, walk-forward (`walk_forward.py`)
+- [x] ML signals in the walk-forward (OLS, Elastic Net, GBM, small neural net) and a non-linear synthetic market
 - [ ] Size, value and sector factors (needs CRSP / Compustat)
 - [ ] Marginal value of a new signal against the existing book
 - [ ] Index as market proxy for beta

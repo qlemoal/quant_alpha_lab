@@ -1,0 +1,20 @@
+{
+  "run_id": "2026-12-08_nl_wf_ols",
+  "tag": "nl_wf_ols",
+  "backtest_config": {
+    "aum": 100000000.0,
+    "spread_model": "fixed",
+    "spread_kwargs": {
+      "spread_bps": 3.0
+    },
+    "impact_kappa": 0.5,
+    "commission_bps": 1.0,
+    "borrow_bps": 50.0,
+    "trade_rate": 0.25
+  },
+  "holdout_start": "2021-01-01",
+  "start_date": "2021-01-04",
+  "end_date": "2025-08-29",
+  "n_days": 1215,
+  "n_rebalances": 243
+}

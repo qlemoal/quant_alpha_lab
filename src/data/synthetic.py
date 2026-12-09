@@ -22,6 +22,14 @@ THE MODEL (daily log return of stock i on day t)
                - c_rev  * Z(past 5-day return)       short-term reversal   (cross-sectional z-score, recomputed daily)
                + c_mom  * Z(return t-252 .. t-21)    momentum              (skips the last month)
 
+    NON-LINEAR effects (0 by default, so the reference market does not change; a linear model cannot see them):
+             - c_rev_x_vol  * Z(past 5-day return) * z_vol_i     reversal is stronger in volatile stocks (an interaction)
+             + c_illiq_tail * (1[z_liq_i < -0.84] - 0.2)          only the 20% least liquid stocks earn a premium (a threshold)
+
+    simple_drift = True subtracts 0.5 * variance_i from the drift, so the planted effects hold for the expected
+    SIMPLE return (what a portfolio earns). With False (the old default), a volatile stock gets a free +0.5 * sigma^2
+    in simple return, and this volatility drag hides most of the low-volatility effect from a real book.
+
     sigma_i = 1.2% * exp(0.35 * z_vol_i)       so the volatility FEATURE (vol20, vol60 ...) measures z_vol_i with noise
     dollar volume_i = 2e7 * exp(0.9 * z_liq_i) so the log_adv features measure z_liq_i
 
@@ -70,6 +78,10 @@ class SyntheticConfig:
     c_liq: float = 0.00008             # illiquidity
     c_rev: float = 0.0008              # short-term reversal
     c_mom: float = 0.00009             # momentum
+    # non-linear effects (0 = off) and the drift convention (see the header)
+    c_rev_x_vol: float = 0.0           # interaction: reversal x volatility
+    c_illiq_tail: float = 0.0          # threshold: premium of the 20% least liquid stocks
+    simple_drift: bool = False         # True: planted effects hold for the expected simple return
     # dividends: annual yield between 0 and this, paid every 63 days
     max_dividend_yield: float = 0.02
     # delistings (0 = none, the default: the market has no dead stocks and the reference run does not change)
@@ -117,6 +129,10 @@ def simulate_market(cfg: SyntheticConfig = SyntheticConfig()) -> dict:
 
     base = beta[None, :] * market[:, None] + gamma[None, :] * ind_f[:, industry] + sigma[None, :] * eps
     static_drift = -cfg.c_vol * z_vol - cfg.c_liq * z_liq                    # (N,)
+    if cfg.c_illiq_tail:
+        static_drift = static_drift + cfg.c_illiq_tail * ((z_liq < -0.8416) - 0.2)
+    if cfg.simple_drift:                                                     # E[exp(r)] = exp(mu + var/2): remove var/2
+        static_drift = static_drift - 0.5 * (beta**2 * cfg.market_vol**2 + gamma**2 * cfg.industry_vol**2 + sigma**2)
 
     # ---- day loop: reversal and momentum depend on the stock's own past returns
     ret = np.zeros((T, N))
@@ -125,7 +141,8 @@ def simulate_market(cfg: SyntheticConfig = SyntheticConfig()) -> dict:
         drift = static_drift.copy()
         if t >= 6:
             past5 = csum[t] - csum[t - 5]
-            drift += -cfg.c_rev * _zscore_rows(past5[None, :])[0]
+            z5 = _zscore_rows(past5[None, :])[0]
+            drift += -cfg.c_rev * z5 - cfg.c_rev_x_vol * z5 * z_vol
         if t >= 253:
             mom = csum[t - 21] - csum[t - 252]
             drift += cfg.c_mom * _zscore_rows(mom[None, :])[0]
@@ -227,7 +244,9 @@ def write_market(mkt: dict, cfg: SyntheticConfig, out_dir: Path, drop_dead: bool
     (out_dir / 'config.json').write_text(json.dumps(info, indent=2))
     truth = {
         'planted_effects': {'low_volatility': -cfg.c_vol, 'illiquidity': -cfg.c_liq,
-                            'reversal': -cfg.c_rev, 'momentum': cfg.c_mom},
+                            'reversal': -cfg.c_rev, 'momentum': cfg.c_mom,
+                            'reversal_x_volatility': -cfg.c_rev_x_vol, 'illiquid_tail': cfg.c_illiq_tail,
+                            'simple_drift': cfg.simple_drift},
         'industry': {str(t): int(k) for t, k in zip(mkt['tickers'], mkt['industry'])},
         'dead': {str(t): {'last_day': str(mkt['dates'][int(l)].date()), 'delisting_return': float(r)}
                  for t, l, r, d in zip(mkt['tickers'], mkt['last_idx'], mkt['dlret'], mkt['dead']) if d},

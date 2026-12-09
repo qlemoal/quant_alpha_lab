@@ -84,7 +84,7 @@ So each stage must remove one way to fool yourself, and stay simple enough to ex
   <line x1="245" y1="172" x2="742" y2="172" stroke="#1d2430" stroke-width="2" marker-end="url(#ar)"/>
   <line x1="245" y1="165" x2="245" y2="179" stroke="#1d2430" stroke-width="2"/>
   <text x="495" y="195" text-anchor="middle" font-size="13" font-weight="700">label fwdret{h} = log open(t+1+h) − log open(t+1)</text>
-  <text x="495" y="214" text-anchor="middle" font-size="12" fill="#5b6575">= h intraday pieces (open → close) + h overnight pieces (close → next open): see overnight_split.py</text>
+  <text x="495" y="214" text-anchor="middle" font-size="12" fill="#5b6575">log for ranks (IC); SIMPLE returns for any money: Σ w·R adds up across stocks, Σ w·log R does not</text>
 </svg>
 <p class="note">Why a gap of one open between the signal and the trade: you cannot trade at the close price you use to compute the signal.
 Horizons h = 1, 5, 10, 20 days. Selection uses h = 20.</p>
@@ -349,7 +349,8 @@ holdout looks  = earlier runs that reached the holdout
  └──────────────── window</pre>
 <p class="note">Window × horizon, ± 2 SE, search period only. Looking is free; choosing a window is a trial (quote its p_rw).</p></div>
 <div class="card"><b>Overnight split</b> <code>scripts/research/overnight_split.py</code>
-<pre>fwdret = intraday part + overnight part
+<pre>buy-and-hold SIMPLE return = intraday part + overnight part
+(each price move / entry price: adds up over days AND stocks)
 long-short return of each signal on each part</pre>
 <p class="note">Why: a book that is flat at night keeps only the intraday part.</p></div>
 <div class="card"><b>Walk-forward</b> <code>scripts/pipeline/walk_forward.py</code>
@@ -357,6 +358,12 @@ long-short return of each signal on each part</pre>
 glue the years → 07, 08, 09</pre>
 <p class="note">Why: the main run makes one choice at one date. Live, you choose again every year.</p></div>
 </div>
+<div class="card" style="margin-top:12px"><b>ML signals</b> <code>walk_forward.py --model ols | enet | gbm | mlp</code>, <code>compare_models.py</code>
+<pre>ALL signals ──> model ──> predicted rank of the 20-day return ──> z-score ──> 07, 08, 09 (no style removed)
+ladder: ols ── enet ── gbm (trees) ── mlp (neural net)          small grids, fixed in advance
+each year: 5 purged validation blocks inside the past ──> one-SE choice ──> refit ──> score the next year
+compare: out-of-sample IC of all models in ONE Romano-Wolf family, net Sharpe, alpha after styles</pre>
+<p class="note">Why: hand-made families and a linear model cannot see interactions or thresholds. Every model is a trial.</p></div>
 
 <h2>5 · Adding a new signal to an existing book (the research loop)</h2>
 <div class="card">

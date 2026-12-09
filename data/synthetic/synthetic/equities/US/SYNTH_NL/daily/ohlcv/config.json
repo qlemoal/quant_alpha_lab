@@ -1,0 +1,29 @@
+{
+  "generator": "src/data/synthetic.py",
+  "config": {
+    "n_tickers": 300,
+    "n_days": 2520,
+    "start": "2016-01-04",
+    "n_industries": 8,
+    "seed": 12345,
+    "market_mu": 0.0003,
+    "market_vol": 0.0095,
+    "industry_vol": 0.006,
+    "base_idio_vol": 0.012,
+    "c_vol": 0.00012,
+    "c_liq": 8e-05,
+    "c_rev": 0.0008,
+    "c_mom": 9e-05,
+    "c_rev_x_vol": 0.0005,
+    "c_illiq_tail": 0.0003,
+    "simple_drift": true,
+    "max_dividend_yield": 0.02,
+    "delist_rate": 0.0,
+    "delist_sensitivity": 1.0
+  },
+  "digest": "95ea1416f9bc640fbe351ba263106e0c31e531603b8ddadf7b46ca033d493156",
+  "n_tickers": 300,
+  "n_days": 2520,
+  "n_dead_in_market": 0,
+  "drop_dead": false
+}

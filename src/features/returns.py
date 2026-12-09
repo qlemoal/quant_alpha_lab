@@ -75,18 +75,25 @@ def add_fwdret_horizon(lf: pl.LazyFrame, horizon: int = 1, terminal: bool = Fals
 
 def add_intraday_split(lf: pl.LazyFrame, horizon: int) -> pl.LazyFrame:
     '''
-    DIAGNOSTIC LABELS. Split fwdret{h} into the part earned in the day and the part earned at night:
+    DIAGNOSTIC LABELS, in SIMPLE returns. Split the buy-and-hold return of h days into the part earned in the
+    day and the part earned at night:
 
         day t+1                 day t+2                       day t+h
         open ─intra─ close ─night─ open ─intra─ close ─ ... ─ close ─night─ open t+1+h
+        P0 = open_adj[t+1] (entry price)
 
-        intra{h}[t] = Σ_{d=t+1..t+h} log(close[d]) - log(open_adj[d])          h intraday pieces
-        night{h}[t] = fwdret{h}[t] - intra{h}[t]                                h overnight pieces
+        ret{h}[t]   = open_adj[t+1+h] / P0 - 1                                    the buy-and-hold return
+        intra{h}[t] = Σ_{d=t+1..t+h} (close[d] - open_adj[d]) / P0                 h price moves in the day
+        night{h}[t] = ret{h}[t] - intra{h}[t]                                      h price moves at night
 
-    Log returns add up, so intra{h} + night{h} = fwdret{h} exactly. `close` and `open_adj` are on the same
-    adjusted scale, so an ex-dividend drop is not counted as an overnight loss. Needs fwdret{h} in the frame.
+    Why price moves divided by P0, not daily returns: they add up EXACTLY over time (the sum telescopes to
+    the total move), and they are linear in the weights, so for a book Σ w_i * ret_i the parts also add up
+    exactly. Log returns add up over time but NOT across stocks; daily simple returns do the opposite.
+    `close` and `open_adj` are on the same adjusted scale, so an ex-dividend drop is not a night loss.
     '''
-    day = c('close').log() - c('open_adj').log()
-    intra = day.rolling_sum(horizon).shift(-horizon).over('ticker')
-    return (lf.sort(['ticker', 'date']).with_columns(intra.alias(f'intra{horizon}'))
-            .with_columns((c(f'fwdret{horizon}') - c(f'intra{horizon}')).alias(f'night{horizon}')))
+    p0 = c('open_adj').shift(-1)
+    move = (c('close') - c('open_adj')).rolling_sum(horizon).shift(-horizon)
+    return (lf.sort(['ticker', 'date'])
+            .with_columns((c('open_adj').shift(-(horizon + 1)) / p0 - 1).over('ticker').alias(f'ret{horizon}'),
+                          (move / p0).over('ticker').alias(f'intra{horizon}'))
+            .with_columns((c(f'ret{horizon}') - c(f'intra{horizon}')).alias(f'night{horizon}')))

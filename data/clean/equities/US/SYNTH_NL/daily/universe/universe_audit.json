@@ -1,0 +1,29 @@
+{
+  "n_tickers": 300,
+  "n_dead": 0,
+  "share_dead": 0.0,
+  "years_span": 9.650924024640657,
+  "delist_rate_per_year": {
+    "2016": 0.0,
+    "2017": 0.0,
+    "2018": 0.0,
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 0.0,
+    "2022": 0.0,
+    "2023": 0.0,
+    "2024": 0.0
+  },
+  "delist_rate_median": 0.0,
+  "last_return_median": null,
+  "share_crash": NaN,
+  "members_min": 300,
+  "members_median": 300.0,
+  "members_max": 300,
+  "verdict": "FAIL",
+  "notes": [
+    "No ticker stops trading before the end of the data. This is the signature of a survivors-only file."
+  ],
+  "mode": "all",
+  "rule": null
+}

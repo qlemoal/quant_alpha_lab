@@ -30,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from config.paths import get_paths
+from config.paths import SYNTHETIC, get_paths
 from src.data.synthetic import SyntheticConfig, simulate_market, write_market
 
 
@@ -41,7 +41,9 @@ def main(n_tickers: int, n_days: int, seed: int):
             'This script writes a fake market. The active dataset is '
             f'"{paths.source}", not "synthetic". Run first:\n'
             '    export QAL_DATASET_CONFIG=config/dataset_synthetic.json')
-    cfg = SyntheticConfig(n_tickers=n_tickers, n_days=n_days, seed=seed)
+    cfg = SyntheticConfig(n_tickers=n_tickers, n_days=n_days, seed=seed, **SYNTHETIC)      # effects: from the dataset file
+    if SYNTHETIC:
+        print(f'  effects from the dataset config: {SYNTHETIC}')
     print(f'Simulating {n_tickers} stocks x {n_days} days (seed {seed})...')
     mkt = simulate_market(cfg)
     info = write_market(mkt, cfg, paths.raw_ohlcv_dir)

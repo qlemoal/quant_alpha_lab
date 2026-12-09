@@ -22,10 +22,17 @@ WHAT IT DOES NOT FIX
     The candidate list, the priors and the knobs were chosen by a person who knows the whole history.
     The last test years are also the holdout of the normal run: this run counts as one more holdout look.
 
+ML MODELS (--model ols, enet, gbm or mlp; see src/models/ml_signal.py)
+    No 05 gates and no families: ALL signals of the base run go into the model, which must regularize itself.
+    Every family then counts as intended, so 08 removes no style (beta and clusters are still removed);
+    the factor regression of 09 shows which styles the model bet on.
+
 USAGE (after stages 04 and 05 of the base run)
-    python scripts/pipeline/walk_forward.py --date D --tag T
+    python scripts/pipeline/walk_forward.py --date D --tag T                     (family Elastic Net, as 05 + 06)
+    python scripts/pipeline/walk_forward.py --date D --tag T --model gbm         (one ML model)
+    python scripts/research/compare_models.py --date D --tag T                   (all of them side by side)
 OUTPUT
-    a new run folder {date}_{tag}_wf with en_scores, en_model, risk_model, weights, backtest, walk_forward.json
+    a new run folder {date}_{tag}_wf (or {date}_{tag}_wf_{model}) with en_scores, en_model, risk_model, weights, backtest.
     In the 09 table, the HOLDOUT column is the whole glued test period.
 '''
 
@@ -52,6 +59,7 @@ from src.evaluation.trials import earlier_trials
 from src.models.elastic_net_combiner import (build_cpcv_idx, build_design_matrix, combined_score_column,
                                              fit_elastic_net_combiner)
 from src.models.family_combiner import add_family_scores, family_column, group_by_family
+from src.models import ml_signal
 from src.signals.priors import priors_table
 from src.utils import console as out
 from src.utils.console import num
@@ -108,8 +116,8 @@ def close_flat_dates(weights_file: Path, score_dates: list, rebalance_dates: lis
     return len(flat)
 
 
-def main(date: str, tag: str, min_train_years: float) -> None:
-    base, wf_tag = run_id_from_args(date, tag), f'{tag}_wf'
+def main(date: str, tag: str, min_train_years: float, model: str = 'family_en') -> None:
+    base, wf_tag = run_id_from_args(date, tag), f'{tag}_wf' + ('' if model == 'family_en' else f'_{model}')
     cfg, wf = get_paths(run_id=base), get_paths(run_id=run_id_from_args(date, wf_tag))
     sel0 = json.loads((cfg.stage_dir('signal_eval') / 'selected_signals.json').read_text())
     label, horizon = sel0['fwd_ret_col'], sel0['horizon']
@@ -127,6 +135,8 @@ def main(date: str, tag: str, min_train_years: float) -> None:
     if not years:
         raise SystemExit('history too short: lower --min_train_years')
     out.info('run', wf.run_id)
+    out.info('model', 'family Elastic Net on the signals admitted by the 05 gates' if model == 'family_en'
+             else f'{model} on all {len(signals)} signals (no gates, no families)')
     out.info('test years', f'{years[0]} to {years[-1]} ({len(years)} refits), at least {min_train_years:g} years of past each')
 
     out.step(1, 2, 'For every test year: select and fit on the past, score the year',
@@ -136,15 +146,22 @@ def main(date: str, tag: str, min_train_years: float) -> None:
         i0 = next(i for i, d in enumerate(dates) if d.year == y)
         train = df.filter(pl.col('date') <= dates[i0 - gap])
         test = df.filter(pl.col('date').dt.year() == y)
-        kept = select(train, signals, meta, label, horizon, sel_cfg)
-        scored = (fit_and_score(train, test, {k: meta[k] for k in kept}, label, horizon, en) if kept
-                  else test.select('date', 'ticker', pl.lit(0.0).alias('combined_score')))
+        info = {}
+        if model == 'family_en':
+            kept = select(train, signals, meta, label, horizon, sel_cfg)
+            scored = (fit_and_score(train, test, {k: meta[k] for k in kept}, label, horizon, en) if kept
+                      else test.select('date', 'ticker', pl.lit(0.0).alias('combined_score')))
+        else:
+            kept = signals
+            scored, info = ml_signal.fit_and_score(model, train, test, signals, label, horizon)
         parts.append(scored)
         ic = compute_ic(scored.join(test.select('date', 'ticker', label), on=['date', 'ticker']).lazy(),
                         'combined_score', label).collect()['ic'].drop_nulls().drop_nans()
-        log.append({'year': y, 'train_end': str(dates[i0 - gap]), 'kept': kept, 'ic': float(ic.mean()) if len(ic) else None})
-        out.info(str(y), f'train to {dates[i0 - gap]}, IC {num(log[-1]["ic"], "+.3f")}, kept {len(kept)}: '
-                         f'{", ".join(kept) or "none (cash)"}')
+        log.append({'year': y, 'train_end': str(dates[i0 - gap]), 'kept': kept, 'ic': float(ic.mean()) if len(ic) else None,
+                    **info})
+        what = (f'kept {len(kept)}: {", ".join(kept) or "none (cash)"}' if model == 'family_en'
+                else f'setting {info["params"] or "none"}')
+        out.info(str(y), f'train to {dates[i0 - gap]}, IC {num(log[-1]["ic"], "+.3f")}, {what}')
 
     scores = pl.concat(parts).with_columns(pl.lit('walk_forward').alias('period'))
     admitted = sorted({s for r in log for s in r['kept']})
@@ -155,7 +172,7 @@ def main(date: str, tag: str, min_train_years: float) -> None:
         wf.stage_dir(st).mkdir(parents=True, exist_ok=True)
     scores.write_parquet(wf.stage_dir('en_scores') / 'en_scores.parquet')
     (wf.stage_dir('en_model') / 'model.json').write_text(json.dumps({
-        'run_id': wf.run_id, 'walk_forward': log, 'admitted_signals': admitted, 'horizon': horizon,
+        'run_id': wf.run_id, 'model': model, 'walk_forward': log, 'admitted_signals': admitted, 'horizon': horizon,
         'holdout_start': str(scores['date'].min())}, indent=2))
 
     out.step(2, 2, 'Risk model, weights and backtest on the glued scores (stages 07, 08, 09)')
@@ -174,5 +191,7 @@ if __name__ == '__main__':
     ap.add_argument('--date', required=True, help='date of the base run')
     ap.add_argument('--tag', required=True, help='tag of the base run (its signals are used)')
     ap.add_argument('--min_train_years', type=float, default=4.0, help='years of past needed before the first test year')
+    ap.add_argument('--model', default='family_en', choices=['family_en'] + list(ml_signal.MODELS),
+                    help='family_en = stages 05 + 06 every year; or an ML model on all signals')
     a = ap.parse_args()
-    main(a.date, a.tag, a.min_train_years)
+    main(a.date, a.tag, a.min_train_years, a.model)

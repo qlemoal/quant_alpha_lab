@@ -9,6 +9,8 @@
     "beta_source": "features",
     "beta_feature": "beta252",
     "beta_shrink": 0.3333333333333333,
+    "remove_styles": "unintended",
+    "cluster_neutral": true,
     "max_cluster_multiple": 2.0,
     "signal_method": "proportional",
     "cap_method": "cap",

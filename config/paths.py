@@ -60,6 +60,11 @@ DEFAULTS = {k: _cfg.get(k, v) for k, v in _DEFAULTS.items()}
 #                    "membership"  the vendor list data/raw/.../membership.csv
 #   "universe_rule": {"top_n": 1000, ...}   overrides of DEFAULT_RULE
 UNIVERSE_MODE = _cfg.get('universe_mode', 'all')
+# "raw_root": where the raw files live (default data/raw). Synthetic markets can live in data/synthetic,
+# so a regenerated fake market never touches the folder of real vendor data.
+RAW_ROOT = _cfg.get('raw_root', 'data/raw')
+# "synthetic": {...} overrides of SyntheticConfig (src/data/synthetic.py) used by make_synthetic_market.py
+SYNTHETIC = _cfg.get('synthetic', {})
 UNIVERSE_RULE = _cfg.get('universe_rule', {})
 
 
@@ -75,7 +80,7 @@ class DataPaths:
 
     @property
     def raw_base(self) -> Path:
-        return ROOT / 'data' / 'raw' / self.source / self.asset / self.region / self.universe / self.freq
+        return ROOT / RAW_ROOT / self.source / self.asset / self.region / self.universe / self.freq
 
     @property
     def clean_base(self) -> Path:

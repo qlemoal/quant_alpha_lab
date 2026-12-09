@@ -322,13 +322,13 @@ Read the diagrams first. The text is only there to explain them.
  python scripts/research/overnight_split.py --date D --tag T --horizons 1 20
 
  open t+1 ─intra─ close ─night─ open ─intra─ close ─ ... ─ close ─night─ open t+1+h
- fwdret{h} = intra{h} (h day pieces) + night{h} (h night pieces)        log returns: exact sum
+ ret{h} = intra{h} (h day moves) + night{h} (h night moves)     each move / entry price: exact sum, also for a book
 ```
 
 | | |
 |---|---|
 | **Problem** | A book that is flat every night only earns the intraday part. Some effects (momentum, in the literature) earn mostly at night. |
-| **Solution** | Split the label in two, and measure the long-short return of each signal on each part. The return adds up; the IC does not. |
+| **Solution** | Split the buy-and-hold SIMPLE return in two, and measure the long-short return of each signal on each part. Simple returns add up across stocks (log returns do not); price moves divided by the entry price also add up over time. |
 | **How** | `add_intraday_split` in `src/features/returns.py`, `scripts/research/overnight_split.py`. Search period only. Output: `signal_eval/profiles/overnight_split.csv`. |
 
 - **Synthetic check:** the synthetic open is built from 35% of the day's move, so every effect shows about 35% at night.
@@ -538,6 +538,27 @@ There, almost all of the return is style return. That is correct: the styles ARE
 ```
 
 `python scripts/pipeline/walk_forward.py --date D --tag T` writes the run `{D}_{T}_wf`. Synthetic market: net Sharpe +1.5 over 2021-2025, against +3.2 on the single holdout. Less past data admits fewer signals, so this is the more realistic number.
+
+### 09f · ML signals: all signals in, one prediction out (Gu, Kelly, Xiu)
+
+```
+ all signals of the base run ──> MODEL ──> prediction ──> z-score per day ──> 07, 08, 09 (no style removed)
+ target: rank of fwdret20 that day, in [-0.5, +0.5]
+
+ ladder (simplest first)   ols ── enet ── gbm (trees) ── mlp (neural net)
+ every test year:          train window ──> 5 purged validation blocks ──> one-SE choice of the setting
+                                        ──> refit on the window ──> score the test year
+```
+
+| | |
+|---|---|
+| **Problem** | Hand-made families and a linear model cannot see interactions (reversal stronger in volatile stocks) or thresholds. |
+| **Solution** | Give ALL signals to a model of each kind, inside the same walk-forward, and judge them with the same backtest. |
+| **Why these choices** | Rank target: robust and the same goal as the IC. Small fixed grids, one-SE rule: few chances to overfit. One date in five: neighbour 20-day labels are near copies. No style removal: the model chooses its bets; the 09 factor regression shows them. |
+| **How** | `src/models/ml_signal.py`, `walk_forward.py --model ols|enet|gbm|mlp`, `scripts/research/compare_models.py` |
+
+- **Every model is a trial.** `compare_models.py` puts the out-of-sample ICs of all models in ONE Romano-Wolf family.
+- **Test market:** `config/dataset_synthetic_nl.json` plants an interaction and a threshold (`c_rev_x_vol`, `c_illiq_tail`) that a linear model cannot see, so a flexible model has something to find.
 
 ---
 

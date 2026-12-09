@@ -10,12 +10,14 @@ QUESTION ANSWERED
     python scripts/research/overnight_split.py --date 2026-12-03 --tag factors
     python scripts/research/overnight_split.py --date 2026-12-03 --tag factors --horizons 1 5 20
 
-THE SPLIT (log returns add up, so the two parts sum to the label exactly)
+THE SPLIT (simple returns of a buy-and-hold position, see add_intraday_split)
 
-    fwdret{h} = intra{h} (h pieces open -> close) + night{h} (h pieces close -> next open)
+    ret{h} = intra{h} (h price moves open -> close) + night{h} (h price moves close -> next open)
+    each move is divided by the entry price, so the parts add up exactly, for one stock AND for a book.
 
 WHAT IS PRINTED, per signal and per horizon
-    long-short return    weights w = sign * s / Σ|s| (1 long, 1 short, sign = economic prior), return = Σ w * label.
+    long-short return    weights w = sign * s / Σ|s| (1 long, 1 short, sign = economic prior), return = Σ w * ret.
+                         Weights are held for the h days (no rebalancing inside).
                          Unlike the IC, this ADDS UP: total = intraday + overnight. Annualised: mean * 252 / h.
     % at night           overnight part / total. Only read it when the total is clearly above 0.
 
@@ -60,6 +62,7 @@ def main(a) -> None:
 
     panel = pl.read_parquet(cfg.stage_dir('signals') / 'signals.parquet')
     signals = [s for s in panel.columns if not s.startswith('fwdret') and s not in ('date', 'ticker')]
+    panel = panel.select(['date', 'ticker'] + signals)
     prices = pl.scan_parquet(cfg.ohlcv_file).select(['date', 'ticker', 'close', 'open_adj'])
     lf = panel.lazy().join(prices, on=['date', 'ticker'], how='left')
     for h in a.horizons:
@@ -69,12 +72,12 @@ def main(a) -> None:
     rows = []
     for h in a.horizons:
         print()
-        print(out.INDENT + f'horizon {h} days  (long-short return, % a year, prior sign applied)')
+        print(out.INDENT + f'horizon {h} days  (long-short simple return, mean per day held x 252, %, prior sign applied)')
         print(out.INDENT + f'{"signal":>26s}{"total":>9s}{"intraday":>10s}{"overnight":>11s}{"% at night":>12s}')
         for s in signals:
             p = prior_for(s)
-            r = long_short(df, s, p.sign if p else 1, [f'fwdret{h}', f'intra{h}', f'night{h}'])
-            tot, day, night = (r[k] * 252 / h * 100 for k in (f'fwdret{h}', f'intra{h}', f'night{h}'))
+            r = long_short(df, s, p.sign if p else 1, [f'ret{h}', f'intra{h}', f'night{h}'])
+            tot, day, night = (r[k] * 252 / h * 100 for k in (f'ret{h}', f'intra{h}', f'night{h}'))
             share = night / tot * 100 if abs(tot) > 1e-9 else float('nan')
             rows.append({'signal': s, 'horizon': h, 'total': tot, 'intraday': day, 'overnight': night, 'pct_night': share})
             print(out.INDENT + f'{s:>26s}{num(tot, "+.2f"):>9s}{num(day, "+.2f"):>10s}{num(night, "+.2f"):>11s}'
