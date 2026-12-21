@@ -96,4 +96,4 @@ def add_intraday_split(lf: pl.LazyFrame, horizon: int) -> pl.LazyFrame:
     return (lf.sort(['ticker', 'date'])
             .with_columns((c('open_adj').shift(-(horizon + 1)) / p0 - 1).over('ticker').alias(f'ret{horizon}'),
                           (move / p0).over('ticker').alias(f'intra{horizon}'))
-            .with_columns((c(f'ret{horizon}') - c(f'intra{horizon}')).alias(f'night{horizon}')))
+            .with_columns((c(f'ret{horizon}') - c(f'intra{horizon}')).alias(f'night{horizon}'))) 
