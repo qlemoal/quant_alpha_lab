@@ -104,7 +104,7 @@ def missing_inputs(phase_id: str, cfg) -> list:
 # =============================================================================
 
 def run_phase(phase_id: str, script: str, title: str, date: str, tag: str, cheat: bool = False,
-              placebo: bool = False) -> bool:
+              placebo: bool = False, spec_files=(), with_base: bool = False) -> bool:
     '''Check the inputs, run the script as a subprocess, return True if it succeeded.'''
     cfg = get_paths(run_id=run_id_from_args(date, tag))
     print(f'\n\n>>> stage {phase_id}: {title}\n')
@@ -121,6 +121,8 @@ def run_phase(phase_id: str, script: str, title: str, date: str, tag: str, cheat
         cmd.append('--cheat')                       # only stage 04 builds the benchmark signals
     if placebo and phase_id == '04':
         cmd.append('--placebo')
+    if phase_id == '04':
+        cmd += [a for f in spec_files for a in ('--spec', f)] + (['--with_base'] if with_base else [])
     env = {**os.environ, 'PYTHONPATH': str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', '')}
     start = time.time()
     sys.stdout.flush()                              # our lines first, then the stage's own output
@@ -201,6 +203,9 @@ def main():
                         help='Add the cheating benchmark signals in 04 (the tag must contain "cheat")')
     parser.add_argument('--placebo', action='store_true',
                         help='Add placebo signals (pure noise) in 04 (the tag must contain "placebo")')
+    parser.add_argument('--spec', action='append', default=[], metavar='FILE',
+                        help='Strategy file for stage 04 (strategies/<name>.py). Repeat for several.')
+    parser.add_argument('--with_base', action='store_true', help='With --spec: also build the SIGNAL_SPECS of 04')
     parser.add_argument('--brief', action='store_true',
                         help='Compact output: numbers and verdicts only, no "why" and no notes')
     parser.add_argument('--check', action='store_true', help='Check the inputs of the phases and run nothing')
@@ -242,7 +247,7 @@ def main():
     start = time.time()
     for pid in phases:
         _, script, title = next(p for p in PHASES if p[0] == pid)
-        if not run_phase(pid, script, title, args.date, args.tag, args.cheat, args.placebo):
+        if not run_phase(pid, script, title, args.date, args.tag, args.cheat, args.placebo, args.spec, args.with_base):
             out.fail(f'PIPELINE STOPPED at stage {pid}.')
             sys.exit(1)
 

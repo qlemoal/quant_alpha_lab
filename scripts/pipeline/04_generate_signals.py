@@ -53,7 +53,11 @@ BENCHMARK SIGNALS (two options, both for testing the pipeline, never for a strat
     See src/signals/cheat.py. Never quote a result of such a run as a strategy result.
 
 HOW TO ADD A SIGNAL
-    Add one line to SIGNAL_SPECS: (feature column, transform, parameters). Then run 04, 05, ...
+    A transform of an existing feature: add one line to SIGNAL_SPECS: (feature column, transform, parameters).
+    A new idea: write a strategy file (copy strategies/max_return.py, see src/signals/strategy.py), then
+        --spec strategies/my_idea.py                 the idea ALONE
+        --spec strategies/my_idea.py --with_base     the idea + SIGNAL_SPECS (the base book)
+    04 refuses a strategy whose value of date t changes when the dates after t are removed (look-ahead).
     Every signal you ever try counts as one test for the false discovery rate in 05.
     Keep the list of what you tried, also the ones you removed.
 
@@ -83,6 +87,7 @@ from src.signals.signal_pipeline import (
     validate_specs, clean_features, build_signals, add_labels, restrict_dates, add_dead_flag, apply_universe,
     check_labels, calendar_gaps, signal_descriptives, signal_warnings,
 )
+from src.signals.strategy import load_strategy, add_strategy, check_no_lookahead
 from src.signals.cheat import add_cheat_signals, add_placebo_signals, validate_cheat_specs, check_benchmark_tag
 from src.utils.helpers import get_git_commit, get_git_diff, file_hash, params_hash
 from src.utils import console as out
@@ -161,8 +166,13 @@ PLACEBO_NOISE_DAYS = [1, 5, 20, 60]   # the placebos use these persistences in t
 MAX_MISSING_SHARE = 0.01        # warn if more than 1% of the expected (ticker, date) rows are missing
 
 
-def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False):
+def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False, spec_files=(), with_base: bool = False):
     start = time.time()
+    strategies = [load_strategy(f) for f in spec_files]          # checks the shape of each file, fails early
+    base = SIGNAL_SPECS if (with_base or not strategies) else []
+    build_specs = base + [(m.NAME, m.TRANSFORM, m.PARAMS) for m in strategies]
+    # the record keeps the code hash: an edited strategy file is a new trial in 05 (src/evaluation/trials.py)
+    record_specs = base + [(m.NAME, m.TRANSFORM, m.PARAMS, m.CODE_HASH) for m in strategies]
     check_benchmark_tag(tag, cheat, placebo)       # a run with benchmark signals must say so in its tag
     cheat_specs = validate_cheat_specs(CHEAT_SIGNALS, HORIZONS) if cheat else []
     run_id = run_id_from_args(run_date, tag)
@@ -179,6 +189,9 @@ def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False):
     out.info('label horizons (days)', HORIZONS)
     if cheat:
         out.warn('CHEAT run: the cheat signals use FUTURE returns. A test of the pipeline, never a strategy.')
+    for m in strategies:
+        out.info('strategy', f'{m.NAME} (family {m.FAMILY}, sign {m.SIGN:+d}, code {m.CODE_HASH})'
+                             f'{" + the base signals" if base else ", alone"}')
     if placebo:
         out.note(f'PLACEBO run: {PLACEBO_COUNT} signals of pure noise are added (true IC = 0). A sound pipeline admits none.')
 
@@ -188,12 +201,16 @@ def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False):
     out.step(1, 4, 'Read the features and check the signal list',
              'a signal is a transform of one feature; a spec whose feature is missing is skipped, not guessed')
     lf = restrict_dates(pl.scan_parquet(cfg.features_file), DATE_START, DATE_END)
+    for m in strategies:
+        cut = check_no_lookahead(lf, m)                          # raises if the value of a date uses later dates
+        out.ok(f'{m.NAME}: no look-ahead (values up to {cut} are the same without the later dates)')
+        lf = add_strategy(lf, m)
     available = set(lf.collect_schema().names())
     missing_cols = {'date', 'ticker', 'open_adj'} - available
     if missing_cols:
         raise ValueError(f'features.parquet lacks the columns {sorted(missing_cols)}')
 
-    specs, skipped = validate_specs(SIGNAL_SPECS, available)
+    specs, skipped = validate_specs(build_specs, available)
     for sk in skipped:
         out.warn(f'skipped {sk["spec"][0]}: {sk["reason"]}')
     if not specs:
@@ -292,7 +309,11 @@ def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False):
         'signal_tag': tag,
         'run_date': run_date,
         'run_timestamp': datetime.now().isoformat(),
-        'signal_specs': SIGNAL_SPECS,
+        'signal_specs': record_specs,
+        'strategies': [{'name': m.NAME, 'file': str(Path(m.__file__).resolve()), 'family': m.FAMILY, 'sign': m.SIGN,
+                        'intuition': m.INTUITION, 'reference': m.REFERENCE, 'code_hash': m.CODE_HASH,
+                        'code': Path(m.__file__).read_text()} for m in strategies],
+        'with_base': bool(base),
         'skipped_specs': skipped,
         'signal_cols': signal_cols,
         'cheat': cheat,
@@ -316,7 +337,7 @@ def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False):
         'git_diff': get_git_diff() or None,
         'features_file': str(cfg.features_file),
         'features_hash': file_hash(cfg.features_file),
-        'params_hash': params_hash([SIGNAL_SPECS, HORIZONS, DATE_START, DATE_END, cheat_specs, CHEAT_SEED if cheat else None,
+        'params_hash': params_hash([record_specs, HORIZONS, DATE_START, DATE_END, cheat_specs, CHEAT_SEED if cheat else None,
                                     CHEAT_NOISE_DAYS if cheat else None, PLACEBO_COUNT if placebo else None,
                                     PLACEBO_SEED if placebo else None, PLACEBO_NOISE_DAYS if placebo else None]),
         'script_path': str(Path(__file__).resolve()),
@@ -344,5 +365,8 @@ if __name__ == '__main__':
                         help='Add the cheating benchmark signals (CHEAT_SIGNALS). The tag must contain "cheat".')
     parser.add_argument('--placebo', action='store_true',
                         help='Add PLACEBO_COUNT signals of pure noise (true IC = 0). The tag must contain "placebo".')
+    parser.add_argument('--spec', action='append', default=[], metavar='FILE',
+                        help='A strategy file (strategies/<name>.py). Repeat for several. Without --with_base: the idea alone.')
+    parser.add_argument('--with_base', action='store_true', help='With --spec: also build every signal of SIGNAL_SPECS')
     args = parser.parse_args()
-    main(args.date, args.tag, args.cheat, args.placebo)
+    main(args.date, args.tag, args.cheat, args.placebo, args.spec, args.with_base)

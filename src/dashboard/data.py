@@ -145,3 +145,33 @@ def search_effort(runs_dir: Path) -> "tuple[int, int]":
     last = '9999-12-31_all'                      # a run_id dated after every run, so every run counts as earlier
     n_signals, _ = earlier_trials(runs_dir, last)
     return n_signals, holdout_looks(runs_dir, last) - 1
+
+
+def stage_config(run: Path, stage: str) -> dict:
+    '''runs/{run}/{stage}/config.json, or {}.'''
+    return _json(run / stage / 'config.json') or {}
+
+
+def weights_diag(run: Path) -> pd.DataFrame:
+    '''One row per rebalance date (08): gross, exposures, ex-ante vol, beta, turnover, ...'''
+    f = run / 'weights' / 'weights_diag.parquet'
+    return pd.read_parquet(f) if f.exists() else pd.DataFrame()
+
+
+def weights_on(run: Path, date) -> pd.DataFrame:
+    '''The book of one rebalance date: ticker, score, cluster_id, raw_weight, capped_weight, weight.'''
+    return pd.read_parquet(run / 'weights' / 'weights.parquet', filters=[('date', '==', pd.Timestamp(date))])
+
+
+def strategies(folder: Path = ROOT / 'strategies') -> pd.DataFrame:
+    '''One row per strategy file: its prior, or the reason the file is refused.'''
+    from src.signals.strategy import load_strategy
+    rows = []
+    for f in sorted(folder.glob('*.py')):
+        try:
+            m = load_strategy(f)
+            rows.append({'strategy': m.NAME, 'family': m.FAMILY, 'sign': m.SIGN, 'intuition': m.INTUITION,
+                         'reference': m.REFERENCE, 'code': m.CODE_HASH})
+        except Exception as e:                       # a broken file is shown, not hidden
+            rows.append({'strategy': f.stem, 'intuition': f'REFUSED: {e}'})
+    return pd.DataFrame(rows)

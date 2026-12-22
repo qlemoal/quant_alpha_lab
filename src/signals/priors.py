@@ -19,6 +19,7 @@ HOW A PRIOR IS FOUND FOR A COLUMN NAME
     Column names look like  mom20_zscore_tanh, vol60_zscore_clip, log_adv20_zscore_tanh, cheat_h20_ic030.
     The transform suffix is removed, then the FIRST rule whose pattern matches is used.
     A column that matches no rule has NO prior (prior_for returns None).
+    A strategy file strategies/<name>.py wins over the rules: its FAMILY, SIGN, INTUITION and REFERENCE are the prior.
 
     mom5_zscore_tanh        -> strip transform -> "mom5"      -> rule "mom" with window <= 21 -> reversal
     mom252_21_zscore_tanh   -> strip transform -> "mom252_21" -> rule "skip momentum"         -> momentum
@@ -41,9 +42,14 @@ References:
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 # The transforms 04 can add after the feature name (see src/signals/combine.py).
 TRANSFORMS = ('zscore_tanh', 'zscore_clip', 'zscore', 'rank', 'decile')
+
+# A strategy file strategies/<name>.py carries its own prior (src/signals/strategy.py).
+STRATEGY_DIR = Path(__file__).resolve().parents[2] / 'strategies'
 
 # A window of this many days or fewer is "short term". Reversal lives below about one month.
 SHORT_TERM_MAX_DAYS = 21
@@ -108,6 +114,9 @@ def prior_for(name: str) -> "Prior | None":
         cheat_h20_ic030    -> cheat, +1               placebo_007 -> placebo, +1
         size_rank          -> None
     '''
+    strat = _strategy_prior(strip_transform(name))
+    if strat:
+        return strat
     if name.startswith('cheat_'):
         return PRIORS['cheat']
     if name.startswith('placebo_'):
@@ -126,6 +135,17 @@ def prior_for(name: str) -> "Prior | None":
     if feature.startswith('log_adv'):
         return PRIORS['illiquidity']
     return None
+
+
+@lru_cache
+def _strategy_prior(feature: str) -> "Prior | None":
+    '''The prior written in strategies/<feature>.py, or None if there is no such file.'''
+    f = STRATEGY_DIR / f'{feature}.py'
+    if not f.is_file():
+        return None
+    from src.signals.strategy import load_strategy      # here, not at the top: strategy.py is a leaf, keep it so
+    m = load_strategy(f)
+    return Prior(m.FAMILY, m.SIGN, m.INTUITION, m.REFERENCE)
 
 
 def priors_table(names: list) -> dict:
