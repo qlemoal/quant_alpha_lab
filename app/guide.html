@@ -1,0 +1,356 @@
+<!-- The guide of the app, in the style of docs/project_map.html. Each "SECTION" is one choice on the page Guide.
+     Colours are CSS variables (--g-...) set by app/views/guide.py for the light and the dark theme.
+     The worked numbers are checked by tests/test_guide_numbers.py -->
+<!-- SECTION The path -->
+<div class="goal">The question behind every page: <b>if the app says yes, would you trade it with real money?</b><br>
+So each step removes one way to fool yourself. Read from top to bottom: the question in colour is what the step answers, the right column is the trap.</div>
+
+<h2>From an idea to a place in the book</h2>
+
+<div class="stage" style="--c:var(--g-data)">
+  <div class="num">0<small>before</small></div>
+  <div class="body"><h3>The data, by hand, in a terminal</h3>
+    <p class="q">Are the prices right, and which stocks could we really have bought that day?</p>
+    Download, clean, universe, features: stages 01 to 03. You do it once per dataset, outside the app. See <i>Data and files</i>.</div>
+  <div class="guard"><b>Trap</b>Only stocks that are still alive today. Losers are missing, so every idea looks good.
+    <div class="out"><b>Page</b> none</div></div>
+</div>
+<div class="arrow"><span>features</span></div>
+
+<div class="stage" style="--c:var(--g-sig)">
+  <div class="num">1<small>design</small></div>
+  <div class="body"><h3>Write the idea</h3>
+    <p class="q">Who loses money on the other side, and why do they accept it?</p>
+    First the <b>prior</b>: family, sign, intuition. Then a small function that gives one number per stock and day.
+<pre>FAMILY, SIGN, INTUITION = 'reversal', -1, 'Sellers in a hurry pay for liquidity ...'
+
+def signal(d):
+    return d['logret'].ts_sum(5)          # the return of the last 5 days</pre></div>
+  <div class="guard"><b>Trap</b>Find a pattern first, invent the story after. With enough patterns, one always works.
+    <div class="out"><b>Page</b> Design</div></div>
+</div>
+<div class="arrow"><span>strategies/my_idea.py</span></div>
+
+<div class="stage" style="--c:var(--g-sig)">
+  <div class="num">2<small>test</small></div>
+  <div class="body"><h3>Remove the bugs</h3>
+    <p class="q">Does the code do what I think, with the past only?</p>
+    Press <b>Test</b> as often as you like. It shows no performance, so it is not a trial. An error shows its line in the editor.
+<pre>all the data      ... 0.31  0.12 -0.08 | 0.44  0.27 ...
+data cut here     ... 0.31  0.12 -0.08 |                 same values before the cut: PASS
+                  ... 0.31  0.15 -0.02 |                 other values: the code saw the future: FAIL</pre></div>
+  <div class="guard"><b>Trap</b>A result that is too good is most often a bug: a value of tomorrow inside the signal of today.
+    <div class="out"><b>Page</b> Design, button Test</div></div>
+</div>
+<div class="arrow"><span>code without a bug</span></div>
+
+<div class="stage" style="--c:var(--g-sel)">
+  <div class="num">3<small>evaluate</small></div>
+  <div class="body"><h3>Judge it alone</h3>
+    <p class="q">Does it predict? Does it earn after costs? Or is it luck?</p>
+    <ol class="steps"><li><b>One trial is written</b> in the ledger, before any number is computed.</li>
+    <li><b>Prediction:</b> rank correlation with the next returns, block bootstrap, correction for all trials.</li>
+    <li><b>Money:</b> a real portfolio, neutral to the market, traded at the next open, with all costs.</li>
+    <li><b>Verdict:</b> 8 to 10 checks, each with its number.</li></ol></div>
+  <div class="guard"><b>Trap</b>The best of 30 useless ideas looks good. The app counts the ideas because you will not.
+    <div class="out"><b>Page</b> Strategy</div></div>
+</div>
+<div class="arrow"><span>a strategy that can stand alone, or nearly</span></div>
+
+<div class="stage" style="--c:var(--g-comb)">
+  <div class="num">4<small>add</small></div>
+  <div class="body"><h3>Judge it next to what you have</h3>
+    <p class="q">Is the book better with it than without it?</p>
+    The positions are added, opposite trades cancel, the risk is kept the same, and the sum is backtested again.
+<pre>it helps if    Sharpe of the candidate  &gt;  correlation × Sharpe of the book</pre></div>
+  <div class="guard"><b>Trap</b>To add the same bet again under another name. The Sharpe looks strong, the book does not change.
+    <div class="out"><b>Page</b> Portfolio</div></div>
+</div>
+<div class="arrow"><span>the final candidate</span></div>
+
+<div class="stage" style="--c:var(--g-bt)">
+  <div class="num">5<small>holdout</small></div>
+  <div class="body"><h3>The exam</h3>
+    <p class="q">Does it still work on 3 years that nobody looked at?</p>
+    Once, at the end, when the code is final. The look is written down, and it widens the range of every later look:
+<pre>1 look: Sharpe ± 1.96 errors       3 looks: ± 2.39       10 looks: ± 2.81</pre></div>
+  <div class="guard"><b>Trap</b>To look, change the code, and look again. Then the exam becomes homework.
+    <div class="out"><b>Page</b> Strategy or Portfolio, tab Holdout</div></div>
+</div>
+
+<h2>The clock and the calendar</h2>
+<div class="card">
+<svg viewBox="0 0 960 190" width="100%">
+  <g font-size="13" class="ink">
+    <rect x="20"  y="40" width="170" height="40" class="box"/><text x="105" y="30" text-anchor="middle" font-weight="700">day t</text>
+    <rect x="250" y="40" width="170" height="40" class="box"/><text x="335" y="30" text-anchor="middle" font-weight="700">day t+1</text>
+    <text x="500" y="66" font-size="20" class="mute">· · ·</text>
+    <rect x="600" y="40" width="170" height="40" class="box"/><text x="685" y="30" text-anchor="middle" font-weight="700">day t+21</text>
+  </g>
+  <g font-size="11" class="mute"><text x="28" y="65">open</text><text x="152" y="65">close</text><text x="258" y="65">open</text><text x="384" y="65">close</text><text x="608" y="65">open</text></g>
+  <circle cx="190" cy="80" r="6" style="fill:var(--g-sig)"/><text x="190" y="108" text-anchor="middle" font-size="13" style="fill:var(--g-sig)">the signal is known</text>
+  <circle cx="250" cy="80" r="6" style="fill:var(--g-bt)"/><text x="290" y="130" text-anchor="middle" font-size="13" style="fill:var(--g-bt)">we trade</text>
+  <line x1="250" y1="86" x2="270" y2="116" style="stroke:var(--g-bt)" />
+  <circle cx="600" cy="80" r="6" style="fill:var(--g-sel)"/>
+  <line x1="250" y1="150" x2="600" y2="150" style="stroke:var(--g-sel)" stroke-width="3"/><text x="425" y="172" text-anchor="middle" font-size="13" style="fill:var(--g-sel)">the return that we try to predict: open to open, 20 days</text>
+</svg>
+<p class="note">One night lies between "I know" and "I trade". A signal that uses the close of day t cannot trade at the close of day t.</p>
+<svg viewBox="0 0 960 90" width="100%">
+  <rect x="20" y="24" width="600" height="34" rx="4" style="fill:var(--g-data)"/><text x="320" y="46" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">SEARCH: every chart and every p-value of the app</text>
+  <rect x="620" y="24" width="50" height="34" class="box"/><text x="645" y="46" text-anchor="middle" font-size="11" class="mute">gap</text>
+  <rect x="670" y="24" width="270" height="34" rx="4" style="fill:var(--g-comb)"/><text x="805" y="46" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">HOLDOUT: 3 years, locked</text>
+  <text x="645" y="78" text-anchor="middle" font-size="11" class="mute">37 days, so that no 20-day return of the search reaches into the holdout</text>
+</svg></div>
+
+<!-- SECTION First strategy -->
+<div class="goal">Your first strategy in 10 minutes: <b>short-term reversal, stronger in volatile stocks.</b><br>
+Do it on the dataset SYNTH_NL. It is a fake market in which this effect was planted, so you know what the app should find.</div>
+
+<h2>1 · The idea in words</h2>
+<div class="card">Someone must sell today. The price falls more than the news justifies. You buy, wait some days, and the price comes back: you are paid for your patience.
+In a volatile stock you take more risk, so you should be paid more.
+<p class="note">Write this sentence before you look at any number. If you cannot name who pays you, stop here.</p></div>
+
+<h2>2 · From words to numbers, by hand</h2>
+<div class="card">One day, four stocks. What does <code>signal(d)</code> compute?
+<pre>                                          A       B       C       D
+d['logret'].ts_sum(5)                   +8%     −2%     +1%     −7%      the last 5 days of EACH stock (ts = time)
+− ... .cs_zscore()                    −1.28   +0.32   −0.16   +1.12      against the OTHER stocks (cs = cross-section)
+the lab applies tanh                  −0.86   +0.31   −0.16   +0.81      a crazy value cannot own the book
+                                       sell     buy    sell     buy</pre>
+D fell most, so we buy it. A rose most, so we sell it.</div>
+
+<h2>3 · In the app</h2>
+<div class="two">
+<div class="card"><h4>Design</h4><ol class="steps"><li>Press <b>New</b>, name <code>my_reversal</code>, start from <i>Two features together, with a GRID</i>, press <b>Create</b>.</li>
+<li>Press <b>Test</b>. You get 8 lines. The last one is orange: this signal is 95% the same as <code>mom5</code>. That is a warning, not a bug. A bug is red, and shows its line.</li><li>Look at the three small charts. Do the highest and lowest stocks make sense?</li><li>Press <b>Evaluate</b>.</li></ol></div>
+<div class="card"><h4>Break it, to see the test work</h4>Replace <code>.ts_sum(days)</code> by a mean over the whole history:
+<pre>r = d['logret'].wide()
+return r - r.mean()      # the mean uses the future</pre>Press <b>Test</b>. The line <i>No look at the future</i> turns red and names a stock and a date. This bug is in many published backtests.</div></div>
+
+<h2>4 · Read the report in this order</h2>
+<div class="card"><table>
+<tr><th>Question</th><th>Where</th><th>What you will see on SYNTH_NL</th></tr>
+<tr><td>Is the sign right and is it luck?</td><td>Verdict, first two lines</td><td>IC about +0.03 and p far below 0.05: the planted effect is found.</td></tr>
+<tr><td>Plateau or spike?</td><td>Does it predict?, chart of the GRID</td><td>All settings are positive: a plateau.</td></tr>
+<tr><td>Does it earn?</td><td>Verdict, third line</td><td>Sharpe near 0.3, and the range includes 0: <b>FAIL</b>.</td></tr>
+<tr><td>Why?</td><td>Costs and size</td><td>The gross return is good, and trading takes almost all of it. A 5-day effect trades a lot.</td></tr></table>
+<p>This is the most common ending of a fast idea: <b>it is real, and it does not pay alone.</b> Two honest ways out: slow it down (a longer window, a slower average), or add it to a book where its trades cancel against others. Both are new trials.</p></div>
+
+<h2>5 · When a check fails</h2>
+<div class="card"><table>
+<tr><th>Check</th><th>What it says</th><th>Do</th><th>Do not</th></tr>
+<tr><td>The sign is right</td><td>The effect goes the other way</td><td>Go back to the idea. Your story is wrong.</td><td>Change SIGN and keep the story</td></tr>
+<tr><td>It is not luck</td><td>A useless signal gives this too often</td><td>Stop, or find more data (more stocks, more years)</td><td>Try 20 windows until one passes</td></tr>
+<tr><td>It earns after costs</td><td>It may be real, but too fast or too small</td><td>Look at <i>Costs and size</i>, then try it in a book</td><td>Lower the cost assumption</td></tr>
+<tr><td>Deflated Sharpe</td><td>The money result alone does not beat the best of your lucky tries</td><td>Trust the IC test more: it has more data. Trade it small.</td><td>Forget your earlier tries</td></tr>
+<tr><td>More than known factors</td><td>You rebuilt a known factor, or costs eat the rest</td><td>Use <code>.cs_neutralise()</code> or keep it as a cheap factor</td><td>Sell it as new</td></tr>
+<tr><td>Stable over the years</td><td>It depends on some years</td><td>Ask what was special in these years</td><td>Cut the bad years out</td></tr></table></div>
+
+<!-- SECTION Is it luck? -->
+<div class="goal">You tried 30 ideas and one looks good. <b>Is it the idea, or is it the 30?</b><br>
+Four tools answer. They all ask how good a useless idea can look, and they differ in what they know.</div>
+
+<h2>The measure: one number per day</h2>
+<div class="card"><b>IC</b> = rank correlation, across the stocks of one day, between the score and the return of the next 20 days.
+<pre>stock            A   B   C   D   E
+rank of score    1   2   3   4   5
+rank of return   2   1   3   5   4        differences: 1, 1, 0, 1, 1  → squares add up to 4
+IC = 1 − 6 × 4 / (5 × (5² − 1)) = 0.80    in real life 0.02 to 0.05 is good: small, but on hundreds of stocks each week</pre></div>
+
+<div class="deep" style="--c:var(--g-sel)"><h4>Tool 1 · Block bootstrap: how noisy is the average IC?</h4>
+<svg viewBox="0 0 900 150" width="100%"><g font-size="12">
+<text x="0" y="24" class="ink">your days</text>
+<g><rect x="110" y="8" width="150" height="24" style="fill:var(--g-data)"/><rect x="262" y="8" width="150" height="24" style="fill:var(--g-sig)"/><rect x="414" y="8" width="150" height="24" style="fill:var(--g-comb)"/><rect x="566" y="8" width="150" height="24" style="fill:var(--g-risk)"/></g>
+<text x="0" y="74" class="ink">history 1</text>
+<g><rect x="110" y="58" width="150" height="24" style="fill:var(--g-comb)"/><rect x="262" y="58" width="150" height="24" style="fill:var(--g-data)"/><rect x="414" y="58" width="150" height="24" style="fill:var(--g-data)"/><rect x="566" y="58" width="150" height="24" style="fill:var(--g-sig)"/></g>
+<text x="0" y="112" class="ink">history 2</text>
+<g><rect x="110" y="96" width="150" height="24" style="fill:var(--g-risk)"/><rect x="262" y="96" width="150" height="24" style="fill:var(--g-comb)"/><rect x="414" y="96" width="150" height="24" style="fill:var(--g-sig)"/><rect x="566" y="96" width="150" height="24" style="fill:var(--g-risk)"/></g>
+<text x="740" y="74" class="mute">→ its t-stat</text><text x="740" y="112" class="mute">→ its t-stat</text><text x="110" y="142" class="mute">... 1000 histories. Before that, the average IC is set to zero: this is a world where your idea is useless.</text></g></svg>
+<b>Why blocks?</b> The 20-day return of Monday and that of Tuesday share 19 days, so the ICs of neighbours are almost the same number. Single days would count them as independent proof, and the error would look about 4 times too small.
+The block is at least 20 days, longer if the data ask for it (Politis and White).
+<br><b>p, this test alone</b> = share of the 1000 useless histories with a t-stat above yours.</div>
+
+<div class="deep" style="--c:var(--g-sel)"><h4>Tool 2 · Romano-Wolf: the best of the settings that you try together</h4>
+Your GRID has 6 settings. In each useless history we take the <b>best</b> of the 6 t-stats, and compare you with that.
+<pre>useless history 1:   t = 0.3  −1.1   0.8   0.2   1.4  −0.5     best = 1.4
+useless history 2:   t = 1.0   1.1   0.9   1.2   0.8   1.3     best = 1.3      settings that look alike win or lose together,
+...                                                                            so they cost less than 6 independent tries
+p, Romano-Wolf = share of the "best" values above yours</pre></div>
+
+<div class="deep" style="--c:var(--g-sel)"><h4>Tool 3 · All trials: everything you tried before</h4>
+The ledger knows every idea, every setting, every mix on this dataset. This is the p-value that decides.
+<pre>p, all trials = p Romano-Wolf × all trials / settings of this evaluation
+              = 0.012         × 30         / 6                          = 0.06   → above 0.05: not enough</pre>
+The number is computed again each time you open the page. If you go on searching, your old results get weaker. That is not a punishment: it is true.</div>
+
+<div class="deep" style="--c:var(--g-sel)"><h4>Tool 4 · Deflated Sharpe: the same question for the money (Bailey and Lopez de Prado)</h4>
+How high is the best Sharpe of N useless books, over 6 years?
+<pre>N tries                         1        10        30       100
+best Sharpe by luck alone       0      0.64      0.85      1.03
+
+your Sharpe 1.0, first try    :  99% sure that it is above 0
+your Sharpe 1.0, 30th try     :  65% sure that it is above 0.85      ← this is the deflated Sharpe. Want 95%
+your Sharpe 1.5, 30th try     :  94%</pre>
+It also takes off points for a negative skew and fat tails: a book that wins small and loses big hides its risk.</div>
+
+<div class="deep" style="--c:var(--g-comb)"><h4>And PBO: did I choose, or did luck choose for me?</h4>
+Cut the history in 10 pieces. Choose the best setting on 5 pieces, look at its rank on the 5 others. Do it in all 252 ways.
+<pre>PBO = how often the winner of one half is below the median in the other half
+near 0%  : the winner stays good          near 50% : the choice is a coin flip</pre></div>
+
+<h2>Which one do I look at?</h2>
+<div class="card"><table><tr><th>Tool</th><th>Question</th><th>Knows about</th><th>Role</th></tr>
+<tr><td>p, all trials</td><td>Does it predict at all?</td><td>all your trials</td><td><b>decides</b></td></tr>
+<tr><td>95% range of the Sharpe</td><td>Is the profit after costs above zero?</td><td>this book only</td><td><b>decides</b></td></tr>
+<tr><td>Deflated Sharpe</td><td>Is the profit better than the best luck?</td><td>all your trials</td><td>strict, needs many years</td></tr>
+<tr><td>PBO</td><td>Does the choice in the GRID mean something?</td><td>your GRID</td><td>look at it with the plateau chart</td></tr>
+<tr><td>Holdout</td><td>Does it work on new data?</td><td>all your looks</td><td>the last exam</td></tr></table></div>
+
+<!-- SECTION The book -->
+<div class="goal">A score is not a portfolio. <b>How much of each stock do we hold, and why?</b><br>These are the stages 08 and 09 of the pipeline. The app uses exactly the same code and settings.</div>
+
+<h2>From scores to positions, with 4 stocks</h2>
+<div class="stage" style="--c:var(--g-risk)"><div class="num">1</div><div class="body"><h3>Weight = score minus the average</h3><p class="q">Who do we buy with whose money?</p>
+<pre>score     A +1.0    B +0.2    C −0.4    D −0.8      average 0
+weight    +0.42     +0.08     −0.17     −0.33       long 0.50, short 0.50, total 1</pre></div>
+<div class="guard"><b>Trap</b>A book that is long only goes up with the market. That is not your idea.</div></div>
+<div class="arrow"><span>equal money on both sides</span></div>
+<div class="stage" style="--c:var(--g-risk)"><div class="num">2</div><div class="body"><h3>Take out the bets that nobody asked for</h3><p class="q">What moves this book, apart from my idea?</p>
+<pre>beta of the stocks   A 1.4    B 1.0    C 0.8    D 0.8
+beta of the book     0.42×1.4 + 0.08×1.0 − 0.17×0.8 − 0.33×0.8 = +0.27     the book still rides the market
+
+smallest change that makes money AND beta zero:
+weight               −0.03    +0.08    +0.06    −0.11      sum 0, beta 0</pre>
+With 4 stocks little is left. With 300 stocks almost nothing is lost. The same step removes the <b>clusters</b> (stocks that move together: hidden sectors) and the <b>known styles</b> that are not your family.</div>
+<div class="guard"><b>Trap</b>Calm stocks have a low beta. A "low volatility" book without this step is a bet that the market falls.</div></div>
+<div class="arrow"><span>only your bet is left</span></div>
+<div class="stage" style="--c:var(--g-risk)"><div class="num">3</div><div class="body"><h3>The same risk every week</h3><p class="q">How large should the book be?</p>
+All weights are multiplied by one number, so that the predicted volatility is 10% a year. The prediction comes from the past 252 days, with the noise of the correlation matrix removed (Marchenko-Pastur). Never more than 4× the capital.</div>
+<div class="guard"><b>Trap</b>Without this, one nervous month decides the whole backtest.</div></div>
+<div class="arrow"><span>the target book</span></div>
+<div class="stage" style="--c:var(--g-bt)"><div class="num">4</div><div class="body"><h3>Trade slowly</h3><p class="q">What can we really earn?</p>
+Each week we trade 25% of the way to the target, at the next open, and pay: half-spread 3 bps, commission 1 bp, price impact, borrow 0.5% a year on the shorts.
+<pre>impact = 0.5 × daily volatility × √(my trade / volume of the day)      4 times the size → 2 times the impact</pre></div>
+<div class="guard"><b>Trap</b>To trade at the close that made the signal, for free.</div></div>
+
+<!-- SECTION Adding to a book -->
+<div class="goal">You have a book with Sharpe 1.0. A new strategy has only 0.6. <b>Do you want it?</b><br>It depends on one thing: when does it earn?</div>
+
+<h2>The rule, by hand</h2>
+<div class="card">Give 25% of the risk to the candidate. Its Sharpe is 0.6.
+<pre>Sharpe together = (0.75 × 1.0 + 0.25 × 0.6) / √(0.75² + 0.25² + 2 × 0.75 × 0.25 × correlation)
+
+correlation 0.2 :   0.90 / 0.84 = 1.08     better than 1.0      because 0.6 &gt; 0.2 × 1.0
+correlation 0.7 :   0.90 / 0.94 = 0.96     worse                because 0.6 &lt; 0.7 × 1.0</pre>
+So a weak strategy that is different beats a stronger one that repeats the book. That is why funds pay for "uncorrelated".</div>
+
+<h2>What the page Portfolio does</h2>
+<div class="stage" style="--c:var(--g-comb)"><div class="num">1</div><div class="body"><h3>Add the positions, not the returns</h3><p class="q">What would the real book have done?</p>
+The book buys 100 of a stock, the candidate sells 40: we trade 60, once. Then a full backtest with costs, at the same target volatility.</div><div class="guard"><b>Trap</b>To average two return lines: you pay for trades that would never happen.</div></div>
+<div class="arrow"><span>12 mixes, from 0% to 100% of the candidate</span></div>
+<div class="stage" style="--c:var(--g-comb)"><div class="num">2</div><div class="body"><h3>Choose a careful share</h3><p class="q">How much of it?</p>
+The best share of the past is always too good. The app uses <b>half</b> of it. You can set your own share.</div><div class="guard"><b>Trap</b>To optimise the weight on the same years that you show.</div></div>
+<div class="arrow"><span>book alone and book together</span></div>
+<div class="stage" style="--c:var(--g-sel)"><div class="num">3</div><div class="body"><h3>Is the gain real?</h3><p class="q">+0.10 of Sharpe: effect or noise?</p>
+<b>Paired bootstrap:</b> both books on the same resampled days. What they share cancels, so a small gain can be seen.<br>
+<b>Two halves:</b> choose the share on the first half, measure on the second, then the other way round.</div><div class="guard"><b>Trap</b>To compare two Sharpe ratios that each have an error of 0.4 and say "it is higher".</div></div>
+<div class="arrow"><span>and why?</span></div>
+<div class="stage" style="--c:var(--g-sel)"><div class="num">4</div><div class="body"><h3>What is new in it?</h3><p class="q">New return, or only cheaper trading?</p>
+<b>Alpha after the book:</b> the return that the book does not explain. <b>IC after the book:</b> what the score still predicts when the positions of the book are taken out. <b>Costs saved:</b> trades that cancel.</div><div class="guard"><b>Trap</b>A gain from cancelled trades is real money, but it disappears if the book changes.</div></div>
+
+<!-- SECTION Machine learning -->
+<div class="goal">A model can learn what you did not write. It can also learn noise, very well. <b>How do we know which one it did?</b></div>
+
+<h2>What you write, and what the lab does</h2>
+<div class="two"><div class="card"><h4>You</h4><pre>KIND = 'model'
+FEATURES = ['mom5', 'vol60', ...]
+def model():
+    return [simple, less simple, ...]</pre>Three decisions: what it may see, which family of models, how complex at most.</div>
+<div class="card"><h4>The lab</h4><ol class="steps"><li>Turns each feature into a rank between −1 and +1, day by day.</li><li>Fits once a year, on the past only.</li><li>Chooses in your list, on the past only.</li><li>Compares with a straight line.</li><li>Opens the box: what did it learn?</li></ol></div></div>
+
+<div class="deep" style="--c:var(--g-comb)"><h4>Every year is predicted by a model that never saw it</h4>
+<svg viewBox="0 0 900 130" width="100%"><g font-size="12">
+<rect x="60" y="8" width="300" height="22" style="fill:var(--g-data)"/><rect x="360" y="8" width="26" height="22" class="box"/><rect x="386" y="8" width="110" height="22" style="fill:var(--g-comb)"/><text x="441" y="23" text-anchor="middle" fill="#fff">2020</text>
+<rect x="60" y="42" width="410" height="22" style="fill:var(--g-data)"/><rect x="470" y="42" width="26" height="22" class="box"/><rect x="496" y="42" width="110" height="22" style="fill:var(--g-comb)"/><text x="551" y="57" text-anchor="middle" fill="#fff">2021</text>
+<rect x="60" y="76" width="520" height="22" style="fill:var(--g-data)"/><rect x="580" y="76" width="26" height="22" class="box"/><rect x="606" y="76" width="110" height="22" style="fill:var(--g-comb)"/><text x="661" y="91" text-anchor="middle" fill="#fff">2022</text>
+<text x="70" y="23" fill="#fff">learns from the past</text><text x="60" y="120" class="mute">The small gap: 37 days that are not used, because their 20-day returns end inside the year to predict.</text></g></svg></div>
+
+<div class="deep" style="--c:var(--g-comb)"><h4>Which model of your list? The simplest that is good enough</h4>
+<pre>                    IC on past blocks     error
+trees of depth 2         0.041            0.006
+trees of depth 3         0.045            0.006     best. But 0.041 is inside 0.045 − 0.006 = 0.039
+                                                    → take depth 2</pre>
+A difference smaller than its error is no reason to be more complicated.</div>
+
+<h2>Read the tab "Inside the model"</h2>
+<div class="card"><table><tr><th>Chart</th><th>What it does</th><th>Good</th><th>Warning</th></tr>
+<tr><td>Training against reality</td><td>IC on the data it learned from, and on the next year</td><td>the lines are close</td><td>0.30 in training and 0.03 in reality: it learned noise</td></tr>
+<tr><td>The model against a line</td><td>Linear regression with the same data</td><td>p below 0.05</td><td>no difference: use the line, it breaks less</td></tr>
+<tr><td>Which features matter?</td><td>Shuffle one feature between the stocks of a day. IC 0.060 → 0.045: it was worth 0.015</td><td>the features of your intuition are on top</td><td>one feature does everything, or a strange one leads</td></tr>
+<tr><td>What does the model believe?</td><td>Move one feature from lowest to highest, keep the rest</td><td>the direction of your intuition</td><td>the opposite direction, or wild zigzags</td></tr>
+<tr><td>Two features together</td><td>Move two at the same time</td><td>an interaction that you can explain</td><td>a pattern that you cannot explain</td></tr></table></div>
+
+<h2>Three habits</h2>
+<div class="card"><ol class="steps"><li><b>Start with the elastic net.</b> If a line finds nothing, a network finds noise.</li><li><b>Few, different features.</b> Ten versions of momentum confuse the importance and add no information.</li>
+<li><b>Each change is a trial.</b> A new list of features is a new model. The ledger counts it. Changes inside your list of estimators do not count: they are chosen on the past, inside each fit.</li></ol></div>
+
+<!-- SECTION Every number -->
+<div class="goal">Every number of the app, with its formula and how to read it. <b>r = daily return after costs.</b></div>
+<h2>Prediction</h2>
+<div class="card"><table><tr><th>Number</th><th>Formula</th><th>How to read it</th></tr>
+<tr><td>Mean IC</td><td>average over days of rank-corr(score, return of the next 20 days)</td><td>0.02 useful, 0.05 strong, 0.15 look for a bug</td></tr>
+<tr><td>t, block bootstrap</td><td>mean IC / error, the error from long batches of days</td><td>above 3 is good. The p-value says it better</td></tr>
+<tr><td>p, this test / Romano-Wolf / all trials</td><td>see <i>Is it luck?</i></td><td>the last one below 0.05</td></tr>
+<tr><td>Groups of stocks</td><td>10 equal groups by score, return minus the average stock</td><td>stairs that go up</td></tr>
+<tr><td>Trading late</td><td>Sharpe of a simple book, k days after the signal</td><td>slow fall good, cliff after 1 day suspicious</td></tr></table></div>
+<h2>Money</h2>
+<div class="card"><table><tr><th>Number</th><th>Formula</th><th>How to read it</th></tr>
+<tr><td>Sharpe</td><td>mean(r) / std(r) × √252</td><td>one real long-short strategy: 0.5 to 1. A good multi-strategy book: 1.5 to 2.5. The synthetic markets give more, on purpose</td></tr>
+<tr><td>95% range</td><td>Sharpe ± 1.96 × its block bootstrap error</td><td>the low end above 0. With 6 years the error is about 0.4</td></tr>
+<tr><td>Sortino</td><td>mean(r) / √mean(min(r, 0)²) × √252</td><td>much above the Sharpe: the gains are the large days</td></tr>
+<tr><td>Max drawdown</td><td>min over days of wealth / highest wealth so far − 1</td><td>with a volatility of 10%, expect −10% to −20% one day</td></tr>
+<tr><td>Bad day (ES 95%)</td><td>average of the worst 5% of r</td><td>what a normal bad day costs</td></tr>
+<tr><td>Turnover</td><td>½ × sum of |change of weight|, per year</td><td>times 2 × 4 bps, plus impact = your cost</td></tr>
+<tr><td>Alpha, t</td><td>r = alpha + Σ exposure × factor + rest. Newey-West error</td><td>t above 2: more than the known factors</td></tr>
+<tr><td>Capacity</td><td>the backtest again with 10 M$ to 10 B$</td><td>where the Sharpe halves, the strategy is full</td></tr></table></div>
+<h2>In a book</h2>
+<div class="card"><table><tr><th>Number</th><th>Formula</th><th>How to read it</th></tr>
+<tr><td>Gain</td><td>Sharpe(together) − Sharpe(book)</td><td>look at its range, not only at its size</td></tr>
+<tr><td>Needed Sharpe</td><td>correlation × Sharpe(book)</td><td>the candidate must be above it</td></tr>
+<tr><td>Alpha after the book</td><td>r_candidate = alpha + b × r_book + rest</td><td>t above 2: it brings something new</td></tr>
+<tr><td>Share of the variance</td><td>predicted, from the covariance of the stocks</td><td>far above the share that you gave: it is a loud member</td></tr></table></div>
+
+<!-- SECTION Data and files -->
+<div class="goal">What is prepared before the app, and <b>where does everything live?</b></div>
+<h2>A new dataset, in a terminal</h2>
+<div class="card"><pre>python scripts/pipeline/01_download_data.py        raw prices, never edited after
+python scripts/pipeline/02_etl_prices.py           clean, adjust for splits and dividends
+python scripts/pipeline/02b_build_universe.py      who could be traded on each day
+python scripts/pipeline/03_build_features.py       the features</pre>
+Another market: write <code>config/dataset_xyz.json</code> and put <code>QAL_DATASET_CONFIG=config/dataset_xyz.json</code> before each command. The app finds the dataset as soon as stage 03 is done.
+The first evaluation on a dataset also builds the risk model: about 15 seconds for 300 stocks and 10 years, about 2 minutes for 500 stocks and 26 years. Then it is stored.</div>
+<h2>Which dataset?</h2>
+<div class="card"><table><tr><th>Name</th><th>What it is</th><th>Use it to</th></tr>
+<tr><td>SYNTH</td><td>fake market, known linear effects</td><td>learn the app, check a method against the truth</td></tr>
+<tr><td>SYNTH_NL</td><td>the same, plus effects that depend on each other</td><td>try machine learning where there is something to find</td></tr>
+<tr><td>SP500</td><td>real prices, 2000 to today</td><td>real ideas. <b>But only stocks that are in the index today</b>: the past looks too good, most of all for ideas that buy beaten-down stocks</td></tr></table></div>
+<h2>Where things live</h2>
+<div class="card"><pre>strategies/                      your strategies: one Python file = one idea
+custom_features/                 your features:   one Python file = one measurement
+data/clean/.../{dataset}/daily/
+    ohlcv/ universe/ features/   made by the stages 01 to 03
+    runs/                        pipeline runs (page "Pipeline runs")
+    lab/
+        ledger.jsonl             every trial and every look at the holdout. Do not delete it
+        evaluations/             one folder per evaluation: code, scores, weights, returns, result.json
+        added_value/  books/     comparisons and saved books, with their history
+        cache/                   labels and risk model: safe to delete, it is built again</pre></div>
+<h2>The same from a terminal</h2>
+<div class="card"><pre>python -m src.lab.cli test      my_idea --dataset SYNTH_NL
+python -m src.lab.cli evaluate  my_idea --dataset SYNTH_NL
+python -m src.lab.cli addvalue  --book book:core --cand eval:ID --dataset SYNTH_NL</pre>
+The buttons of the app start exactly these commands. So a script, or later an agent, can do what you do, and the ledger counts it too.</div>
+<h2>What the app cannot protect you from</h2>
+<div class="card"><ol class="steps"><li><b>Data that is wrong at the start</b>: missing dead companies, bad prices.</li><li><b>What you already know.</b> You know that technology did well. Your ideas are not innocent.</li>
+<li><b>A file that you read yourself</b> inside <code>signal()</code>: the look-ahead test cannot see it.</li><li><b>Ideas you tried elsewhere</b>, in a notebook or in a paper: they are not in the ledger.</li><li><b>A cost model</b> is a model. That is why there is a check at twice the cost.</li></ol></div>

@@ -88,6 +88,7 @@ from src.signals.signal_pipeline import (
     check_labels, calendar_gaps, signal_descriptives, signal_warnings,
 )
 from src.signals.strategy import load_strategy, add_strategy, check_no_lookahead
+from src.lab.features import custom_features
 from src.signals.cheat import add_cheat_signals, add_placebo_signals, validate_cheat_specs, check_benchmark_tag
 from src.utils.helpers import get_git_commit, get_git_diff, file_hash, params_hash
 from src.utils import console as out
@@ -201,10 +202,12 @@ def main(run_date: str, tag: str, cheat: bool = False, placebo: bool = False, sp
     out.step(1, 4, 'Read the features and check the signal list',
              'a signal is a transform of one feature; a spec whose feature is missing is skipped, not guessed')
     lf = restrict_dates(pl.scan_parquet(cfg.features_file), DATE_START, DATE_END)
+    uni = pl.scan_parquet(cfg.universe_file) if cfg.universe_file.exists() else None
+    extra = custom_features()[0] if strategies else {}
     for m in strategies:
-        cut = check_no_lookahead(lf, m)                          # raises if the value of a date uses later dates
+        cut = check_no_lookahead(lf, m, extra=extra, universe=uni)   # raises if the value of a date uses later dates
         out.ok(f'{m.NAME}: no look-ahead (values up to {cut} are the same without the later dates)')
-        lf = add_strategy(lf, m)
+        lf = add_strategy(lf, m, extra, uni)
     available = set(lf.collect_schema().names())
     missing_cols = {'date', 'ticker', 'open_adj'} - available
     if missing_cols:

@@ -33,3 +33,6 @@ docs/methodology_*
 .DS_Store
 
 private/
+
+# built again when missing: labels and risk model of the lab
+data/clean/**/lab/cache/

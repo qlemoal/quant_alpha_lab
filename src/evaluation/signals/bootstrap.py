@@ -239,11 +239,13 @@ def romano_wolf(t: np.ndarray, t_star: np.ndarray) -> np.ndarray:
 # 5. THE WRAPPER USED BY STAGE 05
 # =============================================================================
 
-def bootstrap_test_table(ic_dated: dict, signs: dict, horizon: int, n_boot: int = 1000, seed: int = 0) -> dict:
+def bootstrap_test_table(ic_dated: dict, signs: dict, horizon: int, n_boot: int = 1000, seed: int = 0,
+                         keep_draws: bool = False) -> dict:
     '''
     ic_dated: {signal: (dates, IC)}.  signs: {signal: +1 / -1 / None}  (None -> two-sided).
     Returns {'block_length': b, 'batch_length': m, 'n_boot': B, 'n_dates': n,
              'signals': {signal: {mean_ic, se, t, p_single, p_rw, sided}}}.
+    keep_draws: also return 't_star' (n_boot, K), the t-stats that luck alone gives (for a plot).
     '''
     dates, names, M = align_ic_series(ic_dated)
     b = common_block_length(M, horizon)
@@ -259,4 +261,5 @@ def bootstrap_test_table(ic_dated: dict, signs: dict, horizon: int, n_boot: int 
         out[k] = {'mean_ic': float(mean[i]), 'se': float(se[i]), 't': float(t[i]),
                   'p_single': float(p1[i]), 'p_rw': float(prw[i]),
                   'sided': 'two-sided' if sg[i] == 0 else ('one-sided +' if sg[i] > 0 else 'one-sided -')}
-    return {'block_length': b, 'batch_length': batch, 'n_boot': int(n_boot), 'n_dates': int(len(dates)), 'signals': out}
+    return {'block_length': b, 'batch_length': batch, 'n_boot': int(n_boot), 'n_dates': int(len(dates)), 'signals': out,
+            **({'t_star': t_star} if keep_draws else {})}
