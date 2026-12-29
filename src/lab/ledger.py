@@ -6,9 +6,9 @@ WHY
     know the 50. A person forgets. So the app writes a line for EVERY evaluation, every value of a GRID, every blend,
     and every look at the holdout.
 
-        {"when": ..., "what": "strategy" | "variant" | "blend" | "holdout", "id": ..., ...}
+        {"when": ..., "what": "strategy" | "variant" | "blend" | "book" | "holdout", "id": ..., ...}
 
-    trials          distinct ids of strategies, variants and blends  +  distinct signals of the pipeline runs
+    trials          distinct ids of strategies, variants, blends and books  +  distinct signals of the pipeline runs
     holdout looks   distinct holdout openings  +  pipeline runs that reached stage 06
     Running the same code with the same settings twice is ONE trial. Changing a setting makes a new one.
 

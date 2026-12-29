@@ -9,16 +9,16 @@ from config.paths import ROOT
 
 text = (ROOT / 'app' / 'guide.html').read_text()
 parts = dict(zip(re.findall(r'<!-- SECTION (.+?) -->', text), re.split(r'<!-- SECTION .+? -->', text)[1:]))
-pick = st.segmented_control('Section', list(parts) + ['The pipeline'], default='The path', label_visibility='collapsed') or 'The path'
+pick = st.segmented_control('Section', list(parts) + ['The pipeline'], default='Words', label_visibility='collapsed') or 'Words'
 
 dark = P['mode'] == 'dark'
 hues = (dict(data='#4F93E0', sig='#A284EA', sel='#F0705F', comb='#C98A22', risk='#3FA873', bt='#35A0B8', trap='#FF7B6E') if dark else
         dict(data='#2f6db5', sig='#7a4fc0', sel='#c0392b', comb='#b7791f', risk='#2f855a', bt='#1f7a8c', trap='#b42318'))
 CSS = f'''<style>
 * {{ box-sizing:border-box; }} body {{ margin:0; background:{P["bg"]}; }}
-.guide {{ {";".join(f"--g-{k}:{v}" for k, v in hues.items())}; max-width:1060px; margin:0 auto; color:{P["text"]}; font:15px/1.5 {ui.FONT}; }}
+.guide {{ {";".join(f"--g-{k}:{v}" for k, v in hues.items())}; max-width:1500px; margin:0 auto; color:{P["text"]}; font:15px/1.5 {ui.FONT}; }}
 .guide h2 {{ font-size:20px; margin:34px 0 10px; padding:0 0 6px; border-bottom:2px solid {P["text"]}; }}
-.guide .goal {{ background:{"#1C1C1E" if dark else "#1d2430"}; color:#fff; border-radius:12px; padding:16px 20px; font-size:17px; margin-top:6px; }}
+.guide .goal {{ background:{"#1E2030" if dark else "#073642"}; color:#fff; border-radius:12px; padding:16px 20px; font-size:17px; margin-top:6px; }}
 .guide .goal b {{ color:#ffd479; }}
 .guide pre, .guide code {{ font-family:"SF Mono", Menlo, Consolas, monospace; font-size:12.5px; color:{P["text"]}; background:{P["card"]}; }}
 .guide pre {{ margin:8px 0; border:1px solid {P["line"]}; border-radius:8px; padding:9px 12px; overflow-x:auto; line-height:1.4; white-space:pre; }}
@@ -30,7 +30,7 @@ CSS = f'''<style>
 .guide .num small {{ font-size:11px; font-weight:500; }}
 .guide .body {{ padding:12px 16px; min-width:0; }} .guide .body h3 {{ margin:0; padding:0; font-size:16px; }}
 .guide .q {{ color:var(--c); font-weight:600; margin:0 0 6px; }}
-.guide .guard {{ border-left:1px solid {P["line"]}; background:{"#241514" if dark else "#fff5f4"}; padding:12px; font-size:13px; }}
+.guide .guard {{ border-left:1px solid {P["line"]}; background:{"#2E2A3D" if dark else "#F7E9D4"}; padding:12px; font-size:13px; }}
 .guide .guard b {{ color:var(--g-trap); display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; }}
 .guide .out {{ margin-top:10px; color:{P["sub"]}; font-size:12px; }} .guide .guard .out b {{ color:{P["sub"]}; }}
 .guide .arrow {{ text-align:center; color:{P["sub"]}; font-size:13px; height:34px; line-height:34px; position:relative; }}

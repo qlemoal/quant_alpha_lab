@@ -40,7 +40,8 @@ def main(argv=None) -> None:
 
     def log(*x):
         print(*x, flush=True)
-    from src.lab import book, evaluate
+    from src.lab import book, evaluate, sources
+    sources.BUILD = True                                   # a job may compute a tick feature on all its files
     ds, st, ans = Dataset(a.dataset), json.loads(a.settings), {}
     if a.what in ('prepare', 'evaluate', 'addvalue', 'savebook', 'holdout'):
         t = time.time()
@@ -66,7 +67,7 @@ def main(argv=None) -> None:
         ans = {'book': a.book, 'cand': a.cand}
     elif a.what == 'savebook':
         parts = {k: float(v) for k, v in (p.rsplit('=', 1) for p in a.part)}
-        ans = {'name': book.save_book(ds, a.name, parts, settings=st)}
+        ans = {'name': book.save_book(ds, a.name, parts, settings=st, log=log)}
         log(f'book {a.name} saved')
     elif a.what == 'holdout':
         kind, name = a.name.split(':', 1)

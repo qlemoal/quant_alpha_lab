@@ -34,6 +34,8 @@ runs_table = st.cache_data(data.runs_table)
 returns = st.cache_data(data.returns)
 
 # ----------------------------------------------------------------------------- header
+ui.caption('A <b>pipeline run</b> is one execution of the scripts 04 to 09 in a terminal. It blends many signals with one model and gives ONE set of positions. '
+           'This page only reads the runs. In the app you work with strategies and books, and a run can be a member of a book.')
 ds, count = st.session_state['ds'], st.session_state['count']
 if not ds.runs.exists():
     st.info('No pipeline run on this dataset yet.')
@@ -123,18 +125,10 @@ with tab_run:
                     help='Left after market + known factors (momentum, low vol, ...). The honest test of "new".')
 
         r = returns(run, used)
-        wealth_net, wealth_gross = (1 + r['net_ret']).cumprod(), (1 + r['gross_ret']).cumprod()
-        fig = go.Figure()
-        fig.add_scatter(x=r.index, y=wealth_gross - 1, name='before costs', line=dict(color=GREY, width=1.5, dash='dot'))
-        fig.add_scatter(x=r.index, y=wealth_net - 1, name='after costs', line=dict(color=BLUE, width=2.2))
         h = data.metrics(run, 'holdout')
-        if used == 'full' and h.get('start') and row['kind'] != 'walk-forward':
-            fig.add_vrect(x0=h['start'], x1=h['end'], fillcolor=P['card'], line_width=0, layer='below',
-                          annotation_text='holdout', annotation_position='top left')
-        st.markdown('### Growth of the book')
-        chart(style(fig, 380, pct_y=True), 'Cumulative return, compounded daily. The gap between the two lines is what trading costs you.',
-              'The book is long-short and dollar-neutral, so its return is the spread between the stocks it buys and sells. '
-              'A steady line is what you want: a jump or a long flat stretch says the result depends on a few periods.')
+        cut = pd.Timestamp(h['start']) if used == 'full' and h.get('start') and row['kind'] != 'walk-forward' else None
+        ui.growth({'after costs': (r['net_ret'], 'blue')} if cut is not None else {'after costs': (r['net_ret'], 'blue'), 'before costs': (r['gross_ret'], 'orange')},
+                  'Growth of 100 $', 'Daily returns of the run.', 'The book is long-short and dollar-neutral, so its return is the spread between the stocks it buys and sells.', 'run', split=cut)
 
         a, b = st.columns(2)
         with a:
@@ -303,13 +297,8 @@ with tab_cmp:
         if same_dates:
             common = pd.concat(series, axis=1).dropna()
             series = {p: common[p] for p in picked}
-        fig = go.Figure()
-        for i, (p, s) in enumerate(series.items()):
-            fig.add_scatter(x=s.index, y=(1 + s).cumprod() - 1, name=p, line=dict(color=SERIES[i % len(SERIES)], width=2))
-        st.markdown('### Growth, after costs')
-        chart(style(fig, 400, pct_y=True), 'All runs start at 0 on the first common date: only the strategy differs.',
-              'Runs with different dates are not comparable: a period with 2020 inside is not the same test. '
-              'Keep "Same dates only" on unless you know why you turn it off.')
+        ui.growth(series, 'Growth of 100 $, after costs', 'All runs start on the first common date: only the strategy differs.',
+                  'Runs with different dates are not comparable: a period with 2020 inside is not the same test. Keep "Same dates only" on unless you know why you turn it off.', 'cmp', 400, same_risk=True)
 
         rows = {p: {'Sharpe': data.sharpe(s), 'Sortino': data.sortino(s),
                     'Return per year': (1 + s).prod() ** (252 / len(s)) - 1 if len(s) else np.nan,

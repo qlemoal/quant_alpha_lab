@@ -1,0 +1,57 @@
+{
+  "trades": {
+    "kind": "ticks",
+    "about": "Every trade of 87 large US stocks, 2004 to 2008 (Reuters TRTH, EPFL Big Data project). DD and T are renamed: these tickers belong to other companies today",
+    "files": "~/switchdrive/Laptop Files/Documents/EPFL/Courses/Big Data/Code/data/raw/TRTH/equities/US/SP100/intraday/trade/{ticker}.{x}/{date}-{x}-trade.parquet",
+    "time": "xltime",
+    "columns": {
+      "trade-price": "price",
+      "trade-volume": "volume"
+    },
+    "hours": [
+      "09:30",
+      "16:00"
+    ],
+    "tickers": {
+      "DD": "DD_old",
+      "T": "T_old"
+    }
+  },
+  "returns_5min": {
+    "kind": "ticks",
+    "about": "5-minute log returns of the same large US stocks, 2004 to 2008 (EPFL Big Data project). DD and T are renamed: these tickers belong to other companies today",
+    "files": "~/switchdrive/Laptop Files/Documents/EPFL/Courses/Big Data/Code/data/clean/equities/US/SP100/logrets/frequency/5min/{date}.parquet",
+    "time": "__index_level_0__",
+    "value": "ret",
+    "ticker_ends_at": ".",
+    "tickers": {
+      "DD": "DD_old",
+      "T": "T_old"
+    }
+  },
+  "quotes_june_2010": {
+    "kind": "ticks",
+    "about": "Best bid and ask of 389 US stocks, every change, June 2010 only (Reuters TRTH, EPFL Big Data project)",
+    "files": "~/switchdrive/Laptop Files/Documents/EPFL/Courses/Big Data/Code/data/raw/TRTH/equities/US/SP500_2010/intraday/bbo/{ticker}/{date}-{x}-bbo.parquet",
+    "time": "xltime",
+    "columns": {
+      "bid-price": "bid",
+      "bid-volume": "bid_size",
+      "ask-price": "ask",
+      "ask-volume": "ask_size"
+    },
+    "hours": [
+      "09:30",
+      "16:00"
+    ]
+  },
+  "us_prices": {
+    "kind": "table",
+    "about": "Daily prices of US stocks and ETFs, 1962 to April 2020 (project SQL/systematic_lab)",
+    "files": "~/switchdrive/Laptop Files/Documents/Personnal/Projects/SQL/systematic_lab/data/processed/prices_clean.parquet",
+    "date": "date",
+    "ticker": "ticker",
+    "lag_days": 0,
+    "max_age_days": 10
+  }
+}

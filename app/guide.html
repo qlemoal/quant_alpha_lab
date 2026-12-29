@@ -1,6 +1,39 @@
 <!-- The guide of the app, in the style of docs/project_map.html. Each "SECTION" is one choice on the page Guide.
      Colours are CSS variables (--g-...) set by app/views/guide.py for the light and the dark theme.
      The worked numbers are checked by tests/test_guide_numbers.py -->
+<!-- SECTION Words -->
+<div class="goal">Eight words, from a file on the disk to a portfolio. <b>Each one is made of the one before.</b></div>
+<h2>One example, all the way</h2>
+<div class="card"><pre>DATA SOURCE    every trade of IBM on 24 May 2006                                  facts
+     │  the lab reads the files
+FEATURE        realised volatility of IBM that day = 14% a year                   a measurement, no opinion
+     │  you say which direction is good
+SIGNAL         IBM is calmer than the other stocks → score +0.8                   an opinion, no money
+     │  fixed rules: neutral to the market, 10% risk, costs
+STRATEGY       buy 0.9% of the capital in IBM, sell a nervous stock               positions, so a P&amp;L
+     │  you press Evaluate
+EVALUATION     Sharpe, p-value, drawdowns of THIS version of the strategy         a report
+     │  you keep it, next to others
+BOOK           40% of the risk in this strategy, 60% in momentum                  a portfolio of strategies
+     │  later
+PAPER TRADING  the book on live prices, without money                             not built yet</pre></div>
+<h2>Words that people mix up</h2>
+<div class="card"><table><tr><th>Pair</th><th>The difference</th></tr>
+<tr><td>Feature / signal</td><td>A feature measures: "the volatility is 14%". A signal judges: "calm is good, so buy". The same feature can serve ten signals.</td></tr>
+<tr><td>Signal / strategy</td><td>A signal has no size, no cost and no profit. The strategy is the signal after the trading rules. Here you write only the signal: the rules are the same for all, so two strategies can be compared.</td></tr>
+<tr><td>Strategy / evaluation</td><td>The strategy is your file. An evaluation is a photo of it: this code, these settings, this dataset. Change one letter and you get another photo, and one more trial.</td></tr>
+<tr><td>Strategy / book</td><td>One idea, or several ideas together. The strategy page never talks about other strategies. The book page never changes the code of a strategy.</td></tr>
+<tr><td>Book / portfolio</td><td><b>The same thing.</b> A trading desk says book. This app says book everywhere.</td></tr>
+<tr><td>Data source / dataset</td><td>A dataset is a market that you can trade here: clean daily prices, universe, features. A data source is anything else that helps: ticks, an ETF, a rate.</td></tr>
+<tr><td>Book / pipeline run</td><td>A run comes from the scripts 04 to 09. One model blends many signals, and the result is one set of positions. A book adds finished strategies, with shares that you choose. A run can be a member of a book.</td></tr>
+<tr><td>Search / holdout</td><td>Search: the years that you may look at as often as you like. Holdout: the last 3 years, locked. One look costs you.</td></tr></table></div>
+
+<h2>Two paths that never mix</h2>
+<div class="two"><div class="card"><h4>A · One strategy, alone</h4><ol class="steps"><li><b>Write</b> it (Design a strategy)</li><li><b>Test</b> it: bugs only, no performance</li><li><b>Evaluate</b> it: one trial</li><li><b>Read</b> its report, then stop, change the idea, or keep it</li></ol>
+<p class="note">Question: is this idea true, and does it pay?</p></div>
+<div class="card"><h4>B · One book, many strategies</h4><ol class="steps"><li><b>Choose</b> evaluated strategies (Build a book)</li><li><b>Share</b> the risk between them</li><li><b>Build</b>: the positions are added and backtested. One trial</li><li><b>Read</b> the book (My books)</li><li><b>Add or refuse</b> a new strategy (Add a strategy to a book)</li></ol>
+<p class="note">Question: do they make a better whole?</p></div></div>
+
 <!-- SECTION The path -->
 <div class="goal">The question behind every page: <b>if the app says yes, would you trade it with real money?</b><br>
 So each step removes one way to fool yourself. Read from top to bottom: the question in colour is what the step answers, the right column is the trap.</div>
@@ -13,7 +46,7 @@ So each step removes one way to fool yourself. Read from top to bottom: the ques
     <p class="q">Are the prices right, and which stocks could we really have bought that day?</p>
     Download, clean, universe, features: stages 01 to 03. You do it once per dataset, outside the app. See <i>Data and files</i>.</div>
   <div class="guard"><b>Trap</b>Only stocks that are still alive today. Losers are missing, so every idea looks good.
-    <div class="out"><b>Page</b> none</div></div>
+    <div class="out"><b>Page</b> Data sources</div></div>
 </div>
 <div class="arrow"><span>features</span></div>
 
@@ -27,7 +60,7 @@ So each step removes one way to fool yourself. Read from top to bottom: the ques
 def signal(d):
     return d['logret'].ts_sum(5)          # the return of the last 5 days</pre></div>
   <div class="guard"><b>Trap</b>Find a pattern first, invent the story after. With enough patterns, one always works.
-    <div class="out"><b>Page</b> Design</div></div>
+    <div class="out"><b>Page</b> Design a strategy</div></div>
 </div>
 <div class="arrow"><span>strategies/my_idea.py</span></div>
 
@@ -40,7 +73,7 @@ def signal(d):
 data cut here     ... 0.31  0.12 -0.08 |                 same values before the cut: PASS
                   ... 0.31  0.15 -0.02 |                 other values: the code saw the future: FAIL</pre></div>
   <div class="guard"><b>Trap</b>A result that is too good is most often a bug: a value of tomorrow inside the signal of today.
-    <div class="out"><b>Page</b> Design, button Test</div></div>
+    <div class="out"><b>Page</b> Design a strategy, button Test</div></div>
 </div>
 <div class="arrow"><span>code without a bug</span></div>
 
@@ -53,7 +86,7 @@ data cut here     ... 0.31  0.12 -0.08 |                 same values before the 
     <li><b>Money:</b> a real portfolio, neutral to the market, traded at the next open, with all costs.</li>
     <li><b>Verdict:</b> 8 to 10 checks, each with its number.</li></ol></div>
   <div class="guard"><b>Trap</b>The best of 30 useless ideas looks good. The app counts the ideas because you will not.
-    <div class="out"><b>Page</b> Strategy</div></div>
+    <div class="out"><b>Page</b> Strategy report</div></div>
 </div>
 <div class="arrow"><span>a strategy that can stand alone, or nearly</span></div>
 
@@ -64,7 +97,7 @@ data cut here     ... 0.31  0.12 -0.08 |                 same values before the 
     The positions are added, opposite trades cancel, the risk is kept the same, and the sum is backtested again.
 <pre>it helps if    Sharpe of the candidate  &gt;  correlation × Sharpe of the book</pre></div>
   <div class="guard"><b>Trap</b>To add the same bet again under another name. The Sharpe looks strong, the book does not change.
-    <div class="out"><b>Page</b> Portfolio</div></div>
+    <div class="out"><b>Page</b> Add a strategy to a book</div></div>
 </div>
 <div class="arrow"><span>the final candidate</span></div>
 
@@ -75,7 +108,7 @@ data cut here     ... 0.31  0.12 -0.08 |                 same values before the 
     Once, at the end, when the code is final. The look is written down, and it widens the range of every later look:
 <pre>1 look: Sharpe ± 1.96 errors       3 looks: ± 2.39       10 looks: ± 2.81</pre></div>
   <div class="guard"><b>Trap</b>To look, change the code, and look again. Then the exam becomes homework.
-    <div class="out"><b>Page</b> Strategy or Portfolio, tab Holdout</div></div>
+    <div class="out"><b>Page</b> Strategy report or My books, tab Holdout</div></div>
 </div>
 
 <h2>The clock and the calendar</h2>
@@ -245,7 +278,7 @@ correlation 0.2 :   0.90 / 0.84 = 1.08     better than 1.0      because 0.6 &gt;
 correlation 0.7 :   0.90 / 0.94 = 0.96     worse                because 0.6 &lt; 0.7 × 1.0</pre>
 So a weak strategy that is different beats a stronger one that repeats the book. That is why funds pay for "uncorrelated".</div>
 
-<h2>What the page Portfolio does</h2>
+<h2>What the page "Add a strategy to a book" does</h2>
 <div class="stage" style="--c:var(--g-comb)"><div class="num">1</div><div class="body"><h3>Add the positions, not the returns</h3><p class="q">What would the real book have done?</p>
 The book buys 100 of a stock, the candidate sells 40: we trade 60, once. Then a full backtest with costs, at the same target volatility.</div><div class="guard"><b>Trap</b>To average two return lines: you pay for trades that would never happen.</div></div>
 <div class="arrow"><span>12 mixes, from 0% to 100% of the candidate</span></div>
@@ -305,7 +338,7 @@ A difference smaller than its error is no reason to be more complicated.</div>
 <tr><td>Groups of stocks</td><td>10 equal groups by score, return minus the average stock</td><td>stairs that go up</td></tr>
 <tr><td>Trading late</td><td>Sharpe of a simple book, k days after the signal</td><td>slow fall good, cliff after 1 day suspicious</td></tr></table></div>
 <h2>Money</h2>
-<div class="card"><table><tr><th>Number</th><th>Formula</th><th>How to read it</th></tr>
+<div class="card"><p><b>Why a log axis for the growth?</b> A line that compounds on a normal axis always bends up at the end, also when the strategy gets no better: +10% on 100 $ is 10 $, +10% on 300 $ is 30 $. On a log axis both steps have the same height, so a constant quality is a straight line.</p><table><tr><th>Number</th><th>Formula</th><th>How to read it</th></tr>
 <tr><td>Sharpe</td><td>mean(r) / std(r) × √252</td><td>one real long-short strategy: 0.5 to 1. A good multi-strategy book: 1.5 to 2.5. The synthetic markets give more, on purpose</td></tr>
 <tr><td>95% range</td><td>Sharpe ± 1.96 × its block bootstrap error</td><td>the low end above 0. With 6 years the error is about 0.4</td></tr>
 <tr><td>Sortino</td><td>mean(r) / √mean(min(r, 0)²) × √252</td><td>much above the Sharpe: the gains are the large days</td></tr>
@@ -330,6 +363,18 @@ python scripts/pipeline/02b_build_universe.py      who could be traded on each d
 python scripts/pipeline/03_build_features.py       the features</pre>
 Another market: write <code>config/dataset_xyz.json</code> and put <code>QAL_DATASET_CONFIG=config/dataset_xyz.json</code> before each command. The app finds the dataset as soon as stage 03 is done.
 The first evaluation on a dataset also builds the risk model: about 15 seconds for 300 stocks and 10 years, about 2 minutes for 500 stocks and 26 years. Then it is stored.</div>
+<h2>Data from another project, and tick data</h2>
+<div class="card">On the page <b>Data sources</b> you connect a file or a folder. It stays where it is. Then:
+<pre>a table     one row per day                 d.source('us_prices', 'close', only='TLT')
+            the last value known at the close of each day. "Published after" = 60 days for a balance sheet
+
+ticks       one file per day                SOURCE = 'trades'
+                                            def daily(t):                 ticks of ONE stock, ONE day → one number
+                                                return t['volume'].mean()
+                                            def feature(d, window):       d['day'] = these numbers
+                                                return d['day'].ts_mean(window)</pre>
+<b>Why two steps for ticks?</b> The lab trades once a day, at the open. So a day of ticks must become one number, known at the close. That also makes a look at the future impossible: <code>daily</code> never receives another day.<br>
+<b>Two traps.</b> A ticker is not a company: DD was DuPont in 2006 and is another firm today. And 5 years of ticks with 69 stocks give wide errors: do not expect a clear yes.</div>
 <h2>Which dataset?</h2>
 <div class="card"><table><tr><th>Name</th><th>What it is</th><th>Use it to</th></tr>
 <tr><td>SYNTH</td><td>fake market, known linear effects</td><td>learn the app, check a method against the truth</td></tr>
@@ -338,6 +383,8 @@ The first evaluation on a dataset also builds the risk model: about 15 seconds f
 <h2>Where things live</h2>
 <div class="card"><pre>strategies/                      your strategies: one Python file = one idea
 custom_features/                 your features:   one Python file = one measurement
+config/sources.json              the data sources that you connected
+data/derived/                    one number per stock and day, made from ticks. Safe to delete
 data/clean/.../{dataset}/daily/
     ohlcv/ universe/ features/   made by the stages 01 to 03
     runs/                        pipeline runs (page "Pipeline runs")

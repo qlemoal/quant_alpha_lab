@@ -102,5 +102,35 @@ def feature(d, window):
     return ((d['high'] - d['low']) / d['close_raw']).ts_mean(window)
 """
 
+TICKS = """'''From tick data: one number per stock and day, then an average over some days.'''
+import polars as pl
+
+GROUP = 'liquidity'
+DESCRIPTION = 'Average size of one trade in shares, over the window.'
+SOURCE = 'trades'            # a "ticks" source of the page Data. The dataset must have the same stocks (SP500)
+WINDOWS = [5, 20]
+
+
+def daily(t):
+    # t = the ticks of ONE stock on ONE day: a polars table, sorted, with the column time (New York) and the ones of the source
+    return t['volume'].mean()
+
+
+def feature(d, window):
+    return d['day'].ts_mean(window)          # d['day'] = the number that daily() returned
+"""
+
+OUTSIDE = """'''A series from another data source, mixed with the stocks of this dataset.'''
+GROUP = 'risk'
+DESCRIPTION = 'Correlation of the stock with long US bonds over the window. High = it moves like a bond.'
+WINDOWS = [60]
+
+
+def feature(d, window):
+    bonds = d.source('us_prices', 'close', only='TLT').ts_return(1)      # one series, the same for every stock
+    return d['logret'].ts_corr(bonds, window)
+"""
+
+FEATURES = {'From the prices of the dataset': FEATURE, 'From tick data': TICKS, 'Mixed with another data source': OUTSIDE}
 STRATEGIES = {'A simple rule': RULE, 'Two features together, with a GRID': COMBINATION, 'Free pandas code': PANDAS,
               'ML: elastic net (linear)': LINEAR, 'ML: boosted trees': TREES, 'ML: small neural network': NETWORK}

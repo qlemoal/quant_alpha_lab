@@ -10,6 +10,14 @@ columns of features.parquet, in every strategy and every model, without running 
             return d['logret'].ts_skew(window)
 
 A file may use the columns of other custom features. The same look-ahead checks as for a strategy apply.
+
+FROM TICK DATA: two steps. daily() turns the ticks of ONE stock and ONE day into one number, feature() uses that number.
+
+    SOURCE = 'trades'                                      a ticks source of the page Data
+    def daily(t):                                          t = polars table [time, price, volume], sorted
+        return t['volume'].sum()
+    def feature(d, window):                                optional: without it the column is the number of the day
+        return d['day'].ts_mean(window)                    d['day'] = what daily() returned
 '''
 from pathlib import Path
 
@@ -47,6 +55,11 @@ def describe(name: str) -> tuple:
 def load_feature(path):
     '''Import a feature file and check its shape. Adds COLUMNS = {column name: window or None}.'''
     m = load_module(path)
+    m.PATH, m.SOURCE = Path(path), getattr(m, 'SOURCE', None)
+    if m.SOURCE and not callable(getattr(m, 'daily', None)):
+        raise ValueError(f'{Path(path).name}: SOURCE needs a function daily(t) that returns one number for one stock and one day')
+    if m.SOURCE and not hasattr(m, 'feature'):
+        m.feature = lambda d, window=None: d['day']
     if not callable(getattr(m, 'feature', None)):
         raise ValueError(f'{Path(path).name}: define a function feature(d) that returns a column')
     m.GROUP, m.DESCRIPTION = getattr(m, 'GROUP', 'custom'), getattr(m, 'DESCRIPTION', '')
@@ -70,11 +83,18 @@ def custom_features(folder: Path = FOLDER) -> "tuple[dict, dict, dict]":
             if col in busy:
                 raise ValueError(f'custom feature {col} needs itself (a loop between feature files)')
             busy.add(col)
+            before = panel._cols.pop('day', None)
             try:
+                if m.SOURCE:
+                    from src.lab import sources
+                    panel._cols['day'] = Column(panel, sources.day_values(m, panel.keys))
                 out = m.feature(panel) if w is None else m.feature(panel, w)
                 return Column(panel, to_series(panel, out, f'{m.NAME}.feature'))
             finally:
                 busy.discard(col)
+                panel._cols.pop('day', None)
+                if before is not None:
+                    panel._cols['day'] = before
         return make
 
     for f in sorted(Path(folder).glob('*.py')):

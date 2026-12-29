@@ -55,7 +55,7 @@ def edit(folder: Path, name: str, error_line: "int | None" = None, error_text: s
     if 'start' not in s or s.get('start_n') != s['n']:
         s['start'], s['start_n'] = s['code'], s['n']
     # the text given to the component stays the same while you type: if it changed, the cursor would jump
-    code = st_ace(value=s['start'], language='python', theme='tomorrow_night' if ui.P['mode'] == 'dark' else 'chrome', height=height, font_size=13,
+    code = st_ace(value=s['start'], language='python', theme='dracula' if ui.P['mode'] == 'dark' else 'solarized_light', height=height, font_size=13,
                   tab_size=4, wrap=True, auto_update=True, annotations=note, key=f'ace_{k}_{s["n"]}_{ui.P["mode"]}')
     s['code'] = code if code else s['code']
     now = (Path(folder) / f'{name}.py').read_text()

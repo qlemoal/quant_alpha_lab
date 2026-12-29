@@ -207,7 +207,14 @@ def test_a_member_of_a_book_is_what_its_own_report_says(ds, tmp_path):
     st = {'target_vol': 0.4, 'aum': 1e9}
     ids = [evaluate.evaluate(ds, write(tmp_path, f'm{w}', GOOD.replace('ts_sum(5)', f'ts_sum({w})')), st, log=lambda *a: None) for w in (4, 9)]
     book.save_book(ds, 'loud', {f'eval:{i}': 1 for i in ids}, settings=st)
-    m = next(b for b in book.books(ds) if b['name'] == 'loud')['report']['members']
+    before = ledger.count(ds.lab, ds.runs)['trials']
+    book.save_book(ds, 'loud', {f'eval:{i}': 1 for i in ids}, settings=st)                    # the same mix again: no new trial
+    assert ledger.count(ds.lab, ds.runs)['trials'] == before
+    B = next(b for b in book.books(ds) if b['name'] == 'loud')
+    m = B['report']['members']
+    r = m['corr'][0][1]
+    assert np.isclose(m['bets'], 2 / (1 + r)) and np.allclose(m['risk'], [0.5, 0.5])            # two equal members, by hand
+    assert [v[1] for v in book.verdict_book(B, 10)][3] == 'The members are different bets'
     own = [evaluate.read_json(ds.lab / 'evaluations' / i / 'result.json')['pnl']['metrics']['sharpe'] for i in ids]
     assert np.allclose(m['sharpe'], own, atol=0.02)
 

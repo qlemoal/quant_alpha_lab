@@ -1,10 +1,10 @@
-# Light, Apple-like theme for app/dashboard.py
+# Solarized Light. The Dark switch of the app sets Catppuccin Macchiato (app/ui.py). Theme for app/dashboard.py
 [theme]
 base = "light"
-primaryColor = "#0071E3"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F5F5F7"
-textColor = "#1D1D1F"
+primaryColor = "#268BD2"
+backgroundColor = "#FDF6E3"
+secondaryBackgroundColor = "#EEE8D5"
+textColor = "#073642"
 font = "sans serif"
 
 [server]

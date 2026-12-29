@@ -44,11 +44,13 @@ SHARES = [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75, 1.0]
 # =============================================================================
 
 def sources(ds: Dataset) -> dict:
-    '''{source: label} of everything that has weights.'''
+    '''{source: label} of everything that has positions. A strategy with several evaluations shows the version and the date.'''
     out = {f'book:{f.parent.name}': f'Book · {f.parent.name}' for f in sorted(ds.lab.glob('books/*/book.json'))}
-    for f in sorted(ds.lab.glob('evaluations/*/result.json'), key=lambda f: -f.stat().st_mtime):
-        if not f.parent.name.startswith('tmp_'):
-            out[f'eval:{f.parent.name}'] = f'Strategy · {f.parent.name}'
+    evals = [f for f in sorted(ds.lab.glob('evaluations/*/result.json'), key=lambda f: -f.stat().st_mtime) if not f.parent.name.startswith('tmp_')]
+    names = [f.parent.name.split('__')[0] for f in evals]
+    for f, n in zip(evals, names):
+        more = f' (version {f.parent.name.split("__")[1][:6]}, {datetime.fromtimestamp(f.stat().st_mtime):%d %b %H:%M})' if names.count(n) > 1 else ''
+        out[f'eval:{f.parent.name}'] = f'Strategy · {n}{more}'
     for f in sorted(ds.runs.glob('*/weights/weights.parquet'), reverse=True):
         out[f'run:{f.parents[1].name}'] = f'Pipeline run · {f.parents[1].name}'
     return out
@@ -295,7 +297,9 @@ def verdict(r: dict) -> list:
         ('pass' if g['p_all'] < 0.05 else 'warn' if g['p_all'] < 0.2 else 'fail', 'The gain is not luck',
          f'gain {g["value"]:+.2f}, 95% range {g["lo"]:+.2f} to {g["hi"]:+.2f}, p = {g["p_all"]:.3f} after {r["tried"]} candidate(s) tried on this book'),
         ('pass' if lo > 0 else 'warn', 'It holds out of sample', 'share chosen on one half, gain on the other: ' + ' and '.join(f'{c["gain"]:+.2f}' for c in r['cross'])),
-        ('pass' if sc > r['needed'] else 'fail', 'Worth its correlation', f'Sharpe {sc:+.2f}, needed {r["needed"]:+.2f} (= correlation {r["corr"]["daily"]:+.2f} x Sharpe of the book)'),
+        ('pass' if sc > r['needed'] else 'warn' if g['value'] > 0 and r['cost_saved'] > 0 else 'fail', 'Worth its correlation',
+         f'Sharpe {sc:+.2f}, needed {r["needed"]:+.2f} (= correlation {r["corr"]["daily"]:+.2f} x Sharpe of the book)'
+         + (f'. The gain then comes from trades that cancel: {r["cost_saved"]:+.1%} a year' if sc <= r['needed'] and g['value'] > 0 and r['cost_saved'] > 0 else '')),
         ('pass' if (a.get('alpha_t') or 0) > 2 else 'warn', 'Something the book does not have',
          f'alpha {a.get("alpha_ann") or 0:+.1%} a year after the book, t = {a.get("alpha_t") or 0:.1f} (want above 2)'),
         ('pass' if (mix['max_drawdown'] or 0) >= (base['max_drawdown'] or 0) - 0.005 else 'warn', 'The drawdown does not grow',
@@ -307,7 +311,7 @@ def verdict(r: dict) -> list:
 # 3. SAVED BOOKS
 # =============================================================================
 
-def save_book(ds: Dataset, name: str, parts: dict, note: str = '', settings: "dict | None" = None) -> str:
+def save_book(ds: Dataset, name: str, parts: dict, note: str = '', settings: "dict | None" = None, log=print) -> str:
     '''Save or change a book. Every earlier composition stays in book.json (history).'''
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,39}', name or ''):
         raise ValueError('a book name has letters, digits and _ only, and starts with a letter')
@@ -320,29 +324,69 @@ def save_book(ds: Dataset, name: str, parts: dict, note: str = '', settings: "di
         raise ValueError('the shares must add up to more than 0')
     flat = {k: round(v / total, 6) for k, v in flat.items() if v > 0}
     st = {**SETTINGS, **(settings or {})}
+    seen = [r for r in ledger.read(ds.lab) if r['what'] == 'blend' and {r.get('book'), r.get('cand')} == set(parts)]
+    if len(flat) > 1 and not seen:                       # "add a strategy" has counted its own mix already
+        ledger.write(ds.lab, 'book', ['+'.join(f'{k}@{v:.3f}' for k, v in sorted(flat.items()))], name=name)
+    log('[1/3] Add the positions of the members, scale to the target volatility')
     folder = ds.lab / 'books' / name
     old = read_json(folder / 'book.json', {})
     W = blend(ds, flat, st)
     folder.mkdir(parents=True, exist_ok=True)
     to_long(ds, W).write_parquet(folder / 'weights.parquet')
     end = ds.periods['holdout_start']
+    log('[2/3] Backtest the sum, with costs')
     r, t = simulate(to_long(ds, W), ds.prices, configs(st)[1])
     r, t = before(r, end), before(t, end, 'entry_date')
     r.write_parquet(folder / 'returns.parquet')
     rep = pnl_report(ds, r, t)
     rep['capacity'] = capacity(ds, to_long(ds, W), configs(st)[1], end)
+    log('[3/3] Backtest each member alone, to see who brings what')
     if len(flat) > 1:                                    # each member alone, on the days of the book, with the same vol target and gross cap
         solo = {}
         for s in flat:
             q, _ = simulate(to_long(ds, blend(ds, {s: 1.0}, st)), ds.prices, configs(st)[1])
             solo[s] = pd.Series(_net(q), index=pd.to_datetime(q['date'].to_numpy()))
         R = pd.DataFrame(solo).reindex(pd.to_datetime(r['date'].to_numpy())).fillna(0.0)
-        rep['members'] = {'corr': R.corr().to_numpy().tolist(), 'names': list(flat), 'sharpe': [_sharpe(R[s]) for s in flat]}
+        C, share = R.corr().to_numpy(), np.array(list(flat.values()))
+        part = share * (C @ share)                       # at equal volatility: share of the variance that each member brings
+        rep['members'] = {'corr': C.tolist(), 'names': list(flat), 'sharpe': [_sharpe(R[s]) for s in flat],
+                          'risk': (part / part.sum()).tolist(), 'bets': float(share.sum() ** 2 / part.sum())}
+        R.rename_axis('date').reset_index().to_parquet(folder / 'members.parquet')
+    else:
+        (folder / 'members.parquet').unlink(missing_ok=True)
     now = datetime.now().isoformat(timespec='seconds')
     write_json(folder / 'book.json', {'name': name, 'members': flat, 'settings': st, 'when': now, 'report': rep,
                                       'history': old.get('history', []) + [{'when': now, 'members': flat, 'note': note}]})
     (folder / 'holdout.json').unlink(missing_ok=True)       # another composition: its holdout is not opened yet
     return name
+
+
+def bets_text(bets: float, n: int) -> str:
+    '''Members that move against each other give more than n bets: say it in words, a count above n reads as a bug.'''
+    if bets > n:
+        return f'{n} members, {n} independent bets. They even hedge each other: together they move less than {n} unrelated strategies'
+    return f'{n} members count as {bets:.1f} independent bets'
+
+
+def verdict_book(B: dict, trials: int) -> list:
+    '''[(status, title, text)] for one book, alone.'''
+    from src.lab.evaluate import deflated
+    m, mm = B['report']['metrics'], B['report'].get('members')
+    lo, hi = m.get('sharpe_ci95') or (None, None)
+    dsr, x2 = deflated(B['report']['dsr'], trials), (m.get('sharpe_vs_cost_multiplier') or {}).get('2x') or 0
+    out = [('pass' if (lo or 0) > 0 else 'fail', 'It earns after costs', f'Sharpe {m["sharpe"]:+.2f}, 95% range {lo or 0:+.2f} to {hi or 0:+.2f}'),
+           ('pass' if dsr > 0.95 else 'warn', 'Better than the best luck', f'deflated Sharpe {dsr:.0%} after {trials} trials (want 95%)')]
+    if mm:
+        k = int(np.argmax(mm['sharpe']))
+        out += [('pass' if m['sharpe'] > mm['sharpe'][k] else 'warn', 'Better than its best member',
+                 f'book {m["sharpe"]:+.2f}, best member {mm["names"][k].split(":")[1].split("__")[0]} {mm["sharpe"][k]:+.2f}'),
+                ('pass' if mm['bets'] > 0.6 * len(mm['names']) else 'warn', 'The members are different bets',
+                 bets_text(mm['bets'], len(mm['names']))),
+                ('pass' if max(mm['risk']) < 0.6 else 'warn', 'No member owns the risk',
+                 f'largest share of the risk: {max(mm["risk"]):.0%}, {mm["names"][int(np.argmax(mm["risk"]))].split(":")[1].split("__")[0]}')]
+    beta = m.get('market_beta') or 0
+    return out + [('pass' if x2 > 0 else 'warn', 'It survives costs twice as high', f'Sharpe {x2:+.2f} at 2× costs'),
+                  ('pass' if abs(beta) < 0.1 else 'warn', 'It does not ride the market', f'market beta {beta:+.2f} (a 1% market move changes the capital by {beta:+.2f}%)')]
 
 
 def books(ds: Dataset) -> list:

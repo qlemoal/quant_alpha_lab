@@ -7,7 +7,8 @@ The TEST button: find the bugs of a strategy before you look at its performance.
     error          SIGN ...      your line    test, 3 cuts     a value          dates, ties    with the features
 
 NOTHING HERE USES A RETURN. So you may test 100 times: it is not a trial. (That is the point of the page.)
-The look-ahead test has one limit: it cannot see a file that you read yourself inside signal().
+The look-ahead test has one limit: it cannot see a file that you read yourself inside signal(). Connect the file on
+the page Data and use d.source(...): then the lab controls the dates.
 '''
 import time
 import traceback
@@ -204,6 +205,16 @@ def run_feature(ds: Dataset, path, progress=lambda *a: None) -> dict:
     try:
         m = load_feature(path)
         add(step, 'pass', f'Columns: {", ".join(m.COLUMNS)}')
+        if m.SOURCE:
+            from src.lab import sources
+            step = 'daily(t) runs on some days'
+            some = [r for r in sources.try_sample(m) if r[2] is not None]
+            if not some:
+                raise CheckFailed('daily(t) returned no value on 5 days spread over the history')
+            add(step, 'pass', '. '.join(f'{t} on {d}: {x:.4g}' for t, d, x in some[:3]))
+            step, t = 'Every day of the source', time.time()
+            df = sources.daily(m, print)
+            add(step, 'pass', f'{df.height:,} values, {df["ticker"].n_unique()} stocks, {df["date"].min()} to {df["date"].max()}, {time.time() - t:.0f} s')
         step, panel = 'No clash with a feature', ds.panel()
         clash = [c for c in m.COLUMNS if c in panel._names or (c in ds.custom[1] and ds.custom[1][c].NAME != m.NAME)]
         if clash:

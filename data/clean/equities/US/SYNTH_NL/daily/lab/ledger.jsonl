@@ -1,0 +1,18 @@
+{"when": "2026-12-24T10:49:42", "what": "strategy", "id": "momentum_12_1__4459035ad5", "name": "momentum_12_1"}
+{"when": "2026-12-24T10:49:44", "what": "strategy", "id": "reversal_in_volatile_stocks__c4dde15ad5", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:44", "what": "variant", "id": "reversal_in_volatile_stocks|c4dde1631708|days=3, vol_days=20", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:44", "what": "variant", "id": "reversal_in_volatile_stocks|c4dde1631708|days=3, vol_days=60", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:44", "what": "variant", "id": "reversal_in_volatile_stocks|c4dde1631708|days=5, vol_days=20", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:44", "what": "variant", "id": "reversal_in_volatile_stocks|c4dde1631708|days=10, vol_days=20", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:44", "what": "variant", "id": "reversal_in_volatile_stocks|c4dde1631708|days=10, vol_days=60", "name": "reversal_in_volatile_stocks"}
+{"when": "2026-12-24T10:49:55", "what": "strategy", "id": "low_volatility__784f0c5ad5", "name": "low_volatility"}
+{"when": "2026-12-24T10:49:55", "what": "variant", "id": "low_volatility|784f0c4a9471|days=20", "name": "low_volatility"}
+{"when": "2026-12-24T10:49:55", "what": "variant", "id": "low_volatility|784f0c4a9471|days=120", "name": "low_volatility"}
+{"when": "2026-12-24T10:49:56", "what": "strategy", "id": "linear_all_features__5320f65ad5", "name": "linear_all_features"}
+{"when": "2026-12-24T10:50:01", "what": "strategy", "id": "max_return__b123a05ad5", "name": "max_return"}
+{"when": "2026-12-24T10:50:06", "what": "strategy", "id": "illiquid_stocks__d98ffb5ad5", "name": "illiquid_stocks"}
+{"when": "2026-12-24T10:51:43", "what": "strategy", "id": "gbm_all_features__25978f5ad5", "name": "gbm_all_features"}
+{"when": "2026-12-24T10:52:51", "what": "book", "id": "eval:illiquid_stocks__d98ffb5ad5@0.333+eval:low_volatility__784f0c5ad5@0.333+eval:momentum_12_1__4459035ad5@0.333", "name": "core"}
+{"when": "2026-12-24T10:52:55", "what": "blend", "id": "eval:illiquid_stocks__d98ffb5ad5@0.333+eval:low_volatility__784f0c5ad5@0.333+eval:momentum_12_1__4459035ad5@0.333|eval:reversal_in_volatile_stocks__c4dde15ad5", "book": "book:core", "cand": "eval:reversal_in_volatile_stocks__c4dde15ad5"}
+{"when": "2026-12-24T10:52:59", "what": "blend", "id": "eval:illiquid_stocks__d98ffb5ad5@0.333+eval:low_volatility__784f0c5ad5@0.333+eval:momentum_12_1__4459035ad5@0.333|eval:gbm_all_features__25978f5ad5", "book": "book:core", "cand": "eval:gbm_all_features__25978f5ad5"}
+{"when": "2026-12-24T10:56:49", "what": "book", "id": "eval:gbm_all_features__25978f5ad5@0.500+eval:linear_all_features__5320f65ad5@0.500", "name": "same_bet_twice"}

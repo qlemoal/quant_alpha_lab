@@ -5,33 +5,44 @@ import streamlit as st
 import ui
 from ui import P, fmt
 
+from src.lab import book
+
 
 def drawdown(net: pd.Series) -> pd.Series:
     w = (1 + net).cumprod()
     return w / w.cummax().clip(lower=1) - 1
 
 
+def why_low_vol(rep: dict, settings: dict, weights) -> None:
+    '''One line when the volatility is far below the target, because the target positions sit at the leverage limit.'''
+    cap, vol = book.configs(settings)[0]['max_gross_leverage'], rep['metrics']['ann_vol']
+    if not cap or vol > 0.8 * settings['target_vol']:
+        return
+    g = pd.read_parquet(weights, columns=['date', 'weight']).assign(weight=lambda x: x['weight'].abs()).groupby('date')['weight'].sum()
+    at = float((g > 0.99 * cap).mean())
+    if at > 0.5:
+        ui.caption(f'<b>Why {vol:.1%} volatility and not {settings["target_vol"]:.0%}?</b> The positions hedge each other so well that {settings["target_vol"]:.0%} would need more than '
+                   f'{cap:g} $ of stocks per $ of capital. That limit stops it on {at:.0%} of the dates. The return is lower too, the Sharpe hardly changes.')
+
+
 def headline(rep: dict) -> None:
     m, t = rep['metrics'], rep['tail']
     lo, hi = m.get('sharpe_ci95') or (None, None)
-    k = st.columns(4) + st.columns(4)
-    k[0].metric('Sharpe, after costs', fmt(m['sharpe']), help=f'Return / risk, per year. 95% range {fmt(lo)} to {fmt(hi)} (block bootstrap)')
-    k[1].metric('Return per year', fmt(m['ann_return'], 'pct'), help='Compounded, after costs')
+    k = st.columns(8)
+    k[0].metric('Sharpe, net', fmt(m['sharpe']), help=f'Return / risk, per year. 95% range {fmt(lo)} to {fmt(hi)} (block bootstrap)')
+    k[1].metric('Return / year', fmt(m['ann_return'], 'pct'), help='Compounded, after costs')
     k[2].metric('Volatility', fmt(m['ann_vol'], 'pct'), help='Realised risk per year. Below the target: partial trading mixes old and new targets')
     k[3].metric('Max drawdown', fmt(m['max_drawdown'], 'pct'), help='Worst fall from a peak')
-    k[4].metric('Cost per year', fmt(m['cost_ann'], 'pct'), help='Spread, impact, commission and borrow')
-    k[5].metric('Turnover per year', f'{fmt(m["annual_turnover"])}×', help='One-way: how many times the capital is traded')
+    k[4].metric('Cost / year', fmt(m['cost_ann'], 'pct'), help='Spread, impact, commission and borrow')
+    k[5].metric('Turnover / year', f'{fmt(m["annual_turnover"])}×', help='One-way: how many times the capital is traded')
     k[6].metric('Sortino', fmt(t['sortino']), help='Like the Sharpe, but only the losses count as risk')
     k[7].metric('Bad day (1 in 20)', fmt(t['es95'], 'pct'), help='Average loss on the worst 5% of the days (expected shortfall)')
 
 
 def growth(r: pd.DataFrame, key: str) -> None:
     '''r: date index, columns gross_ret, cost, net, long_ret, short_ret.'''
-    f = ui.fig(360, y='.0%')
-    ui.line(f, r.index, (1 + r['gross_ret']).cumprod() - 1, 'before costs', 'orange', 1.5, 'dot')
-    ui.line(f, r.index, (1 + r['net']).cumprod() - 1, 'after costs', 'blue', 2.2)
-    ui.chart('Growth', f, 'Compounded return of the search period. The gap between the lines is what trading costs.',
-             'Look for a steady line. One jump that makes the whole result is an event, not a strategy. A long flat part at the end can mean that the effect is dead.', key=f'{key}_growth')
+    ui.growth({'after costs': (r['net'], 'blue'), 'before costs': (r['gross_ret'], 'orange')}, 'Growth of 100 $', 'Search period. The gap between the lines is what trading costs.',
+              'One jump that makes the whole result is an event, not a strategy. A long flat part at the end can mean that the effect is dead.', key)
 
 
 def under_water(net: pd.Series, rep: dict, key: str) -> None:
@@ -101,8 +112,8 @@ def factors(rep: dict, key: str) -> None:
 
 def costs(rep: dict, key: str) -> None:
     m, c = rep['metrics'], rep['costs']
-    a, b = st.columns(2)
-    with a:
+    g3 = ui.grid(3, f'{key}_costs')
+    with next(g3):
         x = ['before costs', 'spread', 'impact', 'commission', 'borrow', 'after costs']
         g = m['gross_return_simple_ann']
         f = ui.fig(290, y='.1%', hover='closest')
@@ -111,18 +122,23 @@ def costs(rep: dict, key: str) -> None:
                         connector=dict(line=dict(color=P['line'], width=1)), hovertemplate='%{x}: %{y:.2%}<extra></extra>')
         ui.chart('What trading takes', f, 'Return per year, from before to after costs (simple sum).',
                  '**Spread**: the price of trading now. **Impact**: your own trade moves the price, more when it is large against the daily volume (square-root law). **Commission**: the broker. **Borrow**: the fee to hold short positions.', key=f'{key}_water')
-    with b:
+    with next(g3):
         s = m['sharpe_vs_cost_multiplier']
         f = ui.fig(290, hover='closest', xt='cost, compared with the assumption')
         ui.line(f, [k.replace('x', '×') for k in s], list(s.values()), 'Sharpe', mode='lines+markers', marker=dict(size=9))
         ui.chart('What if costs are higher?', ui.zero(f), 'Sharpe with every cost multiplied by 0, 1, 2 and 3.', 'Cost models are optimistic. You want a positive Sharpe at 2×.', key=f'{key}_mult')
     if rep.get('capacity'):
-        t = rep['capacity']
-        f = ui.fig(280, hover='closest', xt='money managed')
-        ui.line(f, [fmt(r['aum'], 'usd') for r in t], [r['sharpe'] for r in t], 'Sharpe', mode='lines+markers', marker=dict(size=9), customdata=[r['ret_ann'] for r in t],
-                hovertemplate='%{x}: Sharpe %{y:.2f}, return %{customdata:.1%}<extra></extra>')
-        ui.chart('How much money can it hold?', ui.zero(f), 'Sharpe after costs for different amounts of money.', 'More money = larger trades = more impact. Where the line crosses zero, the strategy only pays its brokers. '
-                 'A fund looks at this number early: a Sharpe of 3 with 10 M$ is worth less than 1 with 5 B$.', key=f'{key}_cap')
+        with next(g3):
+            capacity(rep, key)
+
+
+def capacity(rep: dict, key: str) -> None:
+    t = rep['capacity']
+    f = ui.fig(280, hover='closest', xt='money managed')
+    ui.line(f, [fmt(r['aum'], 'usd') for r in t], [r['sharpe'] for r in t], 'Sharpe', mode='lines+markers', marker=dict(size=9), customdata=[r['ret_ann'] for r in t],
+            hovertemplate='%{x}: Sharpe %{y:.2f}, return %{customdata:.1%}<extra></extra>')
+    ui.chart('How much money can it hold?', ui.zero(f), 'Sharpe after costs for different amounts of money.', 'More money = larger trades = more impact. Where the line crosses zero, the strategy only pays its brokers. '
+             'A fund looks at this number early: a Sharpe of 3 with 10 M$ is worth less than 1 with 5 B$.', key=f'{key}_cap')
 
 
 def holdout(ds, kind: str, ident: str, res: dict, search: pd.Series) -> None:
@@ -153,9 +169,5 @@ def holdout(ds, kind: str, ident: str, res: dict, search: pd.Series) -> None:
     k[3].metric('Max drawdown', fmt(m['max_drawdown'], 'pct'))
     ui.checks([('pass' if ok else 'fail', t.split(':')[0].capitalize(), t.split(':', 1)[1].strip()) for ok, t in h['checks']])
     net = pd.Series(h['returns']['net'], index=pd.to_datetime(h['returns']['date']))
-    both = pd.concat([search, net])
-    f = ui.fig(340, y='.0%')
-    g = (1 + both).cumprod() - 1
-    ui.line(f, g.index[:len(search)], g.iloc[:len(search)], 'search')
-    ui.line(f, g.index[len(search):], g.iloc[len(search):], 'holdout', 'orange')
-    ui.chart('Search, then holdout', f, f'Opened on {h["when"][:10]}, look number {h["looks"]} on this dataset.', 'The slope of the two parts should look alike. A lower Sharpe is normal: the search period is where the idea was chosen.')
+    ui.growth({'search': (pd.concat([search, net]), 'blue')}, 'Search, then holdout', f'Opened on {h["when"][:10]}, look number {h["looks"]} on this dataset.',
+              'The slope of the two parts should look alike. A lower Sharpe is normal: the search period is where the idea was chosen.', f'hold_{ident}', split=net.index[0])

@@ -19,6 +19,7 @@ THE TWO AXES
 WAYS OUT, when an operator is missing
     d['x'].wide()      a pandas table, dates x tickers. Do what you want with pandas, numpy, scipy.
     d.from_wide(df)    back to a column.
+    d.source('us_prices', 'close', only='TLT')    data from outside this dataset (src/lab/sources.py, page Data)
     d.lazy             the raw polars LazyFrame (sorted by ticker, then date). signal(d) may also return a polars
                        expression, e.g. pl.col('logret').rolling_max(21).over('ticker').
 
@@ -80,6 +81,12 @@ class Panel:
         long = (pl.from_pandas(df.rename_axis('date').reset_index()).unpivot(index='date', variable_name='ticker', value_name='v')
                 .with_columns(pl.col('date').cast(self.keys.schema['date']), pl.col('v').cast(pl.Float64)))
         return Column(self, self.keys.join(long, on=['date', 'ticker'], how='left', maintain_order='left')['v'])
+
+    def source(self, name: str, column: str, only: "str | None" = None) -> 'Column':
+        '''A column of a connected table or of another dataset: the last value known at the close of each day.
+        only='TLT': take one series of the table and give it to every stock.'''
+        from src.lab import sources
+        return Column(self, sources.as_of(self.keys, name, column, only))
 
     def where(self, condition, yes, no) -> 'Column':
         '''yes where the condition is true, no elsewhere (columns or numbers).'''
