@@ -48,7 +48,7 @@ if period == 'holdout':
             'is widened for every look. Compare ideas on the search period; open the holdout only to confirm one.')
 
 table = runs_table(runs_dir, period)
-with_bt = table.loc[table['period'] != '—', 'run'].tolist()
+with_bt = [r for r in table.loc[table['period'] != '—', 'run'] if (runs_dir / r / 'backtest' / 'returns.parquet').exists()]    # not in a fresh clone
 if 'run' not in st.session_state or st.session_state.run not in with_bt:
     st.session_state.run = with_bt[0] if with_bt else None
 

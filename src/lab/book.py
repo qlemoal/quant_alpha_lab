@@ -390,4 +390,4 @@ def verdict_book(B: dict, trials: int) -> list:
 
 
 def books(ds: Dataset) -> list:
-    return [read_json(f) for f in sorted(ds.lab.glob('books/*/book.json'))]
+    return [read_json(f) for f in sorted(ds.lab.glob('books/*/book.json')) if (f.parent / 'returns.parquet').exists()]

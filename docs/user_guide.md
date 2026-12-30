@@ -10,6 +10,24 @@ conda activate quantlab311
 
 ---
 
+## 0. The app
+
+```bash
+python scripts/demos/build_demo.py       # first time only: synthetic market, example strategies and books
+streamlit run app/dashboard.py
+```
+
+| Menu | Page | What you do there |
+|---|---|---|
+| Data | Data sources, Features | connect files, write a feature |
+| Strategy | Design, Report | write → test → evaluate (1 trial) → read |
+| Book | My books, Build, Add a strategy | choose → share → build (1 trial) → read → add or refuse |
+| More | Guide, Runs | worked examples, the pipeline runs |
+
+Each step with its method and its reason: open [index.html](index.html) in a browser. The rest of this file is about the pipeline (stages 01 to 09).
+
+---
+
 ## 1. The workflow
 
 ```

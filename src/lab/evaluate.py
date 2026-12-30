@@ -456,6 +456,7 @@ def open_holdout(ds: Dataset, ident: str, weights: pl.DataFrame, settings: dict,
 
 
 def evaluations(lab: Path) -> list:
-    '''Every saved result, newest first.'''
-    rows = [read_json(f) for f in Path(lab).glob('evaluations/*/result.json') if not f.parent.name.startswith('tmp_')]
+    '''Every saved result, newest first. A fresh git clone has result.json but not the big files: such a result is left out.'''
+    rows = [read_json(f) for f in Path(lab).glob('evaluations/*/result.json')
+            if not f.parent.name.startswith('tmp_') and (f.parent / 'returns.parquet').exists()]
     return sorted(rows, key=lambda r: r['when'], reverse=True)

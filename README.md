@@ -1,125 +1,283 @@
 # quant_alpha_lab
 
-**A research lab for cross-sectional equity long-short strategies, built to answer one question honestly:**
+### Is this strategy skill, or luck?
 
-> *If a strategy says PASS, would I paper-trade it?*
+A research lab for equity long-short strategies. It takes **one idea** from raw prices to a **portfolio of strategies**, and at each step it tries to prove that the idea does not work. What survives is worth a paper trade.
 
-It goes from raw prices to a dollar- and beta-neutral book, and judges it after costs, on 3 years the model never saw. Every way to fool signal evaluation that I know of has a guard, a test, or a printed warning.
+**Quentin Le Moal** · PhD in Mathematics (Quantitative Finance), EPFL · looking for a **Quantitative Researcher** role in Switzerland
+[qs.lemoal@gmail.com](mailto:qs.lemoal@gmail.com) · [LinkedIn](https://www.linkedin.com/in/qlemoal/)
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/map-dark.svg">
+  <img alt="Map of the lab. Data: sources, clean, universe, features. Strategy: write, test, evaluate, read. Book: choose, share, build, read, add. Two guards: the ledger and the holdout." src="docs/images/map-light.svg" width="100%">
+</picture>
 
-## About
+**Go to:** [Four things to look at](#four-things-to-look-at) · [Design a strategy](#1-design-a-strategy) · [Build a book](#2-build-a-book) · [Add a strategy](#3-add-a-strategy-to-the-book) · [Other ways to work](#4-other-ways-to-work) · [Proof](#can-you-trust-the-lab) · [Methods](#methods-where-and-why) · [Limits](#what-it-cannot-say-yet) · [Run it](#run-it)
 
-**Quentin Le Moal** · PhD in Mathematics (Quantitative Finance), EPFL · Seeking a **Quantitative Researcher** role in Switzerland
-📧 qs.lemoal@gmail.com · 🔗 [LinkedIn](https://www.linkedin.com/in/qlemoal/)
+> **The same tour, interactive:** open [`docs/index.html`](docs/index.html) in a browser. It has 35 steps with a diagram, the method, the reason and the trap of each one.
 
-> **How to read this repo.** This is a research project, not a product.
-> Since stage 04, the code is LLM-generated; the logic and the bug detection are human ([section 12](#12-design-principles)).
-> **No performance number on real data is quoted here** ([section 9](#9-status)). The numbers below come from the synthetic market, where the truth is known.
-
----
-
-## 1. In 30 seconds
-
-The whole process on one visual page: [docs/project_map.html](docs/project_map.html) (open it in a browser).
-
-```
- prices ──> features ──> signals ──> SELECT ──> COMBINE ──> risk model ──> weights ──> BACKTEST ──> CHECKLIST
- (01-02)     (03)         (04)       (05)        (06)         (07)          (08)        (09)         (end)
-                                      │           │                                      │
-                          is it luck? ┘           └ one honest score        after costs, ┘
-                          (bootstrap,               (purged CV,             on the holdout,
-                           Romano-Wolf,              out-of-fold)           for every look
-                           every trial counted)                             at the holdout
-```
-
-| | |
-|---|---|
-| **Universe** | US equities, daily bars. Yahoo S&P 500 by default; CRSP (with dead stocks) and vendor files supported |
-| **Target** | Return over the next 20 trading days, open to open, from the day after the signal |
-| **Signals** | Reversal (5 to 20 days), momentum (60 to 252 days, and 12-1), volatility, liquidity, beta. Each has a sign fixed **before** the data is seen |
-| **Selection** | Daily rank IC, studentized stationary block bootstrap, Romano-Wolf step-down, Bonferroni over earlier runs |
-| **Combination** | Signals averaged by family, then a non-negative Elastic Net with the one-SE rule, tuned by purged and embargoed combinatorial CV (CPCV) |
-| **Risk model** | Marchenko-Pastur cleaned correlation, Ledoit-Wolf shrinkage, Louvain clusters |
-| **Portfolio** | Dollar- and beta-neutral, cluster caps, 10% volatility target, gross leverage ≤ 4, partial trading toward the target |
-| **Costs** | Half-spread + square-root impact + commission + borrow fee on the shorts |
-| **Verdict** | A 5-line checklist. All must pass |
+> **Read this first.** The numbers on this page come from a **synthetic market** (300 stocks, 10 years), where I planted the effects and know the true answer. A Sharpe of 4 means "the lab finds what is there". It is not a promise. I quote **no result on real data**, because free data contain only the companies that survived.
 
 ---
 
-## 2. Why trust a PASS
+## Four things to look at
 
-A backtest can lie in many ways. Each line below is one of them, and what the lab does about it.
-
-| Danger | Guard | Where |
+| | What | Why it matters |
 |---|---|---|
-| **Look-ahead**: a feature uses tomorrow's data | Signal at the close of t, trade at the open of t+1, label from the same open. A test cuts the prices at a date and checks that no earlier feature changes | `tests/test_features.py` |
-| **Overlapping labels** make a t-stat too large | Studentized block bootstrap. On simulated noise it says "significant" 5% of the time at 5% (Newey-West: 9% to 22%) | `scripts/research/calibrate_tests.py` |
-| **Many signals tested**, the best one is lucky | Romano-Wolf over the signals of the run (it uses their real correlation) | stage 05 |
-| **Many runs**, you keep the one that worked | Every earlier signal is counted **from the runs folder**, not from memory | `src/evaluation/trials.py` |
-| **A signal with no story** | Each family has a prior sign and a paper. A wrong sign or no prior is rejected | `src/signals/priors.py` |
-| **Overfit combiner** | Purged and embargoed CPCV, out-of-fold scores, few inputs, non-negative weights, one-SE rule | stage 06 |
-| **Holdout reused** until it says yes | The holdout Sharpe range is widened for **every** run that looked at it (Bonferroni) | stage 09 |
-| **Sharpe interval too narrow** | Block bootstrap of the daily net returns: fat tails and autocorrelation kept | stage 09 |
-| **Costs ignored** | Spread, impact, commission and borrow fee. The Sharpe at 2× costs must stay above 0 | stage 09 |
-| **A lucky parameter** | Plot the IC against the window and the horizon: a plateau, not a spike. A window picked from the plot is a new trial | `scripts/research/ic_profile.py` |
-| **Factor bet disguised as alpha** | Clusters and unintended styles projected out; the P&L regressed on style portfolios | stages 08, 09 |
-| **One lucky test period** | Walk-forward: select and fit again every year | `walk_forward.py` |
-| **Market bet disguised as alpha** | Beta-neutral book. The realised beta must be within ±0.1 | stages 08, 09 |
-| **Survivorship bias** | Dead stocks supported (CRSP), point-in-time universe, delisting return booked in labels and P&L | `docs/survivorship.md` |
-| **The machine itself is broken** | A synthetic market with planted effects must be found; cheating signals (known IC) must be found; placebo signals (pure noise) must be rejected | `docs/synthetic_market.md` |
-
-**The final checklist** (end of `run_experiment.py`, synthetic market):
-
-```
- CHECKLIST: would you paper-trade this?
- [PASS] not luck in the search period   6 signal(s) pass the 3 gates of 05
- [PASS] predicts the holdout            IC +0.071
- [PASS] skill after costs               Sharpe +3.12, range +1.5 to +4.7 (95%, widened for 3 holdout looks)
- [PASS] survives higher costs           Sharpe +2.33 if all costs were twice the assumption
- [PASS] market neutral                  beta +0.03
- [PASS] ALL CHECKS PASS: a candidate for paper trading (live prices, no money) before real money
-```
+| **1** | On pure noise, my test says "real" about **4%** of the time. The usual Newey-West test says it up to **22%** of the time | I test the test before I use it · [proof](#can-you-trust-the-lab) |
+| **2** | A strategy with a Sharpe of **0.3** alone moves the book from **4.20 to 4.44**. The lab also says why: cancelled trades, not new alpha | The question of a multi-strategy fund is "is the book better with it?" · [example](#3-add-a-strategy-to-the-book) |
+| **3** | Boosted trees have a Sharpe of **3.6**, and the report still warns: a linear regression predicts as well | A complex model must earn its place · [machine learning](#4-other-ways-to-work) |
+| **4** | One command builds everything again on a new computer, with the **same Sharpe ratios** | A result that nobody can repeat is not a result · [run it](#run-it) |
 
 ---
 
-## 3. The one rule: no look-ahead
+## 1. Design a strategy
 
-```
- day:       t                t+1                              t+1+h
-            |                 |                                 |
- data up to |  features,      | trade at this open              | label ends here
- this close |  signal, weights|                                 |
-            +-----------------+---------------------------------+
-                              label = log(open[t+1+h]) - log(open[t+1])
+*One idea, alone. Is it real, and does it earn?*
+
+| Step | You | The lab | Why |
+|---|---|---|---|
+| **1 Write** | One Python file: a reason, a direction, a paper, a function `signal(d)` | Shows the features you can use | A direction chosen after the result always "works" |
+| **2 Test** | Press *Test*, as often as you like | 8 checks for bugs. It cuts the later data and looks if an old value changes | Finds look-ahead. No performance is shown, so it is not a trial |
+| **3 Evaluate** | Press *Evaluate* | Writes the trial in the ledger, **then** computes the results | You cannot look first and forget to count |
+| **4 Read** | Stop, change it, or keep it | One line per check, with the number and the limit | The same rules for all ideas |
+
+A complete strategy is this short:
+
+```python
+FAMILY, SIGN = 'momentum', +1                      # a high past return is good
+INTUITION = 'Investors react too slowly to news.'
+REFERENCE = 'Jegadeesh and Titman (1993)'
+
+def signal(d):
+    return d['logret'].ts_sum(231).ts_lag(21)      # the return from 252 to 21 days ago
 ```
 
-- A feature at date t uses data up to the **close of t**. Nothing later.
-- The trade is at the **open of t+1**. The label starts at the same open. Signal, label and P&L use one clock.
-- Labels of neighbour days overlap by h − 1 days. Every test accounts for it: block bootstrap in 05, purge and embargo in 06.
+What happens when you press *Evaluate*:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/evaluate-dark.svg">
+  <img alt="Evaluate: the file, then the ledger, then the score. Two questions: does it predict, does it earn." src="docs/images/evaluate-light.svg" width="100%">
+</picture>
+
+Prediction and money are **two different questions**. In this example the reversal signal predicts well, but it changes its mind each week. The costs take almost all of its return.
 
 ---
 
-## 4. Which number can I trust?
+## 2. Build a book
 
-```
- |<──────────── SEARCH (about 20 years) ────────────>|<─ GAP ─>|<──── HOLDOUT (756 dates, 3 years) ────>|
-   05 selects signals                                  37 days    never used to select, tune or fit
-   06 tunes the Elastic Net, scores out-of-fold        (embargo)  THE NUMBER THAT COUNTS
-```
+*Many ideas, one portfolio.* A book is a portfolio of strategies.
 
-| Period | What the score is | Quote it? |
+| Step | You | The lab | Why |
+|---|---|---|---|
+| **1 Choose** | Tick strategies that are already evaluated | Freezes their code | A book page never changes a strategy |
+| **2 Share** | Give each one a share of the risk | Shows correlations and independent bets. **It hides the Sharpe** | Else you tune the shares until the past looks good |
+| **3 Build** | Press *Build* (1 trial) | Adds the positions, then runs one new backtest of the sum | Opposite trades cancel, so the costs are lower |
+| **4 Read** | Look at risk, costs and drawdowns | Shows who brings the return and who brings the risk | Two strategies can be one bet |
+
+From a score to positions, each week:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/weights-dark.svg">
+  <img alt="From a score to a book: score, balance, neutralise, scale, trade 25 percent, pay costs." src="docs/images/weights-light.svg" width="100%">
+</picture>
+
+The page of the example book, `core` (momentum + low volatility + illiquidity, one third of the risk each):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-book-dark.jpg">
+  <img alt="Screenshot of the app: the book page with its key numbers, checks, growth and members" src="docs/images/app-book-light.jpg" width="100%">
+</picture>
+
+---
+
+## 3. Add a strategy to the book
+
+*Is the book better with it?* A weak strategy that earns at other times can be worth more than a strong one that repeats the book.
+
+| Step | Question | Method |
 |---|---|---|
-| Search | Out-of-fold. The model never trained on the row, but it trained on blocks before AND after it. Hyper-parameters were picked on these folds. | Only as a development number |
-| Gap | Final model, too close to the search period (labels overlap) | No |
-| **Holdout** | Final model, on dates it never saw | **Yes** |
+| **1** | How good must it be? | Needed Sharpe = correlation with the book × Sharpe of the book |
+| **2** | How much of it? | Backtest with costs for 12 shares from 0% to 100%. The lab takes half of the best share |
+| **3** | Is the gain luck? | Paired block bootstrap: the same days for both, so the common noise cancels |
+| **4** | Does it hold out of sample? | Choose the share on one half of the history, measure the gain on the other half |
+| **5** | Add or refuse? | You decide. The old version of the book is kept |
 
-- **Why 3 years:** the 95% range of a Sharpe ratio is about ±1.96 / √years: ±1.1 on 3 years, ±2.0 on 1 year.
-- **Read the holdout once per idea.** If you change something because of it, it becomes search data. The registry counts each look and widens the range.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/add-dark.svg">
+  <img alt="Sharpe of the book against the share of risk given to reversal: 4.20 alone, 4.44 with 10 percent, 0.29 for reversal alone" src="docs/images/add-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/growth-dark.svg">
+  <img alt="Growth of 100 dollars on a logarithmic axis for the book, the new strategy and both together" src="docs/images/growth-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>See this page in the app</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-add-dark.jpg">
+  <img alt="Screenshot of the app: add a strategy to a book, with six checks and a comparison table" src="docs/images/app-add-light.jpg" width="100%">
+</picture>
+
+</details>
 
 ---
 
-## 5. Quick start
+## 4. Other ways to work
+
+<details>
+<summary><b>Data and features</b>: from files to measurements, with the right clock</summary>
+
+<br>
+
+| Step | What happens | The trap it avoids |
+|---|---|---|
+| **Connect** a table or tick files | One entry in `config/sources.json`. The files are never copied and never changed | The same ticker for another company (DD was DuPont in 2006) |
+| **Set the clock** | `lag_days` = days between the date in the file and the day you could read it | A balance sheet of March used in March, but published in May |
+| **Write a feature** | One function `feature(d, window)`, tested like a strategy | Cleaning with the mean of the full history, which contains the future |
+| **Use ticks** | `SOURCE` + `daily(t)`: the trades of one day become one number | The jump between bid and ask, which looks like volatility |
+
+Example: [`custom_features/realised_vol.py`](custom_features/realised_vol.py) measures volatility from every trade of 87 US stocks, 2004 to 2008. The tick files are not in this repository.
+
+</details>
+
+<details>
+<summary><b>Machine learning</b>: did I need it?</summary>
+
+<br>
+
+| Step | Method | Why |
+|---|---|---|
+| **Inputs** | Each feature becomes a rank inside its date | The model must compare stocks, not guess the market |
+| **Fit** | A new model each year, on earlier years only, with a gap of 37 days | This is how a model lives in production |
+| **Choose** | Purged cross-validation, then the simplest model within one standard error of the best | The difference between good models is smaller than its error |
+| **Compare** | A linear regression gets the same data and the same calendar | Here: rank IC 0.064 for the trees, 0.069 for the straight line, p = 0.82. **The trees are not needed** |
+| **Open the box** | Permutation importance, shape of each effect | If you cannot explain it, you will not know when it stops |
+
+</details>
+
+<details>
+<summary><b>The pipeline</b>: the full machine in nine scripts</summary>
+
+<br>
+
+| Stage | Question | Method |
+|---|---|---|
+| **01-03** Data, universe, features | Who was there on that date? | Point-in-time universe, delisting returns, survivorship audit |
+| **04** Signals | Which measurements become opinions? | z-score inside the date, `tanh` against extreme values |
+| **05** Select | Which signals are not luck? | Rank IC, block bootstrap, Romano-Wolf, earlier runs counted |
+| **06** Combine | How do I make one score? | Family averages, Elastic Net with weights ≥ 0, purged CPCV (45 folds) |
+| **07** Risk model | Which stocks move together? | Marchenko-Pastur, Ledoit-Wolf, Louvain clusters |
+| **08** Weights | Which risks do I refuse? | Projection on zero market, cluster and unwanted style exposure |
+| **09** Backtest | Would I paper-trade this? | Drift, partial trading, four costs, checklist on the holdout |
+
+One card per stage (problem, solution, why, how): [`docs/methodology.md`](docs/methodology.md). Commands and settings: [`docs/user_guide.md`](docs/user_guide.md).
+
+</details>
+
+<details>
+<summary><b>The final exam</b>: three locked years</summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/clock-dark.svg">
+  <img alt="The clock: signal at the close of day t, trade at the open of day t+1. The years: search period, 37 days of gap, three years of holdout." src="docs/images/clock-light.svg" width="100%">
+</picture>
+
+- The app shows nothing from the last 756 days until you open them, and it writes the look down first.
+- The 95% error of a Sharpe on 3 years is about ±1.1. After 3 looks it is ±1.4, after 10 looks ±1.6.
+- So a holdout that you open again and again can never give a clear PASS.
+
+</details>
+
+---
+
+## Can you trust the lab?
+
+A judge must be tested too.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/proof-dark.svg">
+  <img alt="Left: false alarms on noise for three tests. Right: 3 of 4 cheating signals admitted, 0 of 20 random signals, 3 of 15 usual signals." src="docs/images/proof-light.svg" width="100%">
+</picture>
+
+| Check | What must happen | Result |
+|---|---|---|
+| **Noise** | A 5% test is wrong about 5% of the time | 3.7% to 4.3% (Newey-West: 8.7% to 22.0%) |
+| **Placebo and cheat signals** | Random signals are refused, signals built from the future are found | 0 of 20 admitted, 3 of 4 found |
+| **A market with a known answer** | The planted effects are found | Momentum, reversal and illiquidity: yes. Low volatility: missed, too weak for the test |
+| **The locked years** of that market | The score still predicts | Rank IC 0.071, Sharpe 3.22 after costs [1.96, 4.48], beta 0.02 |
+| **Costs** | Still positive if my cost assumption is wrong by 2× | Sharpe 2.14 |
+| **Known bugs** | Each one has a test | About 350 tests |
+
+<details>
+<summary><b>Bugs found by review, and the guard for each</b></summary>
+
+<br>
+
+Several of them made a result look better than it was.
+
+| # | What was wrong | Effect | Guard |
+|---|---|---|---|
+| 1 | The label shift ran over the whole table, not per stock | The end of each stock held the prices of the next one | regression test, and stage 04 stops |
+| 2 | Sharpe of overlapping 20-day returns × √252 | Too large by about √20 | `test_performance` |
+| 3 | Drawdown on a sum of overlapping returns | Wrong by a large factor | `test_performance` |
+| 4 | Selection used the holdout | The exam was known in advance | one search-period rule for 05 and 06 |
+| 5 | The gates had unknown false-alarm rates | Up to 22% instead of 5% | `test_bootstrap`, `calibrate_tests.py` |
+| 6 | One model scored its own training years | In-sample scores looked too good | out-of-fold scores, `test_en_combiner` |
+| 7 | The shrunk correlation was used as a covariance | Risk target wrong by a large factor | diagonal = variance test |
+| 8 | Ledoit-Wolf intensity without the division by N | The matrix became the identity | `test_covariance` |
+| 9 | Wrong OAS formula | Almost no shrinkage | test against scikit-learn |
+| 10 | Dollar volume used the dividend-adjusted close | Old liquidity too small | `test_dollar_volume_uses_the_raw_close` |
+| 11 | `SELECT DISTINCT` kept almost equal rows | Two rows for one stock and day | `test_prices_etl` |
+| 12 | Tickers with a dot were not converted | BRK.B and BF.B missing | `test_to_yahoo_symbol` |
+| 13 | NaN labels passed the null filter | Holdout IC was NaN | filters and a test |
+| 14 | The last return of a dead stock was never booked | Long positions avoided the crash | `test_weights_backtest` |
+| 15 | Sharpe range computed with the annual Sharpe | Range about 2× too wide at Sharpe 3 | bootstrap, test against Lo (2002) |
+| 16 | Log returns averaged across stocks | About 10% error on the return of one day | simple returns for all money |
+
+</details>
+
+---
+
+## Methods, where and why
+
+| Problem | Method | Why this one | Code |
+|---|---|---|---|
+| Neighbour days share 19 of 20 days of return | Studentized stationary block bootstrap, Politis-White length | Keeps the memory of the data. A t-test ignores it | [`bootstrap.py`](src/evaluation/signals/bootstrap.py) |
+| The best of many signals is lucky | Romano-Wolf step-down | Uses the real correlation of the signals. Bonferroni is too strict for near copies | [`selection.py`](src/evaluation/signals/selection.py) |
+| The tries of last month | Append-only ledger, p × all trials | A person forgets, a file does not | [`ledger.py`](src/lab/ledger.py), [`trials.py`](src/evaluation/trials.py) |
+| The best of many Sharpe ratios | Deflated Sharpe ratio | Compares with the best of N lucky books | [`dsr.py`](src/evaluation/signals/dsr.py) |
+| Leaks in cross-validation | Combinatorial purged CV with an embargo | A random split puts the answer in the training data | [`cpcv.py`](src/validation/cpcv.py) |
+| Signals that are near copies | Family averages, then a non-negative Elastic Net | Few parameters, and the sign keeps its economic meaning | [`family_combiner.py`](src/models/family_combiner.py) |
+| 300 stocks, 252 days: a noisy correlation matrix | Marchenko-Pastur cleaning, then Ledoit-Wolf | Keeps only the eigenvalues above the noise limit | [`correlation_cleaning.py`](src/risk/correlation_cleaning.py) |
+| Groups of similar stocks | Louvain clusters, after the market mode is removed | Needs no sector codes and no number of groups | [`clustering.py`](src/risk/clustering.py) |
+| Hidden bets | Projection on zero exposure | The smallest change of the book that removes them | [`factors.py`](src/portfolio/factors.py) |
+| Trading costs | 3 bps half-spread, √-impact, 1 bp commission, 50 bps borrow. Trade 25% of the way each week | A signal that looks 20 days ahead does not need a full trade every 5 days | [`costs.py`](src/portfolio/costs.py), [`weights_backtest.py`](src/portfolio/weights_backtest.py) |
+
+---
+
+## What it cannot say yet
+
+| Limit | Effect | Next step |
+|---|---|---|
+| No clean real data | Yahoo has only the survivors, so results are too good | Run on CRSP (the import is written, not tested on a live account) |
+| Costs are assumptions | The Sharpe can be wrong | I show the Sharpe at 2× costs. Real fills would replace the guess |
+| No size, value or sector data | A part of the alpha can be a known factor | Needs market caps and accounts |
+| One flat borrow fee, no financing cost | Hard-to-borrow stocks cost more | A fee per stock |
+| Work outside the lab is not counted | A notebook can hide a trial | Discipline |
+| Nothing runs live | A backtest is not trading | Paper trading, with rules written before the first day |
+
+A longer review, with what a professional desk does that this lab does not: [`docs/trust_review.md`](docs/trust_review.md).
+
+---
+
+## Run it
+
+Python 3.11 or later. No download of market data, no account.
 
 ```bash
 git clone https://github.com/qlemoal/quant_alpha_lab.git
@@ -127,262 +285,82 @@ cd quant_alpha_lab
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 
-# Once per dataset
-python scripts/pipeline/01_download_data.py      # Wikipedia + Yahoo (needs network)
-python scripts/pipeline/02_etl_prices.py         # clean prices      -> ohlcv.parquet
-python scripts/pipeline/02b_build_universe.py    # investable stocks on each date
-python scripts/pipeline/03_build_features.py     # features          -> features.parquet
-
-# Once per idea: stages 04 to 09, a new --tag each time
-python scripts/pipeline/run_experiment.py --date 2026-12-02 --tag my_idea
-python scripts/pipeline/run_experiment.py --date 2026-12-02 --tag my_idea --brief   # numbers and verdicts only
-
-pytest -q                                        # about 300 tests, under a minute
+python scripts/demos/build_demo.py      # the market, 7 strategies, 3 books
+streamlit run app/dashboard.py          # the app
+pytest -q                               # the tests
 ```
 
-**Test the machine before you trust it:**
+<details>
+<summary><b>More commands</b>: the same work without the app, the pipeline, the checks of the machine</summary>
 
 ```bash
-python scripts/demos/run_synthetic_reference.py      # synthetic market with planted effects, 02 to 09, compared with golden numbers
-python scripts/pipeline/run_experiment.py --date 2026-12-02 --tag cheat_placebo --cheat --placebo
+# Strategies and books from a terminal. The ledger counts these too
+python -m src.lab.cli test     momentum_12_1 --dataset SYNTH_NL
+python -m src.lab.cli evaluate momentum_12_1 --dataset SYNTH_NL
+python -m src.lab.cli addvalue --book book:core --cand eval:ID --dataset SYNTH_NL
+
+# Check the machine
+python scripts/demos/run_synthetic_reference.py      # stages 02 to 09, compared with golden numbers
+python scripts/research/calibrate_tests.py           # false alarms on noise
 python scripts/demos/survivorship_lab.py             # the same market with and without its dead stocks
+
+# The pipeline on Yahoo data (survivors only: good to learn, not to conclude)
+python scripts/pipeline/01_download_data.py
+python scripts/pipeline/02_etl_prices.py
+python scripts/pipeline/02b_build_universe.py
+python scripts/pipeline/03_build_features.py
+python scripts/pipeline/run_experiment.py --date 2026-12-30 --tag my_idea
+
+# Draw the images of this page and docs/index.html again
+python scripts/demos/build_docs.py
 ```
 
-| Benchmark | What is added | What must happen |
-|---|---|---|
-| `--placebo` | 20 signals of pure noise (true IC = 0) | 05 rejects them: about 1 in 20 passes a single test at 5% by chance, but the chance that ANY passes Romano-Wolf is below 5% |
-| `--cheat` | future return + slow noise, known IC 0.01 to 0.05 | 05 finds the strong ones. Shows what Sharpe a known IC gives after costs |
+</details>
 
-What to change, where, and in what range: **[docs/user_guide.md](docs/user_guide.md)**. Why each stage exists: **[docs/methodology.md](docs/methodology.md)**.
+<details>
+<summary><b>Where is what</b></summary>
+
+```
+app/                the Streamlit app: data | strategy | book | guide
+strategies/         one file = one idea
+custom_features/    one file = one measurement
+src/
+  lab/              engine of the app: test, evaluate, ML, book, ledger
+  evaluation/       IC, bootstrap, Romano-Wolf, deflated Sharpe, trial counting
+  risk/             correlation cleaning, covariance, clusters, weights
+  portfolio/        backtest, costs, factor neutrality
+  models/  validation/  signals/  features/  universe/  data/
+scripts/
+  pipeline/         stages 01 to 09, run_experiment.py, walk_forward.py
+  demos/            demo, synthetic reference, survivorship lab
+  research/         test calibration, IC profiles, overnight split, model comparison
+tests/              one test for each bug above, and simulations with a known truth
+docs/               index.html (the tour), methodology, user guide, selection, survivorship, trust review
+```
+
+</details>
 
 ---
 
-## 6. Stage by stage
+## How it was made
 
-Each stage: what it does, **why**, and the **guard** that stops a silent error.
+I designed the project and I made every research decision: the questions, the methods, the priors, the limits. I also looked for the bugs. From stage 04 on, **a language model wrote most of the code**. I wrote [`correlation_cleaning.py`](src/risk/correlation_cleaning.py) by hand, to understand every line of it.
 
-### 01 to 03 · Data and features
+So I trust the code only where something can prove it wrong: a simulation with a known truth, a second implementation, or a test for a bug that really happened.
 
-```
- Yahoo / CRSP / vendor CSV ──> 02 clean: one row per (ticker, date), open_adj = open × close / close_raw
-                                   └──> 02b universe: who was investable on each date (top N by dollar volume)
-                                   └──> 03 features: mom{w}, mom252_21 (12-1), vol{w}, beta{w}, log_adv{w}
-```
+<details>
+<summary><b>References</b></summary>
 
-- **Why `open_adj`:** we trade at the open, so the open must be on the same adjusted scale as the close. If not, open-to-open returns jump at each dividend.
-- **Why 12-1 momentum** (`mom252_21`): the return from 12 months ago to 1 month ago. The last month is left out because short-term reversal lives there and pulls the other way (Jegadeesh-Titman 1993, Carhart 1997).
-- **Guard:** each dropped row is counted by reason. The no-look-ahead test. The script stops on duplicates, bad prices, NaN or inf.
-
-### 04 · Signals
-
-```
- feature ──> clean (NaN, inf → null) ──> transform across the stocks of the SAME date ──> signal
-             transforms: zscore_tanh, zscore_clip, rank, decile
-```
-
-- **Why cross-sectional:** the book bets on the order of stocks on one date, not on the market level.
-- **Guard:** 04 never measures a return prediction. The holdout cannot influence which signals you build.
-
-### 05 · Select: is it luck?
-
-```
- search period only ──> daily rank IC ──> block bootstrap ──> Romano-Wolf ──> × earlier trials ──> ADMITTED if
-                                          (one p per signal)  (this run)      (runs folder)         prior ✓, sign ✓, p_all < 5%
-
- p_all = min(1, p_RW × (K + earlier trials) / K)
-```
-
-- **Why a bootstrap:** overlapping labels and slow signals give the IC series memory. Blocks of days keep it.
-- **Why Romano-Wolf:** it controls the chance of admitting ANY false signal, and uses the real correlation between signals (less conservative than Bonferroni).
-- **Guard:** Newey-West, FDR q-values and the deflated Sharpe are printed as cross-checks. A big disagreement is a warning sign. See [docs/selection.md](docs/selection.md).
-
-### 06 · Combine
-
-```
- admitted signals ──> × prior sign ──> average inside each family ──> non-negative Elastic Net (one-SE rule)
-                                       (reversal, momentum, ...)      CPCV: 10 blocks, 2 test blocks = 45 folds
-                                                                      purged + embargoed
- output: out-of-fold score (search), final-model score (gap, holdout)
-```
-
-- **Why families:** signals of one family are the same bet. 2 to 5 inputs instead of 15 leave little room to overfit.
-- **Why non-negative:** the sign was fixed in advance. A negative weight would be a sign learned from the data.
-- **Guard:** the holdout labels can be destroyed without changing the model (test).
-
-### 07 · Risk model
-
-```
- 252 days of returns ──> correlation ──> Marchenko-Pastur cleaning ──> Ledoit-Wolf ──> Σ = D·C·D
-                                  └──> remove the market mode ──> Louvain clusters
-```
-
-- **Why:** 500 stocks over 252 days give a noisy correlation matrix. Cleaning keeps the market and sector factors and removes the noise eigenvalues.
-- **Guard:** the diagonal of Σ equals the stock variances (test). Shrinkage is checked on a simulation with a known truth.
-
-### 08 · Weights
-
-```
- score ──> raw weights ──> cluster caps (2×) ──> dollar-neutral ──> beta-neutral ──> vol target 10% ──> gross ≤ 4
-```
-
-- **Units:** weights are fractions of capital. gross = Σ|w|.
-- **Guard:** the stage stops if the book is not dollar-neutral, not beta-neutral, not finite, or above the leverage cap.
-
-### 09 · Backtest
-
-```
- target book ──> trade 25% of the way at the open t+1 ──> weights drift ──> pay costs ──> net returns
-                 w_new = w_old + 0.25 × (target − w_old)                    spread + √impact + commission + borrow
-```
-
-- **Why partial trading:** a full weekly rebalance traded the book 73× a year and the costs took the whole edge. A target that flips back and forth mostly cancels out. Rate 0.25 = rebalance interval / horizon = 5 / 20 days, a prior, not tuned. On the synthetic holdout: turnover 73× → 14×, net Sharpe +0.4 → +3.3.
-- **Dead stocks:** the day after its last row, a dead stock is marked at its last adjusted close (which holds the delisting return). Forward-filled prices are never traded.
-- **Guard:** the checklist of [section 2](#2-why-you-can-trust-a-pass).
-
----
-
-## 7. How the data is stored
-
-```
-data/
-├── raw/{source}/equities/US/{universe}/daily/      never edited
-└── clean/equities/US/{universe}/daily/
-    ├── ohlcv/, universe/, features/                shared by all runs
-    └── runs/{date}_{tag}/                          one folder per experiment = the trial registry
-        ├── signals/        signal_eval/            04, 05
-        ├── en_scores/      en_model/               06
-        ├── risk_model/     weights/                07, 08
-        └── backtest/                               09: metrics.json, equity_curve.png
-```
-
-- A new tag keeps the old result. A project hook refuses to overwrite the signals of an existing run.
-- **Never delete a run to make a result pass:** the runs folder is the record of every trial and every holdout look.
-- Each run saves its provenance: git commit, hash of the inputs, hash of the parameters.
-
----
-
-## 8. Repository map
-
-```
-quant_alpha_lab/
-├── config/              paths.py (all paths), constants.py (holdout, embargo), dataset_*.json
-├── scripts/
-│   ├── pipeline/        01 … 09, run_experiment.py        thin scripts, each with a header diagram
-│   ├── demos/           synthetic reference, survivorship lab, inspect_signals
-│   └── research/        test calibration, embargo estimation
-├── src/
-│   ├── data/            download, CRSP, vendors, ETL, synthetic market
-│   ├── universe/        point-in-time universe
-│   ├── features/        returns, momentum, volatility, adv, beta
-│   ├── signals/         transforms, priors, cheat and placebo benchmarks
-│   ├── evaluation/      IC, bootstrap, Romano-Wolf, selection, trial registry
-│   ├── models/          family and Elastic Net combiners
-│   ├── validation/      CPCV, walk-forward
-│   ├── risk/            correlation cleaning, covariance, clustering, weights
-│   └── portfolio/       backtest engine, costs
-├── tests/               about 300 tests, golden synthetic reference
-└── docs/                methodology, user_guide, selection, survivorship, synthetic_market, findings
-```
-
-Library code not wired into 04 to 09 (tested, kept for later): HRP, ERC, Black-Litterman, cost-aware MVO (`optimization.py`), a GBM combiner with a PBO comparison.
-
----
-
-## 9. Status
-
-- **Done:** stages 01 to 09 run end to end on the synthetic market, and pass its golden reference.
-- **Not done:** a clean run on real survivorship-free data. Earlier real-data outputs came from code with the label bug (section 11) and are not valid.
-- **How far to trust a PASS, and what is missing for paper trading:** [docs/trust_review.md](docs/trust_review.md).
-
-**Known limitations** (written down on purpose):
-
-| Limit | Effect |
+| Subject | Paper |
 |---|---|
-| Yahoo data holds today's survivors only | Results biased up. Use CRSP for a real result |
-| Costs are assumptions (3 bps half-spread, √-impact k = 0.5, 1 bp commission, 50 bps borrow) | The Sharpe at 2× costs is printed and must stay above 0 |
-| No financing cost; one flat borrow fee | Hard-to-borrow stocks cost more |
-| One holdout path of 3 years | A Sharpe is known to about ±1.1 |
-| Tries made outside the runs folder are not counted | Notebooks or deleted runs escape the registry |
-| Market = equal-weight mean of the stocks, not the index | Beta is measured against that proxy |
-| No size, value, quality or official sectors in the data | Only the market, the clusters and price-based styles are removed or measured |
+| Multiple testing | Romano and Wolf (2005) · Harvey, Liu and Zhu (2016) |
+| Bootstrap | Politis and Romano (1994) · Politis and White (2004) |
+| Sharpe ratio | Lo (2002) · Bailey and López de Prado (2014) · Bailey, Borwein, López de Prado and Zhu (2017) |
+| Cross-validation | López de Prado (2018), *Advances in Financial Machine Learning* |
+| Random matrices, shrinkage | Marchenko and Pastur (1967) · Laloux et al. (1999) · Ledoit and Wolf (2004) · Chen et al. (2010) |
+| Clusters | Blondel et al. (2008) |
+| Costs and trading speed | Almgren and Chriss (2000) · Gârleanu and Pedersen (2013) |
+| Machine learning | Gu, Kelly and Xiu (2020) |
+| Effects | Jegadeesh (1990) · Jegadeesh and Titman (1993) · Amihud (2002) · Ang et al. (2006) · Nagel (2012) · Frazzini and Pedersen (2014) |
 
----
-
-## 10. Testing
-
-`pytest -q` runs about 300 tests in under a minute.
-
-- **A regression test for every bug** of section 11.
-- **Simulations with a known truth:** a planted signal the combiner must recover, a known correlation matrix shrinkage must improve, a market with a known beta, a synthetic market with planted effects (golden reference).
-- **Calibration:** on pure noise, the selection test is "significant" about 5% of the time at 5%.
-- **Edge cases** in `tests/conftest.py`: unsorted panels, IPOs and delistings, one ticker, all-equal values, nulls, ties.
-
----
-
-## 11. Bugs found by review, and the test that guards each
-
-| # | Where | What was wrong | Effect | Guard |
-|---|---|---|---|---|
-| 1 | `features/returns.py` | The label shift ran over the whole table, not per ticker | The end of each ticker held the prices of the next one, including the holdout | regression test + `check_labels` in 04 |
-| 2 | `performance.py` | Sharpe of overlapping h-day returns annualised with √252 | Sharpe too large by about √h | `test_performance` |
-| 3 | `performance.py` | Drawdown on a cumulated sum of overlapping returns | Drawdown wrong by a large factor | `test_performance` |
-| 4 | stage 05 | Selection used all dates, holdout included | Holdout leaked into the choice of signals | search-period rule shared with 06 |
-| 5 | stage 05 | Newey-West, non-overlapping t, q-value, DSR gates had unknown false-positive rates | Up to 22% false positives at a nominal 5% | `test_bootstrap.py`, `calibrate_tests.py` |
-| 6 | stage 06 | One static model scored the whole history | In-sample scores looked too good | out-of-fold scores, `test_en_combiner` |
-| 7 | `risk_model.py` | The shrunk correlation was returned as covariance | Volatility target wrong by a large factor | diagonal = variance test |
-| 8 | `covariance.py` | Ledoit-Wolf intensity lacked the division by N | Matrix collapsed to the identity | `test_covariance` |
-| 9 | `covariance.py` | Wrong OAS formula | Intensity near 0 | test against sklearn |
-| 10 | `liquidity.py` | Dollar volume used the dividend-adjusted close | Old liquidity too small for dividend payers | `test_dollar_volume_uses_the_raw_close` |
-| 11 | `02_etl_prices.py` | `SELECT DISTINCT` kept rows that differed in one value | Two rows for one (ticker, date) | `test_prices_etl` |
-| 12 | `01_download_data.py` | Tickers with a dot not converted | BRK.B and BF.B silently missing | `test_to_yahoo_symbol` |
-| 13 | stage 06 | NaN labels passed the null filter | Holdout IC was NaN | `is_not_nan` filters, test |
-| 14 | `weights_backtest.py` | The last close of a dead stock (with its delisting return) was never booked | Longs in dying stocks avoided the crash | `test_weights_backtest.py` |
-| 15 | stage 09 | Sharpe range: Lo's formula with the annual Sharpe in place of the daily one | Range about 2× too wide at Sharpe 3; iid only | bootstrap, `test_sharpe_se_matches_lo_on_iid_returns` |
-
----
-
-## 12. Design principles
-
-- **No look-ahead.** One clock for signal, label and P&L.
-- **Decide before you look.** Prior signs, cost assumptions, holdout length and trade rate are set before any result.
-- **Count everything.** Every signal tried and every holdout look, from the runs folder.
-- **Few free parameters.** Rank IC over backtest Sharpe; block lengths from the data (Politis-White); Louvain needs no k; the holdout is never used to select, tune or fit.
-- **Fail loudly.** A check stops the run on a broken book or label. It never saves garbage.
-- **Thin scripts, tested libraries.** Every number has a unit.
-
-> **On the use of language models.** `correlation_cleaning.py` was written by hand on purpose, to understand every decision.
-> Models are used for code generation, discussion, debugging and review. Every design decision is mine.
-> Every suggestion is read, questioned and checked against a second implementation or a simulation with a known truth.
-
----
-
-## 13. Roadmap
-
-- [x] Cost-aware construction: partial trading (turnover 73× → 14× a year on the synthetic holdout)
-- [x] Borrow fee on the shorts
-- [x] Trial registry: earlier signals and holdout looks counted from the runs folder; bootstrap Sharpe range
-- [x] 12-1 momentum
-- [ ] Run 01 → 09 on CRSP data and write a results section
-- [x] Market, cluster and unintended-style neutrality (08), style attribution (09)
-- [x] IC profile tool (window × horizon), overnight / intraday split, walk-forward (`walk_forward.py`)
-- [x] ML signals in the walk-forward (OLS, Elastic Net, GBM, small neural net) and a non-linear synthetic market
-- [ ] Size, value and sector factors (needs CRSP / Compustat)
-- [ ] Marginal value of a new signal against the existing book
-- [ ] Index as market proxy for beta
-
----
-
-## 14. References
-
-| Area | Reference |
-|---|---|
-| Momentum and reversal | Jegadeesh (1990) · Jegadeesh & Titman (1993) · Carhart (1997) |
-| Multiple testing | Romano & Wolf (2005), *Econometrica* 73(4) · Harvey, Liu & Zhu (2016), *RFS* 29(1) · Benjamini & Hochberg (1995) |
-| Bootstrap | Politis & Romano (1994) (stationary bootstrap) · Politis & White (2004) (block length) |
-| Sharpe uncertainty | Lo (2002), *FAJ* 58(4) · Bailey & López de Prado (2014) (deflated Sharpe) |
-| Purged CV, CPCV | López de Prado (2018), *Advances in Financial Machine Learning* |
-| Random matrix theory | Marchenko & Pastur (1967) · Laloux, Cizeau, Bouchaud & Potters (1999), *PRL* 83(7) |
-| Shrinkage | Ledoit & Wolf (2003, 2004) · Chen, Wiesel, Eldar & Hero (2010) (OAS) |
-| Clustering | Blondel et al. (2008) (Louvain) |
-| Trading costs | Almgren & Chriss (2000) · Gârleanu & Pedersen (2013), *JF* 68(6) |
-| Anomalies | Ang, Hodrick, Xing & Zhang (2006) · Frazzini & Pedersen (2014) · Amihud (2002) |
+</details>

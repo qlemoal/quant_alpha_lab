@@ -6,7 +6,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('claude_hooks', ROOT / '.claude' / 'hooks' / 'hooks.py')
+HOOKS = ROOT / '.claude' / 'hooks' / 'hooks.py'
+if not HOOKS.exists():
+    pytest.skip('.claude/ is local, it is not in git', allow_module_level=True)
+spec = importlib.util.spec_from_file_location('claude_hooks', HOOKS)
 hooks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hooks)
 

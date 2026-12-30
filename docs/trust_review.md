@@ -1,6 +1,6 @@
 # Trust review: would I paper-trade a strategy that passes?
 
-An honest review of the lab as of 2026-12-02. What is solid, what is missing, and what a top-tier fund does that this lab does not.
+An honest review of the lab (first written 2026-12-02, status updated 2026-12-30). What is solid, what is missing, and what a top-tier fund does that this lab does not.
 
 ---
 
@@ -32,7 +32,7 @@ An honest review of the lab as of 2026-12-02. What is solid, what is missing, an
 | 1 | **Run 01 to 09 on CRSP data** (dead stocks, point-in-time universe) | Yahoo survivors make every long-side signal look better. Nothing on real data counts until this runs | data access, no code |
 | 2 | **Factor-neutral result** (done for market, clusters, price styles; size, value and sectors need data) | Low-vol, illiquidity and momentum are KNOWN premia. A fund pays for the residual (alpha), not for a cheap factor ETF | small: one regression in 09 |
 | 3 | **Walk-forward backtest** (done: `walk_forward.py`; to run on CRSP) | Live trading refits. One frozen model on one 3-year holdout is one path. Walk-forward gives ~15 out-of-sample years | medium |
-| 4 | **Capacity curve**: Sharpe after costs at AUM $10M, $100M, $1B | Illiquidity signals buy the least liquid names: impact grows with √(trade / ADV) | small: loop over `aum` |
+| 4 | **Capacity curve** (done: in each strategy report): Sharpe after costs from $10M to $10B | Illiquidity signals buy the least liquid names: impact grows with √(trade / ADV) | done |
 | 5 | **Paper-trading protocol, written BEFORE it starts** | Without rules written in advance, paper trading becomes a new search | a page of text |
 | 6 | **Live pipeline**: daily data, target book, orders, fills, P&L vs backtest | Paper trading needs it. The gap between live and backtest P&L is the real test of the cost model | large |
 

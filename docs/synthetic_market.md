@@ -71,12 +71,15 @@ then commit the new file with a message that says why.
 
 ## What the reference run shows (seed 12345, 300 stocks, 10 years)
 
-- Admitted: the volatility, illiquidity and momentum families. The 5-day reversal fails the DSR gate (t is large, the sample is short).
-- Clusters: 7.8 on average for 8 true industries. Adjusted Rand index 1.0 against the truth.
-- Beta-neutral book: realised beta 0.009 (t 0.7).
-- Sharpe: gross 1.49, net 0.50. Costs about 684 bps per year at turnover near 20x. **Costs eat two thirds of the gross Sharpe.**
-  This is the next thing to fix (cost-aware construction).
-- Alpha after the market: +3.4% per year, t = 1.3. Not significant alone: ten years of a 0.5 Sharpe is a weak test.
-- Year by year: 6 of 10 years positive after costs. A single year can be -14%.
+Values of `tests/golden/synthetic_reference.json` and of the run `SYNTH/2026-01-01_reference`:
+
+| | |
+|---|---|
+| Admitted families | illiquidity, momentum, reversal. The planted low-volatility effect is **missed**: adjusted p-values near 0.2 |
+| Clusters | 7.8 on average for 8 true industries. Adjusted Rand index 1.0 against the truth |
+| Holdout rank IC | 0.071 |
+| Holdout Sharpe | 4.29 before costs, 3.22 after, 95% range 1.96 to 4.48, 2.14 if the costs are twice as high |
+| All dates | Sharpe 3.33 before costs, 2.29 after. Costs 496 bps a year, turnover 14× a year |
+| Neutrality | realised beta 0.03 on all dates |
 
 Read it as a test of the **machinery**, not as a promise of returns.
